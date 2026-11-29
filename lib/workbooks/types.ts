@@ -1,0 +1,40 @@
+// The Paideia Almanac: a series of free workbooks, one per AAPEX lineup (the same slot from each phase).
+// Each one takes a single skill through shield, sword and star. Format follows the series plan in
+// The Vantage Master Brief (28 Nov 2026). Field ids match the fillable PDF, so a printed answer and a
+// saved answer mean the same thing.
+
+export type WorkbookItem =
+  | { type: "text"; id: string; label: string; lines: number }
+  | { type: "scores"; id: string; label: string; rows: number; cols: string[] }
+  | { type: "chart"; id: string; label: string; quadrants: { tr: string; tl: string; br: string; bl: string }; x: string; y: string; from: string }
+  | { type: "pairs"; id: string; label: string; rows: number; cols: string[] }
+  | { type: "ifthen"; id: string; label: string; rows: number }
+  | { type: "list"; id: string; label: string; rows: number }
+  | { type: "stack"; id: string; label: string; rows: number; cols: string[] }
+  | { type: "traps"; id: string; traps: { name: string; why: string; test: string }[] }
+  | { type: "grid"; id: string; rows: string[]; cols: string[] };
+
+export interface WorkbookStep {
+  id: string;
+  kicker: string;
+  title: string;
+  intro: string[];
+  items: WorkbookItem[];
+  why: { text: string; cite: string };
+}
+
+export interface Workbook {
+  slug: string;
+  number: number;
+  title: string;
+  promise: string;
+  definition: string;
+  definitionCredit?: string;
+  /** Public module names only. The program itself is not named on public pages. */
+  skills: string[];
+  steps: WorkbookStep[];
+  /** Fillable PDF, served to signed-in members from content/workbooks. */
+  pdf?: string;
+}
+
+export type SeriesEntry = { number: number; slug: string; title: string; promise: string; status: "live" | "coming" };

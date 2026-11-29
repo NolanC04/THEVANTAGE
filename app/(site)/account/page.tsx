@@ -11,6 +11,7 @@ import { DomeEditor } from "@/components/DomeEditor";
 import { PostButton } from "@/components/PostButton";
 import { memberFrameworkEntries } from "@/lib/frameworks/entries";
 import { frameworkById } from "@/lib/frameworks/registry";
+import { SERIES_NAME, slugFromEntry, workbookBySlug } from "@/lib/workbooks/registry";
 
 export const metadata: Metadata = { title: "Your library", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -135,7 +136,26 @@ export default async function Account() {
               ))}
             </ol>
           )}
-          {frameworks.length > 0 && (
+          {frameworks.some((e) => slugFromEntry(e.framework_id)) && (
+            <div className="mt-14">
+              <p className="eyebrow">Workbooks you&apos;ve worked</p>
+              <ol className="mt-4 p-0 list-none">
+                {frameworks.map((e) => {
+                  const slug = slugFromEntry(e.framework_id);
+                  const w = slug ? workbookBySlug(slug) : null;
+                  if (!w) return null;
+                  return (
+                    <li key={e.framework_id} className="rule-top py-6">
+                      <p className="eyebrow text-[11px]">{SERIES_NAME} · No. {w.number} · saved {new Date(e.saved_at).toLocaleDateString()}</p>
+                      <p className="title text-[22px] mt-3 mb-0"><Link href={`/library/workbooks/${w.slug}`} className="no-underline" style={{ color: "var(--color-text)" }}>{w.title}</Link></p>
+                      {e.summary && <p className="body mt-2 mb-0 text-[15px]">{e.summary}</p>}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          )}
+          {frameworks.some((e) => frameworkById(e.framework_id)) && (
             <div className="mt-14">
               <p className="eyebrow">Frameworks you&apos;ve worked</p>
               <ol className="mt-4 p-0 list-none">
