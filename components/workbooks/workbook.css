@@ -1,0 +1,92 @@
+/* Paideia Almanac workbooks. Approved Vantage tokens only; wb- prefixed. */
+.wb { display: grid; gap: 56px; grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { .wb { grid-template-columns: 1fr; gap: 32px; } }
+
+.wb-steps { position: sticky; top: 110px; }
+@media (max-width: 900px) { .wb-steps { position: static; } }
+.wb-steps ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
+@media (max-width: 900px) { .wb-steps ol { display: flex; overflow-x: auto; border-top: 0; border-bottom: 1px solid var(--color-rule); } }
+.wb-steps button { display: flex; gap: 14px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--color-rule-faint); color: var(--color-muted); padding: 12px 0; font: inherit; font-size: 15px; cursor: pointer; min-height: 44px; }
+@media (max-width: 900px) { .wb-steps button { border-bottom: 0; padding: 10px 14px 10px 0; white-space: nowrap; } .wb-steps button span:last-child { display: none; } }
+.wb-steps button[aria-current="step"] { color: var(--color-text); }
+.wb-steps button[aria-current="step"] .wb-num { color: var(--color-text); border-color: var(--color-gold); }
+.wb-steps button:focus-visible, .wb button:focus-visible, .wb input:focus-visible, .wb textarea:focus-visible, .wb select:focus-visible { outline: 1px solid var(--color-gold); outline-offset: 4px; }
+.wb-num { font-family: var(--font-display); font-size: 22px; color: var(--color-gold); min-width: 22px; display: inline-flex; justify-content: center; }
+.wb-steps .wb-num { border: 1px solid transparent; min-width: 32px; height: 32px; align-items: center; }
+.wb-pdf { display: inline-block; margin-top: 22px; font-size: 14px; }
+
+.wb-items { display: grid; gap: 40px; margin-top: 44px; }
+.wb-label { display: block; font-size: 15px; color: var(--color-text); margin: 0 0 10px; line-height: 1.5; }
+.wb-mini { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-dim); margin-bottom: 6px; }
+.wb-field { display: block; }
+.wb-field input, .wb-field textarea { width: 100%; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid var(--color-rule); color: var(--color-text); font: inherit; font-size: 17px; line-height: 1.6; padding: 8px 0; resize: vertical; }
+.wb-field textarea { border: 1px solid var(--color-rule); padding: 12px 14px; }
+.wb-field input:focus, .wb-field textarea:focus { border-color: var(--color-gold); outline: none; }
+
+.wb-scorerow { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; gap: 18px; align-items: end; padding: 14px 0; border-bottom: 1px solid var(--color-rule-faint); }
+@media (max-width: 640px) { .wb-scorerow { grid-template-columns: 28px 1fr; } .wb-scorerow > div { grid-column: 2; } }
+.wb-score { display: flex; gap: 6px; border: 0; padding: 0; margin: 0; }
+.wb-score button { width: 40px; height: 40px; background: transparent; border: 1px solid var(--color-rule); color: var(--color-muted); font: inherit; cursor: pointer; }
+.wb-score button[aria-pressed="true"] { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-ground); }
+
+.wb-pair { display: grid; grid-template-columns: 200px 1fr; gap: 18px; padding: 10px 0; }
+.wb-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 10px 0; }
+.wb-ifthen { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 10px 0; }
+@media (max-width: 640px) { .wb-pair, .wb-stack, .wb-ifthen { grid-template-columns: 1fr; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--color-rule-faint); } }
+.wb-pair .wb-label, .wb-stack .wb-label, .wb-ifthen .wb-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-dim); margin-bottom: 2px; }
+.wb-listrow { display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: end; }
+
+.wb-chart { margin: 0; max-width: 420px; }
+.wb-chart svg { width: 100%; height: auto; display: block; }
+.wb-chart .q { fill: var(--color-surface); stroke: var(--color-rule-faint); }
+.wb-chart .q-top { fill: rgba(200, 164, 93, .12); }
+.wb-chart .frame { fill: none; stroke: var(--color-rule); }
+.wb-chart .ql { fill: var(--color-dim); font-family: var(--font-display); font-size: 17px; text-anchor: middle; }
+.wb-chart .ql-top { fill: var(--color-gold); }
+.wb-chart .tick { fill: var(--color-dim); font-size: 11px; text-anchor: middle; }
+.wb-chart .axis { fill: var(--color-dim); font-size: 11px; text-anchor: middle; letter-spacing: .06em; }
+.wb-chart .pt { fill: var(--color-gold); }
+.wb-chart .ptn { fill: var(--color-ground); font-size: 12px; font-weight: 500; text-anchor: middle; }
+
+.wb-traps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.wb-traps li { border-top: 1px solid var(--color-rule); padding: 20px 0; display: grid; gap: 10px; }
+.wb-traps li.on .title { color: var(--color-gold); }
+.wb-tick { display: flex; gap: 12px; align-items: center; cursor: pointer; min-height: 44px; }
+.wb-tick input { width: 20px; height: 20px; accent-color: var(--color-gold); }
+.wb-trapwhy { color: var(--color-muted); font-size: 15px; line-height: 1.7; margin: 0; max-width: 44rem; }
+.wb-test { color: var(--color-gold); }
+
+.wb-gridwrap { overflow-x: auto; }
+.wb-grid { border-collapse: collapse; width: 100%; min-width: 520px; }
+.wb-grid th, .wb-grid td { border-bottom: 1px solid var(--color-rule-faint); padding: 8px 6px; text-align: center; }
+.wb-grid thead th { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--color-dim); font-weight: 400; }
+.wb-grid tbody th { text-align: left; font-size: 20px; font-weight: 400; color: var(--color-text); }
+.wb-grid tfoot th { text-align: left; font-size: 13px; color: var(--color-dim); font-weight: 400; }
+.wb-grid select { background: transparent; color: var(--color-text); border: 1px solid var(--color-rule); font: inherit; padding: 6px 8px; min-width: 56px; min-height: 40px; }
+.wb-grid select option { background: var(--color-surface); }
+.wb-total { font-family: var(--font-display); font-size: 20px; color: var(--color-gold); }
+.wb-read { color: var(--color-muted); font-size: 15px; margin: 14px 0 0; }
+.wb-read strong { color: var(--color-text); font-weight: 500; }
+
+.wb-why { margin-top: 48px; border-left: 1px solid var(--color-gold); padding: 4px 0 4px 22px; max-width: 46rem; }
+.wb-why-k { margin: 0; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--color-gold); }
+.wb-why-t { margin: 10px 0 0; color: var(--color-text); font-size: 16px; line-height: 1.75; }
+.wb-why-c { margin: 8px 0 0; color: var(--color-dim); font-size: 13px; }
+
+.wb-save { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 44px; }
+.wb-state { font-size: 14px; color: var(--color-dim); }
+.wb-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 28px; }
+.wb-private { font-size: 13px; color: var(--color-dim); margin: 18px 0 0; }
+
+.wb-listrow-wide { grid-template-columns: 90px 1fr; }
+.wb-tag { margin: 0 0 10px; }
+.wb-ex { margin-top: 28px; }
+.wb-ex-btn { background: none; border: 0; padding: 0; color: var(--color-gold); font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+.wb-ex-body { margin-top: 8px; border-left: 1px solid var(--color-rule); padding: 4px 0 4px 22px; max-width: 46rem; }
+.wb-ex-who { margin: 0 0 10px; font-size: 13px; color: var(--color-dim); line-height: 1.6; }
+.wb-ex-line { margin: 0 0 10px; color: var(--color-muted); font-size: 16px; line-height: 1.7; }
+
+.wb-anchors { border-collapse: collapse; width: 100%; margin: 4px 0 18px; font-size: 14px; }
+.wb-anchors th, .wb-anchors td { border-bottom: 1px solid var(--color-rule-faint); padding: 8px 10px 8px 0; text-align: left; vertical-align: top; color: var(--color-muted); line-height: 1.5; }
+.wb-anchors thead th { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-dim); font-weight: 400; }
+.wb-anchors tbody th { font-family: var(--font-display); font-size: 20px; color: var(--color-gold); font-weight: 400; width: 32px; }
