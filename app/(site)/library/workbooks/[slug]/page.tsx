@@ -40,7 +40,8 @@ export default async function WorkbookPage({ params }: { params: Promise<{ slug:
         <p className="body mt-6 max-w-[38rem]">{w.pitch}</p>
         <p className="mt-8 mb-0 max-w-[40rem] title italic text-[26px] leading-[1.3]" style={{ color: "var(--color-text)" }}>{w.definition}</p>
         {w.definitionCredit && <p className="mt-3 mb-0 text-[13px]" style={{ color: "var(--color-dim)" }}>{w.definitionCredit}</p>}
-        <p className="mt-6 mb-0 text-[14px]" style={{ color: "var(--color-dim)" }}>{w.title} · {w.skills.join(" · ")} · seven steps and a Blueprint · one weekend · free</p>
+        {w.worthNote && <p className="mt-6 mb-0 text-[14px] max-w-[40rem]" style={{ color: "var(--color-muted)" }}>{w.worthNote}</p>}
+        <p className="mt-6 mb-0 text-[14px]" style={{ color: "var(--color-dim)" }}>{w.title} · {w.skills.join(" · ")} · seven steps, a Blueprint and a 30-day check-in · one weekend · free</p>
       </section>
 
       <section className="wrap mt-16 md:mt-20">
@@ -66,6 +67,16 @@ export default async function WorkbookPage({ params }: { params: Promise<{ slug:
           </div>
         )}
       </section>
+
+      {w.author && (
+        <section className="wrap mt-24" aria-labelledby="author-h">
+          <div className="rule-top pt-8 max-w-[44rem]">
+            <p className="eyebrow" id="author-h">Why this exists</p>
+            {w.author.paragraphs.map((t, i) => <p key={i} className="body mt-5 mb-0">{t}</p>)}
+            <p className="mt-6 mb-0 text-[14px]" style={{ color: "var(--color-dim)" }}>{w.author.name} · {w.author.credentials}</p>
+          </div>
+        </section>
+      )}
 
       <section className="wrap mt-24">
         <div className="rule-top pt-8">

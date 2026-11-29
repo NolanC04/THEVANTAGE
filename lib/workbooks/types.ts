@@ -5,7 +5,7 @@
 
 export type WorkbookItem =
   | { type: "text"; id: string; label: string; lines: number }
-  | { type: "scores"; id: string; label: string; rows: number; cols: string[] }
+  | { type: "scores"; id: string; label: string; rows: number; cols: string[]; anchors?: { name: string; levels: [string, string, string] }[] }
   | { type: "chart"; id: string; label: string; quadrants: { tr: string; tl: string; br: string; bl: string }; x: string; y: string; from: string }
   | { type: "pairs"; id: string; label: string; rows: number; cols: string[] }
   | { type: "ifthen"; id: string; label: string; rows: number }
@@ -13,7 +13,7 @@ export type WorkbookItem =
   | { type: "sentence"; id: string; label: string; parts: string[] }
   | { type: "stack"; id: string; label: string; rows: number; cols: string[] }
   | { type: "traps"; id: string; traps: { name: string; why: string; test: string }[] }
-  | { type: "grid"; id: string; rows: string[]; cols: string[] };
+  | { type: "grid"; id: string; rows: string[]; cols: string[]; allowNA?: boolean };
 
 export interface WorkbookStep {
   id: string;
@@ -39,6 +39,10 @@ export interface Workbook {
   /** Public module names only. The program itself is not named on public pages. */
   skills: string[];
   steps: WorkbookStep[];
+  /** A short note from the author: who he is and why the workbook exists. Approved copy only. */
+  author?: { name: string; credentials: string; paragraphs: string[] };
+  /** One line that keeps value and worth apart. */
+  worthNote?: string;
   /** Who the worked example is. Always labeled fictional wherever it shows. */
   examplePerson?: string;
   /** Fillable PDF, served to signed-in members from content/workbooks. */

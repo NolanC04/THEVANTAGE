@@ -84,4 +84,9 @@
 .wb-ex-btn { background: none; border: 0; padding: 0; color: var(--color-gold); font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
 .wb-ex-body { margin-top: 8px; border-left: 1px solid var(--color-rule); padding: 4px 0 4px 22px; max-width: 46rem; }
 .wb-ex-who { margin: 0 0 10px; font-size: 13px; color: var(--color-dim); line-height: 1.6; }
-.wb-ex-line { margin: 0 0 8px; color: var(--color-muted); font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.5; }
+.wb-ex-line { margin: 0 0 10px; color: var(--color-muted); font-size: 16px; line-height: 1.7; }
+
+.wb-anchors { border-collapse: collapse; width: 100%; margin: 4px 0 18px; font-size: 14px; }
+.wb-anchors th, .wb-anchors td { border-bottom: 1px solid var(--color-rule-faint); padding: 8px 10px 8px 0; text-align: left; vertical-align: top; color: var(--color-muted); line-height: 1.5; }
+.wb-anchors thead th { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-dim); font-weight: 400; }
+.wb-anchors tbody th { font-family: var(--font-display); font-size: 20px; color: var(--color-gold); font-weight: 400; width: 32px; }

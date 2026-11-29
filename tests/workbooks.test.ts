@@ -20,11 +20,13 @@ test("the series has eight numbered workbooks and Rare Value is live with seven 
   assert.deepEqual(SERIES.map((s) => s.number), [1, 2, 3, 4, 5, 6, 7, 8]);
   const w = workbookBySlug("rare-value");
   assert.ok(w);
-  assert.equal(w.steps.length, 8);
+  assert.equal(w.steps.length, 9);
   assert.equal(w.steps[7].title, "Your Rare Value Blueprint");
-  // Steps 1-7 each carry a cited study; the Blueprint says plainly that no study backs it.
-  for (const s of w.steps.slice(0, 7)) assert.ok(s.why.text && s.why.cite, `${s.id} needs a cited why-it-works box`);
+  assert.equal(w.steps[8].title, "Your 30-day check-in");
+  // Every step carries a cited study except the Blueprint, which says plainly that no study backs it.
+  for (const s of w.steps) if (s.id !== "s8") assert.ok(s.why.text && s.why.cite, `${s.id} needs a cited why-it-works box`);
   assert.equal(w.steps[7].why.cite, "");
+  assert.match(w.worthNote ?? "", /worth as a person/);
 });
 
 test("the worked example is labeled fictional and covers every step", () => {
@@ -39,7 +41,7 @@ test("every live workbook's PDF ships with the app", () => {
 
 test("field ids are unique and match the PDF naming", () => {
   const ids = fieldIds(workbookBySlug("rare-value")!);
-  for (const id of ["s1_q1", "s2_scores_1_0", "s2_scores_3_2", "s4_plans_2_then", "s5_traps_5_tick", "s6_skills_5", "s7_grid_work_revenue", "s7_q3", "s8_value_0", "s8_value_2", "s8_plan_4"]) assert.ok(ids.has(id), id);
+  for (const id of ["s1_q1", "s2_scores_1_0", "s2_scores_3_2", "s4_plans_2_then", "s5_traps_5_tick", "s6_skills_5", "s7_grid_work_revenue", "s7_q3", "s8_value_0", "s8_value_2", "s8_plan_4", "s8_said", "s8_did", "s3_q4", "s9_rescore_1_0", "s9_rescore_1_2", "s9_next"]) assert.ok(ids.has(id), id);
 });
 
 test("a save keeps only known fields and lands under the workbook prefix", () => {
@@ -51,6 +53,11 @@ test("a save keeps only known fields and lands under the workbook prefix", () =>
     assert.equal(r.value.data.step, 3);
     assert.equal(r.value.summary, "ok");
   }
+});
+
+test("the life grid accepts N/A", () => {
+  const r = cleanWorkbookSave({ slug: "rare-value", answers: { s7_grid_faith_revenue: "na", s7_grid_work_revenue: 4 } });
+  assert.ok(r.ok && r.value.data.answers.s7_grid_faith_revenue === "na");
 });
 
 test("bad saves are refused", () => {

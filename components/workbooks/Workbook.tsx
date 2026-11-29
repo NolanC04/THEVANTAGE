@@ -155,6 +155,17 @@ function Item({ it, a, set }: { it: WorkbookItem; a: Answers; set: (k: string, v
       return (
         <div>
           <p className="wb-label">{it.label}</p>
+          {it.anchors && (
+            <table className="wb-anchors">
+              <caption className="sr-only">What the scores mean</caption>
+              <thead><tr><th scope="col"><span className="sr-only">Score</span></th>{it.anchors.map((x) => <th key={x.name} scope="col">{x.name}</th>)}</tr></thead>
+              <tbody>
+                {[1, 3, 5].map((n, k) => (
+                  <tr key={n}><th scope="row">{n}</th>{it.anchors!.map((x) => <td key={x.name}>{x.levels[k]}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          )}
           {Array.from({ length: it.rows }, (_, r) => (
             <div key={r} className="wb-scorerow">
               <span className="wb-num">{r + 1}</span>
@@ -263,13 +274,18 @@ function Chart({ it, a }: { it: Extract<WorkbookItem, { type: "chart" }>; a: Ans
 
 function Grid({ it, a, set }: { it: Extract<WorkbookItem, { type: "grid" }>; a: Answers; set: (k: string, v: string | number) => void }) {
   const key = (r: string, c: string) => `${it.id}_${r.toLowerCase()}_${c.toLowerCase()}`;
+  const filled = it.rows.every((r) => it.cols.every((c) => score(a[key(r, c)]) != null || a[key(r, c)] === "na"));
   const rowT = (r: string) => it.cols.reduce((t, c) => t + (score(a[key(r, c)]) ?? 0), 0);
   const colT = (c: string) => it.rows.reduce((t, r) => t + (score(a[key(r, c)]) ?? 0), 0);
-  const cols = it.cols.map((c) => ({ c, t: colT(c) }));
-  // Read the grid only once every column has a rating, so an untouched column never reads as "thinnest".
-  const any = cols.every((x) => x.t > 0);
-  const hi = any ? cols.reduce((m, x) => (x.t > m.t ? x : m)) : null;
-  const lo = any ? cols.reduce((m, x) => (x.t < m.t ? x : m)) : null;
+  // Compare columns by their average over rated cells, so an N/A doesn't make a column look thin.
+  const colN = (c: string) => it.rows.filter((r) => score(a[key(r, c)]) != null).length;
+  const cols = it.cols.map((c) => ({ c, t: colT(c), avg: colN(c) ? colT(c) / colN(c) : 0 }));
+  // Read the grid only once every cell is rated or marked N/A, and only across columns that got ratings,
+  // so an untouched or not-applicable column never reads as "thinnest".
+  const rated = cols.filter((x) => x.t > 0);
+  const ready = filled && rated.length >= 2;
+  const hi = ready ? rated.reduce((m, x) => (x.avg > m.avg ? x : m)) : null;
+  const lo = ready ? rated.reduce((m, x) => (x.avg < m.avg ? x : m)) : null;
   return (
     <div className="wb-gridwrap">
       <table className="wb-grid">
@@ -281,8 +297,9 @@ function Grid({ it, a, set }: { it: Extract<WorkbookItem, { type: "grid" }>; a: 
               <th scope="row" className="title">{r}</th>
               {it.cols.map((c) => (
                 <td key={c}>
-                  <select aria-label={`${r}, ${c}`} value={score(a[key(r, c)]) ?? ""} onChange={(e) => set(key(r, c), e.target.value ? Number(e.target.value) : "")}>
+                  <select aria-label={`${r}, ${c}`} value={a[key(r, c)] === "na" ? "na" : score(a[key(r, c)]) ?? ""} onChange={(e) => set(key(r, c), e.target.value === "na" ? "na" : e.target.value ? Number(e.target.value) : "")}>
                     <option value="">–</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
+                    {it.allowNA && <option value="na">N/A</option>}
                   </select>
                 </td>
               ))}
