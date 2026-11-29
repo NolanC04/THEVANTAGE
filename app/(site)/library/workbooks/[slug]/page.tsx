@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const w = workbookBySlug((await params).slug);
-  return w ? { title: `${w.title} · ${SERIES_NAME} No. ${w.number}`, description: w.promise } : {};
+  return w ? { title: `${w.title} · ${SERIES_NAME} No. ${w.number}`, description: `${w.promise} ${w.pitch}` } : {};
 }
 
 export default async function WorkbookPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -36,11 +36,11 @@ export default async function WorkbookPage({ params }: { params: Promise<{ slug:
     <div className="pt-[120px] md:pt-[150px] pb-[var(--section)]">
       <section className="wrap">
         <p className="eyebrow"><Link href="/library/workbooks" className="no-underline">{SERIES_NAME} · No. {w.number}</Link></p>
-        <h1 className="h2 mt-6">{w.title}</h1>
-        <p className="body mt-6 max-w-[36rem]">{w.promise}</p>
+        <h1 className="h2 mt-6 max-w-[16ch]">{w.promise}</h1>
+        <p className="body mt-6 max-w-[38rem]">{w.pitch}</p>
         <p className="mt-8 mb-0 max-w-[40rem] title italic text-[26px] leading-[1.3]" style={{ color: "var(--color-text)" }}>{w.definition}</p>
         {w.definitionCredit && <p className="mt-3 mb-0 text-[13px]" style={{ color: "var(--color-dim)" }}>{w.definitionCredit}</p>}
-        <p className="mt-6 mb-0 text-[14px]" style={{ color: "var(--color-dim)" }}>{w.skills.join(" · ")} · seven steps · one weekend · free</p>
+        <p className="mt-6 mb-0 text-[14px]" style={{ color: "var(--color-dim)" }}>{w.title} · {w.skills.join(" · ")} · seven steps and a Blueprint · one weekend · free</p>
       </section>
 
       <section className="wrap mt-16 md:mt-20">

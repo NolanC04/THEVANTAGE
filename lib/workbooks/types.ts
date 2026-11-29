@@ -9,7 +9,8 @@ export type WorkbookItem =
   | { type: "chart"; id: string; label: string; quadrants: { tr: string; tl: string; br: string; bl: string }; x: string; y: string; from: string }
   | { type: "pairs"; id: string; label: string; rows: number; cols: string[] }
   | { type: "ifthen"; id: string; label: string; rows: number }
-  | { type: "list"; id: string; label: string; rows: number }
+  | { type: "list"; id: string; label: string; rows: number; labels?: string[] }
+  | { type: "sentence"; id: string; label: string; parts: string[] }
   | { type: "stack"; id: string; label: string; rows: number; cols: string[] }
   | { type: "traps"; id: string; traps: { name: string; why: string; test: string }[] }
   | { type: "grid"; id: string; rows: string[]; cols: string[] };
@@ -20,7 +21,10 @@ export interface WorkbookStep {
   title: string;
   intro: string[];
   items: WorkbookItem[];
+  /** cite is empty when no study backs the step; it then renders as a plain note, not as evidence. */
   why: { text: string; cite: string };
+  /** The fictional worked example for this step, in the example person's words. */
+  example?: string[];
 }
 
 export interface Workbook {
@@ -28,11 +32,15 @@ export interface Workbook {
   number: number;
   title: string;
   promise: string;
+  /** One line on what the reader walks away with, under the promise. */
+  pitch: string;
   definition: string;
   definitionCredit?: string;
   /** Public module names only. The program itself is not named on public pages. */
   skills: string[];
   steps: WorkbookStep[];
+  /** Who the worked example is. Always labeled fictional wherever it shows. */
+  examplePerson?: string;
   /** Fillable PDF, served to signed-in members from content/workbooks. */
   pdf?: string;
 }

@@ -18,6 +18,7 @@ async function post(body: unknown) {
 
 /** A Paideia Almanac workbook, one step at a time. Answers save to the member's private Almanac. */
 export function Workbook({ wb, saved, pdfHref }: { wb: WB; saved: WorkbookSaved; pdfHref?: string }) {
+  const [showEx, setShowEx] = useState(false);
   const [a, setA] = useState<Answers>(saved?.answers ?? {});
   const [step, setStep] = useState(saved?.step ?? 0);
   const [dirty, setDirty] = useState(false);
@@ -35,7 +36,9 @@ export function Workbook({ wb, saved, pdfHref }: { wb: WB; saved: WorkbookSaved;
       if (what && t > top) { top = t; best = what; }
     }
     const next = String(a.s7_q3 ?? "").trim();
-    return [best && `Rare value: ${best}`, next && `This week: ${next}`].filter(Boolean).join(" · ");
+    const parts = ["I help", "to", "by"].map((w, i) => [w, String(a[`s8_value_${i}`] ?? "").trim()] as const);
+    const value = parts.every(([, v]) => v) ? parts.map(([w, v]) => `${w} ${v}`).join(" ") : "";
+    return [value ? `Blueprint: ${value}` : best && `Rare value: ${best}`, next && `This week: ${next}`].filter(Boolean).join(" · ");
   }, [a]);
 
   async function save() {
@@ -79,14 +82,26 @@ export function Workbook({ wb, saved, pdfHref }: { wb: WB; saved: WorkbookSaved;
         <h2 id="wb-step-title" className="h2 mt-4">{s.title}</h2>
         {s.intro.map((t, i) => <p key={i} className="body mt-5 max-w-[44rem]">{t}</p>)}
 
+        {s.example && wb.examplePerson && (
+          <div className="wb-ex">
+            <button type="button" className="wb-ex-btn" aria-expanded={showEx} onClick={() => setShowEx((v) => !v)}>{showEx ? "Hide the worked example" : "See a worked example"}</button>
+            {showEx && (
+              <div className="wb-ex-body">
+                <p className="wb-ex-who">{wb.examplePerson}</p>
+                {s.example.map((line, i) => <p key={i} className="wb-ex-line">{line}</p>)}
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="wb-items">
           {s.items.map((it) => <Item key={it.id} it={it} a={a} set={set} />)}
         </div>
 
-        <aside className="wb-why" aria-label="Why it works">
-          <p className="wb-why-k">Why it works</p>
+        <aside className="wb-why" aria-label={s.why.cite ? "Why it works" : "A note on this step"}>
+          <p className="wb-why-k">{s.why.cite ? "Why it works" : "A note on this step"}</p>
           <p className="wb-why-t">{s.why.text}</p>
-          <p className="wb-why-c">{s.why.cite}</p>
+          {s.why.cite && <p className="wb-why-c">{s.why.cite}</p>}
         </aside>
 
         <div className="wb-save">
@@ -180,8 +195,20 @@ function Item({ it, a, set }: { it: WorkbookItem; a: Answers; set: (k: string, v
       return (
         <div>
           <p className="wb-label">{it.label}</p>
-          {Array.from({ length: it.rows }, (_, r) => (
-            <div key={r} className="wb-listrow"><span className="wb-num">{String.fromCharCode(65 + r)}</span><Field id={`${it.id}_${r + 1}`} label={`Item ${String.fromCharCode(65 + r)}`} a={a} set={set} hideLabel /></div>
+          {Array.from({ length: it.rows }, (_, r) => {
+            const tag = it.labels?.[r] ?? String.fromCharCode(65 + r);
+            return (
+              <div key={r} className={it.labels ? "wb-listrow wb-listrow-wide" : "wb-listrow"}><span className={it.labels ? "wb-mini wb-tag" : "wb-num"}>{tag}</span><Field id={`${it.id}_${r + 1}`} label={tag} a={a} set={set} hideLabel /></div>
+            );
+          })}
+        </div>
+      );
+    case "sentence":
+      return (
+        <div className="wb-sentence">
+          <p className="wb-label">{it.label}</p>
+          {it.parts.map((w, i) => (
+            <div key={w} className="wb-listrow wb-listrow-wide"><span className="title text-[22px]" style={{ color: "var(--color-gold)" }}>{w}</span><Field id={`${it.id}_${i}`} label={`${it.label}: ${w}`} a={a} set={set} hideLabel /></div>
           ))}
         </div>
       );

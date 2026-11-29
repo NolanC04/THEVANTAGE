@@ -77,3 +77,11 @@
 .wb-state { font-size: 14px; color: var(--color-dim); }
 .wb-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 28px; }
 .wb-private { font-size: 13px; color: var(--color-dim); margin: 18px 0 0; }
+
+.wb-listrow-wide { grid-template-columns: 90px 1fr; }
+.wb-tag { margin: 0 0 10px; }
+.wb-ex { margin-top: 28px; }
+.wb-ex-btn { background: none; border: 0; padding: 0; color: var(--color-gold); font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+.wb-ex-body { margin-top: 8px; border-left: 1px solid var(--color-rule); padding: 4px 0 4px 22px; max-width: 46rem; }
+.wb-ex-who { margin: 0 0 10px; font-size: 13px; color: var(--color-dim); line-height: 1.6; }
+.wb-ex-line { margin: 0 0 8px; color: var(--color-muted); font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.5; }

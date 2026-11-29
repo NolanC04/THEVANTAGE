@@ -42,6 +42,9 @@ export function fieldIds(w: Workbook): Set<string> {
         case "list":
           for (let r = 1; r <= it.rows; r++) ids.add(`${it.id}_${r}`);
           break;
+        case "sentence":
+          it.parts.forEach((_, i) => ids.add(`${it.id}_${i}`));
+          break;
         case "traps":
           it.traps.forEach((_, i) => { ids.add(`${it.id}_${i + 1}_tick`); ids.add(`${it.id}_${i + 1}_where`); });
           break;
