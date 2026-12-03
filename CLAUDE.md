@@ -14,6 +14,7 @@ Read `.github/copilot-instructions.md` (project context), `.github/instructions/
 - AAPEX is named publicly only on Organizations (licensed program), the military/veteran tier, and its own album (approved canvas). `lib/rules.ts` enforces this on publish.
 - No clinical language. Footer keeps the non-clinical disclaimer and the 988 line.
 - The Almanac is private to the member (RLS: owner only, no facilitator/admin policy).
+- Almanac readings are written in the background and stay hidden until the program is complete (self-paced: every module sealed; cohort: graduation). A revealed program reading is sealed as it stood; later programs feed the joint Almanac. Admin actions may trigger computation but never read or show a reading.
 - Locked prompts live in NolanC04/SIGNETOPS. GENE's prompt is fetched at runtime (`lib/model-door.ts`); never copy prompt text here.
 
 ## The Airman Vantage (`/airman`, internal name)
@@ -39,6 +40,7 @@ The facilitated, free military segment, merged from the Airman Apex repo on 24 N
 | `lib/model-door.ts` | The only Claude caller; sealed-lane block; locked prompt fetch |
 | `lib/stripe.ts`, `app/api/stripe/webhook` | Tiers come from Stripe webhooks only |
 | `lib/idme.ts` | ID.me group verification; stores outcome only |
+| `lib/almanac/` | The Almanac as a reading: `instruments.ts` (each program's questions, placed in modules; draft until approved), `score.ts` (reading + joint reading, pure), `completion.ts` (self-paced vs cohort completion), `service.ts` (background refresh, reveal, cohort graduation) |
 | `supabase/migrations/` | Schema + RLS |
 
 ## Checks before a PR
