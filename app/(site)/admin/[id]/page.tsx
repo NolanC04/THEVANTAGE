@@ -24,7 +24,7 @@ export default async function DraftPage({ params }: { params: Promise<{ id: stri
       <Link href="/admin" className="text-[14px]">← All drafts</Link>
       <p className="eyebrow mt-8">{p.format} · v{draft.version} · lands as {target}</p>
       <h1 className="h2 mt-4">{p.piece.title}</h1>
-      <p className="mt-4 text-[14px]" style={{ color: "var(--color-dim)" }}>Author of record (from Studiolo): {p.author_of_record} · approved in Studiolo {new Date(p.approved_at).toLocaleString()}</p>
+      <p className="mt-4 text-[14px]" style={{ color: "var(--color-dim)" }}>Author of record (from Studiolo): {p.author_of_record} · {p.approved_at ? `approved in Studiolo ${new Date(p.approved_at).toLocaleString()}` : "first draft, not yet approved: read it, write the Closing Law, then publish"}</p>
       <div className="mt-10 rule-top pt-8">
         <h2 className="eyebrow">Public rules</h2>
         {findings.length === 0 ? (
