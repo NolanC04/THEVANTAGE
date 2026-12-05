@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { postJSON } from "@/lib/client-fetch";
 
-export function SignInForm({ next, dev }: { next: string; dev: boolean }) {
+export function SignInForm({ next, dev, google }: { next: string; dev: boolean; google: boolean }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "sent" | "error">("idle");
   const [msg, setMsg] = useState("");
@@ -28,7 +28,7 @@ export function SignInForm({ next, dev }: { next: string; dev: boolean }) {
       {state === "error" && <p role="alert" className="error">{msg}</p>}
       <div className="flex flex-wrap items-center gap-6">
         <button className="btn-gold" type="submit" disabled={state === "busy"}>{state === "error" ? "Retry" : "Send my link"}</button>
-        {!dev && <a className="btn-line" href={`/api/auth/google?next=${encodeURIComponent(next)}`}>Continue with Google</a>}
+        {!dev && google && <a className="btn-line" href={`/api/auth/google?next=${encodeURIComponent(next)}`}>Continue with Google</a>}
       </div>
       {dev && <p className="text-[13px] m-0" style={{ color: "var(--color-dim)" }}>Development preview: Supabase isn&apos;t configured, so this signs you in without an email.</p>}
     </form>
