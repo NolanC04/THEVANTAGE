@@ -13,6 +13,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: p.word, description: p.thesis ?? undefined, openGraph: { images: p.cover_url ? [p.cover_url] : [] } };
 }
 
+const roman = (n: number) => {
+  const r: [number, string][] = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+  let out = "";
+  for (const [v, sym] of r) while (n >= v) { out += sym; n -= v; }
+  return out;
+};
+
 function Tile({ slug, m }: { slug: string; m: Module }) {
   return (
     <Link href={`/programs/${slug}/${m.number}`} className="group no-underline" style={{ color: "var(--color-text)" }}>
@@ -23,8 +30,8 @@ function Tile({ slug, m }: { slug: string; m: Module }) {
         </div>
       ) : (
         <div className="aspect-[4/3] flex flex-col items-center justify-center gap-3 border border-[var(--color-gold)]" style={{ background: "var(--color-surface)" }}>
-          <span className="title text-[56px] font-light" style={{ color: "var(--color-gold)" }}>I</span>
-          <span className="eyebrow text-[11px]">Free lead single</span>
+          <span className="title text-[56px] font-light" style={{ color: "var(--color-gold)" }}>{roman(m.number)}</span>
+          {m.number === 1 && <span className="eyebrow text-[11px]">Free lead single</span>}
         </div>
       )}
       <p className="mt-[18px] mb-0 text-[12px] tracking-[.24em]" style={{ color: "var(--color-dim)" }}>{String(m.number).padStart(2, "0")}</p>

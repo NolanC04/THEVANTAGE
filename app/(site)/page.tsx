@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PHASES } from "@/lib/seed";
+import { Nocturnes } from "@/components/Nocturnes";
 
 const P = "/images/paintings/";
 const phaseArt = [
@@ -34,6 +35,9 @@ export default function Home() {
             <a href="#phases" className="text-[15px] tracking-[.04em] underline-offset-[6px]" style={{ color: "var(--color-text)" }}>
               See the program
             </a>
+            <Link href="/cohort/join" className="text-[15px] tracking-[.04em] underline-offset-[6px]" style={{ color: "var(--color-text)" }}>
+              Join your cohort
+            </Link>
           </div>
         </div>
       </section>
@@ -117,6 +121,25 @@ export default function Home() {
           The inner circle is by invitation. Organizations, <Link href="/organizations">see licensing</Link>.
         </p>
       </section>
+
+      <section aria-labelledby="cohort-h" className="wrap pb-[var(--section)]">
+        <div className="rule-top pt-10 grid md:grid-cols-[1fr_minmax(0,420px)] gap-10 items-end">
+          <div>
+            <p className="eyebrow">Already in a cohort</p>
+            <h2 id="cohort-h" className="h2-sm mt-4">Join your cohort.</h2>
+            <p className="body mt-4 mb-0 max-w-[30rem] text-[16px]">Enter the code your facilitator gave you. It opens your cohort with everything you&apos;ve saved.</p>
+          </div>
+          <form method="get" action="/cohort/join" className="flex flex-wrap items-end gap-5">
+            <div className="field flex-[1_1_200px]">
+              <label htmlFor="cohort-code">Cohort code</label>
+              <input id="cohort-code" name="code" autoCapitalize="characters" autoComplete="off" spellCheck={false} required style={{ letterSpacing: ".2em" }} />
+            </div>
+            <button className="btn-line" type="submit">Go</button>
+          </form>
+        </div>
+      </section>
+
+      <Nocturnes />
 
       <section aria-label="From the founder" className="relative min-h-[640px] md:min-h-[760px] flex items-center overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -2,9 +2,9 @@
 import { useState } from "react";
 import { postJSON } from "@/lib/airman/fetchWithRetry";
 
-export function SignIn({ dev }: { dev: boolean }) {
+export function SignIn({ dev, initialCode = "" }: { dev: boolean; initialCode?: string }) {
   const [returning, setReturning] = useState(false);
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(initialCode);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [state, setState] = useState<"idle" | "busy" | "sent" | "error">("idle");
@@ -13,7 +13,7 @@ export function SignIn({ dev }: { dev: boolean }) {
   async function go() {
     setState("busy");
     try {
-      const r = await postJSON<{ redirect?: string }>("/api/airman/auth/signin", { code: returning ? "" : code, email, consent, returning });
+      const r = await postJSON<{ redirect?: string }>("/api/airman/auth/signin", { code: returning ? initialCode : code, email, consent, returning });
       if (r.redirect) window.location.href = r.redirect;
       else setState("sent");
     } catch (e) {

@@ -29,7 +29,7 @@ export function PublishPanel({ id, blocked, expectedAuthor }: { id: string; bloc
         <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} className="mt-1" />
         I have read this piece and approve its public release.
       </label>
-      {blocked && <p className="error m-0">Publishing is blocked until the findings above are fixed in Studiolo and re-sent.</p>}
+      {blocked && <p className="error m-0">Publishing is blocked until the findings above are fixed. Use Edit this lesson above, or fix it in Studiolo and re-send.</p>}
       {err && <p role="alert" className="error m-0">{err}</p>}
       <div className="flex flex-wrap gap-6">
         <button className="btn-gold" disabled={busy || blocked || !confirm || !author.trim()} onClick={() => act("publish")}>{err ? "Retry publish" : "Publish"}</button>

@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createHmac, randomInt, timingSafeEqual } from "crypto";
 import { env, supabaseConfigured, devStoreAllowed } from "./env";
+import { cohortForCode, addToCohort } from "./cohorts";
 import { store } from "./store";
 import { supabaseSession } from "./supabase-server";
 
@@ -61,9 +62,16 @@ export async function currentProfile(): Promise<Profile | null> {
   if (!who) return null;
   const db = store();
   const existing = await db.get<Profile>("profiles", { id: who.id });
-  if (existing) return existing;
   const jar = await cookies();
   const code = (jar.get("apex_invite")?.value ?? ("invite" in who ? who.invite : null) ?? undefined)?.toUpperCase();
+  if (existing) {
+    // A returning member who entered a cohort code joins that cohort with the profile they already have.
+    if (code && existing.role !== "comparison") {
+      const cohort = await cohortForCode(code);
+      if (cohort && (await addToCohort(existing.id, cohort.classId))) await audit(existing, "cohort.joined", cohort.classId, { code });
+    }
+    return existing;
+  }
   const invite = code ? await db.get<{ id: string; role: Role; unit: string | null; flight: string | null; class_id: string | null }>("invites", { code, active: true }) : null;
   const isEnvAdmin = Boolean(env.adminEmail && who.email === env.adminEmail);
   if (!invite && !isEnvAdmin) return null; // first sign-in needs an invite code
