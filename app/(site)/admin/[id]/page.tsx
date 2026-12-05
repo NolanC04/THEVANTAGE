@@ -7,6 +7,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import type { ImportDraft } from "@/lib/types";
 import type { StudioloPackage } from "@/lib/studiolo-package";
 import { PublishPanel } from "@/components/PublishPanel";
+import { DraftEditor } from "@/components/DraftEditor";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,7 @@ export default async function DraftPage({ params }: { params: Promise<{ id: stri
         )}
       </div>
       <article className="prose-v mt-10 rule-top pt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.body_md) }} />
+      {draft.status === "draft" && <DraftEditor id={draft.id} body={p.body_md} />}
       {draft.status === "draft" ? (
         <PublishPanel id={draft.id} blocked={findings.length > 0} expectedAuthor={p.author_of_record} />
       ) : (

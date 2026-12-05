@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { devAuth, devSignIn, currentProfile, homeOf } from "@/lib/airman/auth";
 import { sendMagicLink, RateLimited } from "@/lib/supabase-magic-link";
 import { store } from "@/lib/airman/store";
+import { cohortForCode } from "@/lib/airman/cohorts";
 import { env } from "@/lib/airman/env";
 import { ok, bad, fail, isEmail, str } from "@/lib/airman/api";
 
@@ -19,6 +20,10 @@ export async function POST(req: Request) {
       if (!invite && !envAdmin) return bad("That invite code isn't active. Check it with your facilitator.", 404);
       jar.set("apex_invite", code, { httpOnly: true, sameSite: "lax", maxAge: 3600, path: "/" });
       jar.set("apex_consent", "1", { httpOnly: true, sameSite: "lax", maxAge: 3600, path: "/" });
+    } else if (code) {
+      // Returning member joining a new cohort: the code rides along and adds them to it on sign-in.
+      if (!(await cohortForCode(code))) return bad("That cohort code isn't active. Check it with your facilitator.", 404);
+      jar.set("apex_invite", code, { httpOnly: true, sameSite: "lax", maxAge: 3600, path: "/" });
     }
     if (devAuth()) {
       await devSignIn(email);
@@ -27,8 +32,9 @@ export async function POST(req: Request) {
       return ok({ redirect: homeOf(p.role) });
     }
     // The invite and consent also ride on the account itself, so a link opened in another browser still finds them.
-    const data = !b.returning ? { apex_invite: code, apex_consent: "1" } : undefined;
-    await sendMagicLink(email, `${env.siteUrl}/airman/auth/confirm`, data);
+    const data: Record<string, string> | undefined = !b.returning ? { apex_invite: code, apex_consent: "1" } : code ? { apex_invite: code } : undefined;
+    const confirm = code ? `${env.siteUrl}/airman/auth/confirm?cohort=${encodeURIComponent(code)}` : `${env.siteUrl}/airman/auth/confirm`;
+    await sendMagicLink(email, confirm, data);
     return ok({ sent: true });
   } catch (e) {
     if (e instanceof RateLimited) return bad(e.message, 429);

@@ -1,9 +1,9 @@
 // Seed content: only what the approved canvas (docs/design/canvas) states. No invented module content.
 import type { Program, Module, Cohort, LibraryItem } from "./types";
+import STUDIOLO from "./studiolo-programs.json";
 
 const P = "/images/paintings/";
 const AAPEX_ID = "prog-aapex";
-const OWNERSHIP_ID = "prog-ownership";
 
 // Titles and painting mapping exactly as docs/design/canvas/Programs.html.
 const TRACKS: [number, string, string | null, string | null][] = [
@@ -63,24 +63,11 @@ export function seedData() {
       author_of_record: "Nolan Langford",
       published_at: SEEDED,
     },
-    {
-      id: OWNERSHIP_ID,
-      slug: "ownership",
-      word: "OWNERSHIP",
-      acronym: null,
-      family: null, // [NOLAN: family]
-      thesis: null,
-      pain_line: null,
-      tagline: "Members hear every release first. Their Almanac carries across all of them.",
-      cover_url: null,
-      cover_alt: null,
-      release_no: 2,
-      release_label: "Release 02 · [NOLAN: release date]",
-      status: "draft",
-      military_free: false,
-      author_of_record: null,
-      published_at: null,
-    },
+    ...STUDIOLO.map((sp): Program => ({
+      id: `prog-${sp.slug}`, slug: sp.slug, word: sp.word, acronym: null, family: sp.family as Program["family"],
+      thesis: sp.thesis, pain_line: sp.pain_line, tagline: sp.mantra, cover_url: sp.cover, cover_alt: sp.cover_alt,
+      release_no: null, release_label: null, status: "draft", military_free: false, author_of_record: null, published_at: null,
+    })),
   ];
   const modules: Module[] = TRACKS.map(([n, title, img, alt]) => ({
     id: `mod-aapex-${n}`,
@@ -97,6 +84,11 @@ export function seedData() {
     author_of_record: "Nolan Langford",
     published_at: SEEDED,
   }));
+  // Studiolo programs land as drafts: titled tracks, no body until a lesson draft is published.
+  for (const sp of STUDIOLO)
+    sp.modules.forEach((title, i) =>
+      modules.push({ id: `mod-${sp.slug}-${i + 1}`, program_id: `prog-${sp.slug}`, number: i + 1, title, phase: null, cover_url: null, cover_alt: null, body_md: null, gene_question: null, minutes: null, status: "draft", author_of_record: null, published_at: null }),
+    );
   const cohorts: Cohort[] = [
     { id: "cohort-founding", name: "Founding cohort", starts_on: null, info_session_on: null, seats: 20, open: true },
   ];
