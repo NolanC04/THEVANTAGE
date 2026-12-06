@@ -11,6 +11,8 @@ import { DomeEditor } from "@/components/DomeEditor";
 import { PostButton } from "@/components/PostButton";
 import { memberFrameworkEntries } from "@/lib/frameworks/entries";
 import { frameworkById } from "@/lib/frameworks/registry";
+import { refresh, type ReadingRow } from "@/lib/almanac/service";
+import { JOINT_MIN, type Enrollment } from "@/lib/almanac/completion";
 
 export const metadata: Metadata = { title: "Your library", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -45,6 +47,19 @@ export default async function Account() {
       }),
     )
   ).filter((x) => x !== null).sort((a, b) => (a.program.slug === "aapex" ? -1 : b.program.slug === "aapex" ? 1 : 0));
+  // The Almanac as readings: catch each unfinished program's reading up (idempotent), then list status only.
+  // An unrevealed reading never leaves the server.
+  const enrolled = await db.list<Enrollment>("enrollments", { member_id: member.id });
+  for (const e of enrolled.filter((x) => !x.completed_at)) {
+    const pr = programs.find((p) => p.slug === e.program_slug);
+    if (pr) await refresh(member, pr).catch((err) => console.error("almanac catch-up", err));
+  }
+  const [walks, readings] = await Promise.all([
+    db.list<Enrollment>("enrollments", { member_id: member.id }),
+    db.list<ReadingRow>("almanac_readings", { member_id: member.id }),
+  ]);
+  const revealed = new Set(readings.filter((x) => x.revealed_at).map((x) => x.scope));
+  const completedCount = walks.filter((w) => w.completed_at).length;
   const wordOf = (slug: string) => programs.find((p) => p.slug === slug)?.word ?? slug;
   const totalModules = shelves.reduce((n, s) => n + s.mods.length, 0);
   const totalSealed = shelves.reduce((n, s) => n + s.done.size, 0);
@@ -99,6 +114,35 @@ export default async function Account() {
             <h2 id="alm-h" className="h2-sm">My Almanac</h2>
             <p className="m-0 text-[14px]" style={{ color: "var(--color-muted)" }}>{totalSealed} of {totalModules} modules sealed{shelves.length > 1 ? ` across ${shelves.length} programs` : ""}</p>
           </div>
+          {walks.length > 0 && (
+            <ul className="mt-10 p-0 list-none">
+              {walks.map((w) => {
+                const shelf = shelves.find((x) => x.program.slug === w.program_slug);
+                const open = revealed.has(w.program_slug);
+                return (
+                  <li key={w.program_slug} className="rule-top py-6 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <p className="eyebrow text-[11px]">{wordOf(w.program_slug)} · {w.mode === "cohort" ? "with your cohort" : "self-paced"}</p>
+                      <p className="title text-[24px] mt-2 mb-0">{open ? "Your reading is ready." : "Being written as you work."}</p>
+                      {!open && (
+                        <p className="mt-1 mb-0 text-[14px]" style={{ color: "var(--color-muted)" }}>
+                          {w.mode === "cohort" ? "Opens when your cohort graduates." : `Opens when you finish the program${shelf ? ` · ${shelf.done.size} of ${shelf.mods.length} sealed` : ""}.`}
+                        </p>
+                      )}
+                    </div>
+                    {open && <Link className="btn-gold" href={`/account/almanac/${w.program_slug}`}>Open your reading</Link>}
+                  </li>
+                );
+              })}
+              <li className="rule-top py-6 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="eyebrow text-[11px]">Joint Almanac · every program, read together</p>
+                  <p className="title text-[24px] mt-2 mb-0">{revealed.has("joint") ? `Across ${completedCount} programs.` : "Opens with your second finished program."}</p>
+                </div>
+                {revealed.has("joint") && completedCount >= JOINT_MIN && <Link className="btn-gold" href="/account/almanac/joint">Open your joint reading</Link>}
+              </li>
+            </ul>
+          )}
           {shelves.map(({ program: pr, mods, done, next }) => (
             <div key={pr.id} className="mt-10">
               {shelves.length > 1 && (

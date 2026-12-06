@@ -112,6 +112,8 @@ export interface Cohort {
   info_session_on: string | null; // [NOLAN]
   seats: number;
   open: boolean;
+  program_slug: string;
+  graduated_at: string | null;
 }
 
 export interface ImportDraft {

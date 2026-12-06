@@ -62,6 +62,7 @@ export default async function Admin() {
         })}
       </ul>
       <h2 className="h2-sm mt-24">Cohort applications</h2>
+      <p className="body mt-3"><Link href="/admin/cohorts">Release modules and graduate cohorts →</Link></p>
       <ul className="mt-8 p-0 list-none text-[15px]">
         {apps.length === 0 && <li className="body rule-top pt-6">None yet.</li>}
         {apps.map((a) => (
