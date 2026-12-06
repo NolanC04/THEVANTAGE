@@ -48,6 +48,11 @@ export function seedData() {
     safety_flags: [],
     gene_reads: [],
     rater_scores: [],
+    field_sets: [],
+    peer_feedback: [],
+    applications: [],
+    version_notes: [],
+    field_manual: [],
   };
 }
 export { PHASES };

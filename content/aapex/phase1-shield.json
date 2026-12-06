@@ -1,0 +1,359 @@
+{
+  "phase": "shield",
+  "status": "DRAFT for Nolan's review (written 5 Dec 2026). Imports land as proposals; nothing reaches learners until approved.",
+  "modules": [
+    {
+      "n": 1,
+      "title": "Gratitude",
+      "dilemmas": [
+        {
+          "scenario": "Your flight just finished a 12-hour shift that went smoothly. At shift change, the incoming lead asks how it went. The honest answer is 'fine', but your mind keeps replaying the one radio call you fumbled.",
+          "options": ["Mention the fumbled call first, then the rest", "Report what worked, then the call as one item to fix", "Say 'fine' and move on"],
+          "tension": "Accuracy about risk versus accuracy about value. The fumble is real, but leading with it trains your attention to report only threat."
+        },
+        {
+          "scenario": "Your supervisor asks the flight to each name one good thing from the week at roll call. Half the flight groans. You think the exercise is forced, but you also noticed your wingman covered a post for you without being asked.",
+          "options": ["Name your wingman's cover, specifically", "Give a safe, general answer", "Pass, since forced gratitude is fake"],
+          "tension": "Authenticity versus practice. A forced format can still carry a true, specific observation."
+        },
+        {
+          "scenario": "Your car broke down, your PCS orders slipped, and your phone screen cracked in the same week. A friend tells you to 'focus on the positives.' You know that's not wrong, but it feels like it ignores real problems.",
+          "options": ["Fix the problems first, gratitude later", "Name what still works while fixing the problems", "Tell your friend the advice doesn't help"],
+          "tension": "Gratitude is not denial. The question is whether noticing what works competes with solving what doesn't, or makes it easier."
+        },
+        {
+          "scenario": "You've kept a gratitude list for nine days. Today you can only think of the same three items as yesterday: family, health, the gym. Writing them again feels pointless.",
+          "options": ["Write the same three, consistency matters", "Skip today rather than repeat", "Find one item from the last 24 hours you'd never have listed before"],
+          "tension": "Habit versus attention. Repeating the list keeps the routine but may stop training you to notice anything new."
+        },
+        {
+          "scenario": "A newer Airman in your section is struggling and says everything about this base is bad. You could point out what's good, or you could listen first.",
+          "options": ["Listen, then ask what's one thing that's working", "Correct the picture with facts about what's good", "Agree it's rough so they feel heard"],
+          "tension": "Presence before prescription. Correcting too early can make gratitude feel like a dismissal of what they're carrying."
+        }
+      ],
+      "framework": {
+        "name": "The Attention Ledger",
+        "kind": "sort",
+        "instruction": "Drag each moment from your last 24 hours into the column where your attention actually went first.",
+        "zones": ["Threat or deficit noticed first", "Value noticed first"],
+        "items_prompt": "Add six moments from the last 24 hours (a conversation, a meal, a task, a drive, a message, a decision).",
+        "reveal": "Most people place four or more in the threat column. That isn't a flaw; it's the negativity bias doing its job. The skill is moving one item per day across the line on purpose."
+      },
+      "check": [
+        "In your own words, what makes gratitude a trained skill rather than a mood?",
+        "Name one moment from today where threat-scanning displaced something of value in the same moment.",
+        "Why does a specific item ('he covered my post at 0300') do more than a general one ('my team')?"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Value-Based Goals",
+      "dilemmas": [
+        {
+          "scenario": "Your section chief says you should go for a career-broadening job that looks great on paper. You'd rather stay where you are and finish the certification you started. Everyone says the job is the smarter move.",
+          "options": ["Take the job, the timing won't come again", "Finish the certification first", "Ask what each choice says about what you value"],
+          "tension": "A goal that fits someone else's values versus one that fits yours. Smart on paper is not the same as aligned."
+        },
+        {
+          "scenario": "You set a goal to save $5,000 by December. Your best friend's wedding is in another state in August, and going would cost $1,200.",
+          "options": ["Skip the wedding and protect the goal", "Go and push the deadline", "Go and cut somewhere else to keep the goal"],
+          "tension": "The number versus the reason behind it. If the goal serves a value like family, skipping family to hit it defeats its purpose."
+        },
+        {
+          "scenario": "You wrote 'get promoted' as your top goal. When asked why, your honest answer is 'because that's what you're supposed to want.'",
+          "options": ["Keep it, promotion matters regardless", "Replace it with what promotion would get you", "Drop goals until you know what you want"],
+          "tension": "Inherited goals versus authored ones. A borrowed goal can still be worth pursuing, but it rarely survives hard weeks."
+        },
+        {
+          "scenario": "You value fitness, family and faith. This month, a new shift pattern means you can protect only two of the three routines.",
+          "options": ["Rank them and cut the third for now", "Shrink all three to keep each alive", "Rotate which one gets time each week"],
+          "tension": "Depth versus continuity. Keeping all three small preserves identity; ranking gives each one real progress."
+        },
+        {
+          "scenario": "A peer shows you their five-year plan, mapped to the month. You have a rough direction and no plan. You feel behind.",
+          "options": ["Build a detailed plan like theirs", "Write three values and one 90-day goal per value", "Keep your direction loose, it works for you"],
+          "tension": "Precision versus adaptability. Detailed plans feel safe; direction anchored in values survives orders you didn't plan for."
+        }
+      ],
+      "framework": {
+        "name": "The Internal Compass",
+        "kind": "map",
+        "instruction": "Place each of your current goals on the map: how much it matters to you, and how much time it actually gets.",
+        "axes": ["How much it reflects what I value (low to high)", "Time it gets each week (low to high)"],
+        "items_prompt": "Add up to six goals you are pursuing right now, including ones you inherited.",
+        "reveal": "Goals in the high-value, low-time corner are where your life and your values have drifted apart. Goals in the low-value, high-time corner are where your hours are going to someone else's priorities."
+      },
+      "check": [
+        "What's the difference between a goal and a value?",
+        "Name one of your goals and the value it serves. If you can't name the value, say so.",
+        "Why do value-based goals hold up better in hard weeks than goals chosen for status?"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Your Strengths",
+      "dilemmas": [
+        {
+          "scenario": "Your feedback says you're great at calming tense situations at the gate but weak on paperwork. Your supervisor wants you to spend the next quarter fixing the paperwork.",
+          "options": ["Spend the quarter fixing the weakness", "Get paperwork to 'good enough' and build the strength", "Ask for more de-escalation roles"],
+          "tension": "Fixing weaknesses versus building on strengths. Weaknesses that block the mission need a floor; strengths are where outsized results come from."
+        },
+        {
+          "scenario": "A peer is publicly praised for an idea you helped shape. You don't need credit, but it stings a little.",
+          "options": ["Say nothing, the team won", "Mention your part privately to your supervisor", "Ask the peer to share credit next time"],
+          "tension": "Humility versus visibility. Others can't put your strengths to use if no one knows they're there."
+        },
+        {
+          "scenario": "Everyone says you're a natural leader, so you're always picked as team lead. You'd rather be the technical expert, which you're also good at.",
+          "options": ["Keep leading, it's what the team needs", "Ask to lead one project and specialize on another", "Turn down the next lead role"],
+          "tension": "What others see in you versus what energizes you. A strength that drains you is a skill, not a strength."
+        },
+        {
+          "scenario": "You took a strengths survey and your top result is 'Harmony.' You think it makes you sound soft for Security Forces.",
+          "options": ["Ignore the result", "Find where harmony has helped on post", "Retake it until it says something else"],
+          "tension": "The label versus the use. A strength's worth comes from where you deploy it, not how it sounds."
+        },
+        {
+          "scenario": "Your strongest skill is fitness coaching, but the unit's need right now is training records. You could volunteer for either.",
+          "options": ["Volunteer for the records, it's the need", "Volunteer for fitness, it's your strength", "Offer to coach while learning the records"],
+          "tension": "Service versus leverage. Meeting the need builds trust; playing to strength builds results. Sometimes you can do both."
+        }
+      ],
+      "framework": {
+        "name": "The Strength Window",
+        "kind": "map",
+        "instruction": "Place each skill you have on the grid: how good you are at it, and how it leaves you feeling afterward.",
+        "axes": ["Performance (low to high)", "Energy afterward (drained to charged)"],
+        "items_prompt": "List eight things you do well or often at work or at home.",
+        "reveal": "High performance and charged energy is a strength. High performance and drained is a learned skill. Spend the most deliberate practice in the first corner."
+      },
+      "check": [
+        "What separates a strength from a skill you're merely good at?",
+        "Name one strength and one specific place you used it this month.",
+        "Why does building a strength usually return more than fixing a weakness?"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Reframe",
+      "dilemmas": [
+        {
+          "scenario": "You were passed over for a training slot that went to someone junior to you. Your first thought: 'They don't rate me.'",
+          "options": ["Accept the first read, it's probably true", "List two other explanations before deciding", "Ask your supervisor directly why"],
+          "tension": "Speed versus accuracy. The first story is fast and usually incomplete; checking costs a little pride and gains a lot of truth."
+        },
+        {
+          "scenario": "A friend texts 'we need to talk' and doesn't reply for three hours. By hour two you've built a whole story.",
+          "options": ["Wait it out without guessing", "Text back asking what's up", "Prepare for the worst-case conversation"],
+          "tension": "Preparation versus rumination. Some planning helps; a rehearsed worst case shapes how you show up."
+        },
+        {
+          "scenario": "You failed a fitness component for the first time. Your reframe is 'this is a chance to rebuild.' Your wingman says that sounds like an excuse.",
+          "options": ["Drop the reframe, own the failure", "Keep the reframe and name what you'll change", "Explain why it wasn't really your fault"],
+          "tension": "A reframe that changes action versus one that only changes feelings. The test is whether it leads to a different next step."
+        },
+        {
+          "scenario": "Your supervisor is short with you in front of the flight. You can read it as disrespect or as a bad day on their end.",
+          "options": ["Assume disrespect and address it", "Assume a bad day and let it go", "Note it, and raise it privately if it happens again"],
+          "tension": "Charity versus standards. Generous readings keep relationships; patterns still deserve a conversation."
+        },
+        {
+          "scenario": "A deployment is extended by two months. Some of your team call it a disaster; others call it more money and experience.",
+          "options": ["Side with the realists", "Side with the optimists", "Name both facts and choose what to do with the time"],
+          "tension": "Reframing is not choosing optimism. It's choosing the interpretation that leads to the most useful response."
+        }
+      ],
+      "framework": {
+        "name": "The BEAR Rewrite",
+        "kind": "sequence",
+        "instruction": "Take one recent event and work it through the four boxes in order: what Happened (only facts), the story you told, the alternative story, and the response each story leads to.",
+        "steps": ["Facts only", "First story", "Alternative story", "Response each story leads to"],
+        "items_prompt": "Pick one event from the past week that still bothers you.",
+        "reveal": "If both stories lead to the same response, the reframe is cosmetic. A real reframe changes what you do next."
+      },
+      "check": [
+        "What separates a reframe from positive thinking?",
+        "Name one event and the first story you told about it.",
+        "How do you know if a reframe is working?"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Balance Your Thinking",
+      "dilemmas": [
+        {
+          "scenario": "You're on a nine-day stretch. On day seven you notice you've started thinking every decision you make is wrong.",
+          "options": ["Push through, it's just fatigue", "Ask one person you trust to check one decision", "Stop making optional decisions until you've slept"],
+          "tension": "Trusting your judgment versus checking it. Tired thinking feels as certain as rested thinking."
+        },
+        {
+          "scenario": "A single bad comment on your EPB draft is all you can think about, even though the rest is strong.",
+          "options": ["Fix the one comment, ignore the rest", "Read the whole draft again before reacting", "Ask why the comment was made"],
+          "tension": "One data point versus the whole picture. The negative item is loud, not necessarily important."
+        },
+        {
+          "scenario": "Before a hard conversation, you're catastrophizing. A friend tells you to 'just stay positive.'",
+          "options": ["Try to stay positive", "Write the worst, best and most likely outcome", "Avoid the conversation until you feel better"],
+          "tension": "Optimism versus accuracy. Balanced thinking isn't positive thinking; it's thinking that matches the evidence."
+        },
+        {
+          "scenario": "You're certain a coworker dislikes you. The evidence: they didn't say hello twice this week.",
+          "options": ["Act on the read, keep your distance", "Say hello first and see what happens", "Ask someone else what they think"],
+          "tension": "Mind-reading versus testing. A small experiment costs less than a long assumption."
+        },
+        {
+          "scenario": "You did well on a hard task and your first thought is 'I got lucky.'",
+          "options": ["Accept it, staying humble is good", "List what you did that made it work", "Credit the team and move on"],
+          "tension": "Humility versus accuracy. Explaining away success is as distorted as explaining away failure."
+        }
+      ],
+      "framework": {
+        "name": "The Evidence Scale",
+        "kind": "scale",
+        "instruction": "Write one thought you're stuck on. Then slide it to where the evidence actually puts it, from 'definitely false' to 'definitely true', listing what moves it each way.",
+        "scale": ["Definitely false", "Definitely true"],
+        "items_prompt": "One thought that's been loud this week.",
+        "reveal": "Most stuck thoughts sit near 'definitely true' before the evidence and land in the middle after. The middle is usually where the useful action is."
+      },
+      "check": [
+        "What's the difference between balanced thinking and positive thinking?",
+        "Name one thinking trap you fell into this week.",
+        "What's one question you can ask to test a thought that feels certain?"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Social Capital",
+      "dilemmas": [
+        {
+          "scenario": "A sharp Airman from another flight messages you asking for advice on cross-training. You're busy and barely know them.",
+          "options": ["Reply briefly with one resource", "Set up 15 minutes to talk", "Leave it, you don't owe them"],
+          "tension": "Your time versus your network. Small help to people you barely know is how most valuable connections begin."
+        },
+        {
+          "scenario": "You hear good news from a friend: they just got the job they wanted. You're in a rough week.",
+          "options": ["Send a quick congrats text", "Call and ask them to tell you all of it", "Wait until you're in a better mood"],
+          "tension": "Your state versus their moment. How you respond to good news builds more connection than how you respond to bad news."
+        },
+        {
+          "scenario": "Your best friend on base PCSes next month. You can spend the time saying goodbye or start investing in new friendships.",
+          "options": ["Spend it with your friend", "Start meeting new people now", "Do both, with a plan"],
+          "tension": "Depth versus continuity. Strong connections end at PCS; a network that's only one person leaves you alone after."
+        },
+        {
+          "scenario": "A coworker always helps you but never asks for anything. You're starting to feel like you owe them.",
+          "options": ["Ask them what they need", "Help them without asking", "Accept the help, some people just give"],
+          "tension": "Balance versus generosity. Uneven exchanges can still be healthy, but noticing them keeps the relationship honest."
+        },
+        {
+          "scenario": "Your flight has a group chat that's mostly complaining. Leaving would look antisocial.",
+          "options": ["Stay and stay quiet", "Stay and post something useful once a week", "Mute it and connect one-on-one instead"],
+          "tension": "Belonging versus what you absorb. The groups you stay in shape what you think is normal."
+        }
+      ],
+      "framework": {
+        "name": "The Connection Map",
+        "kind": "map",
+        "instruction": "Place the people you interact with weekly by how much you trust them and how often you actually invest in the relationship.",
+        "axes": ["Trust (low to high)", "Investment from you (rare to regular)"],
+        "items_prompt": "Add up to ten people you talk to most weeks.",
+        "reveal": "High-trust people you rarely invest in are your easiest wins: one message this week changes the map."
+      },
+      "check": [
+        "What is social capital, in a sentence?",
+        "Name one high-trust person you haven't invested in lately.",
+        "Why does how you respond to someone's good news matter so much?"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Mindfulness",
+      "dilemmas": [
+        {
+          "scenario": "On a quiet post at 0300, your mind keeps drifting to an argument from yesterday. You're technically alert but not really present.",
+          "options": ["Let it drift, the post is quiet", "Bring attention back to the sound around you", "Replay the argument to solve it"],
+          "tension": "Rumination versus presence. The post being quiet is exactly when a wandering mind costs the most."
+        },
+        {
+          "scenario": "Someone suggests a five-minute breathing exercise before a high-stress task. It feels soft to you.",
+          "options": ["Skip it, focus on the task", "Try it once and judge by results", "Do it privately so no one sees"],
+          "tension": "Image versus performance. Many elite units train breath control because it works, not because it's soft."
+        },
+        {
+          "scenario": "You eat lunch every day scrolling your phone. You don't remember what you ate yesterday.",
+          "options": ["Change nothing, it's a break", "Put the phone away for one meal a day", "Use the time for something productive instead"],
+          "tension": "Rest versus attention. Scrolling feels like a break but often isn't one."
+        },
+        {
+          "scenario": "During a tense conversation, you feel your jaw tighten and heat in your chest.",
+          "options": ["Push through and keep talking", "Name it silently and slow your breathing", "Call a short pause"],
+          "tension": "Noticing versus reacting. Catching the body signal early buys you the choice of response."
+        },
+        {
+          "scenario": "Your mindfulness app gives you a two-minute daily practice. You've done it for a month and don't feel different.",
+          "options": ["Quit, it's not working", "Keep going, change takes time", "Test it: notice one moment a day you'd have missed before"],
+          "tension": "Feeling versus evidence. Attention training shows up in what you notice, not in how you feel during the practice."
+        }
+      ],
+      "framework": {
+        "name": "The Attention Flashlight",
+        "kind": "sort",
+        "instruction": "For one hour today, every time you notice your attention, place it in one of three zones.",
+        "zones": ["Past (replaying)", "Present (here)", "Future (rehearsing)"],
+        "items_prompt": "Log at least eight moments in an hour.",
+        "reveal": "There's no target ratio. The skill is the noticing itself: every time you catch the flashlight, you've already moved it."
+      },
+      "check": [
+        "What is mindfulness, without the word 'calm' in your answer?",
+        "Name one moment today when you noticed where your attention was.",
+        "Why does attention training matter most in quiet, low-stakes moments?"
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Physical Resilience",
+      "dilemmas": [
+        {
+          "scenario": "You get off a swing shift at 2300. The gym closes at midnight, and you also need sleep before a 0700 appointment.",
+          "options": ["Train, consistency matters", "Sleep, recovery is training", "Do a 15-minute session at home and sleep"],
+          "tension": "Training volume versus recovery. Sleep debt erases more than one skipped workout."
+        },
+        {
+          "scenario": "Your flight runs on energy drinks. You drink three a day and sleep badly.",
+          "options": ["Cut to one, before noon", "Keep going, it's how you get through", "Switch to coffee"],
+          "tension": "Short-term alertness versus long-term energy. Stimulants borrow energy; sleep is what pays it back."
+        },
+        {
+          "scenario": "A minor knee pain has lasted two weeks. Your PT test is in a month.",
+          "options": ["Train through it", "Get it checked at medical now", "Rest completely until the test"],
+          "tension": "Toughness versus durability. Small issues ignored become profiles; early attention keeps you training."
+        },
+        {
+          "scenario": "Your sleep schedule changes with every shift rotation. A friend says there's no point having a routine.",
+          "options": ["Agree and sleep when you can", "Keep a fixed pre-sleep routine whatever the hour", "Use sleep aids on rotation weeks"],
+          "tension": "Control versus acceptance. You can't control the hour, but you can control what comes before sleep."
+        },
+        {
+          "scenario": "You feel strong in the gym but low on energy at work. Your diet is mostly the dining facility and fast food.",
+          "options": ["Ignore it, training is what matters", "Change one meal a day for two weeks and compare", "Start a strict diet tomorrow"],
+          "tension": "One big change versus one small, testable one. The 14-day test tells you what works for your body."
+        }
+      ],
+      "framework": {
+        "name": "The Four Levers",
+        "kind": "scale",
+        "instruction": "Rate yourself honestly on the last seven days for each lever, then pick the single lowest one for your 14-day test.",
+        "scale": ["Poor", "Solid"],
+        "levers": ["Sleep", "Movement", "Fuel and hydration", "Recovery"],
+        "items_prompt": "One rating per lever, last seven days only.",
+        "reveal": "Raising the lowest lever usually returns more than pushing the highest one further."
+      },
+      "check": [
+        "Why does the program treat sleep as training, not rest?",
+        "Which of the four levers is lowest for you right now?",
+        "What's one change you could test for 14 days, and how would you know it worked?"
+      ]
+    }
+  ]
+}

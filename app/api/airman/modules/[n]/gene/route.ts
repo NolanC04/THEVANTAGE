@@ -29,7 +29,15 @@ export async function POST(req: Request, { params }: { params: Promise<{ n: stri
     }
     const asked = gene.length;
     const reflectPrompt = m.content.reflect_prompt ?? "";
+    // Attempt history: first call, dilemmas 2-5 and the check, so GENE asks about the change, not only the final answer.
+    const ds = m.content.dilemmas ?? [];
+    const attempt = [
+      ...(e.dilemmas ?? []).map((x) => `${x.i === 0 ? "First call" : `Dilemma ${x.i + 1}`}: "${ds[x.i]?.scenario ?? ""}" Picked: ${ds[x.i]?.options[x.choice] ?? x.choice}. Why: ${x.why}`),
+      ...(e.check_answers ? (m.content.check ?? []).map((q, k) => `Check ${k + 1}: ${q} Answer: ${e.check_answers!.answers[k] ?? ""}`) : []),
+      ...(e.remix && e.bridge ? [`Bridge before remix: ${e.bridge}`] : []),
+    ].join("\n");
     const { read, meta } = await geneRead({
+      attempt: attempt || undefined,
       reflectPrompt,
       answer: e.remix || e.bridge!,
       history: gene.filter((g) => g.a != null).map((g) => ({ q: g.q, a: g.a! })),

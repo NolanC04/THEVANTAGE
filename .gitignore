@@ -8,3 +8,7 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+# generated import bundles
+pilot-bundle.json
+operating-model-bundle.json

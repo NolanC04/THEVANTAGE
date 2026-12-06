@@ -6,8 +6,9 @@ import type { Slide } from "@/lib/airman/slides";
 import type { ModuleContent } from "@/lib/airman/program";
 import { CRISIS } from "@/lib/airman/privacy";
 import { Painting } from "@/components/airman/Painting";
+import { DilemmaCard, Workbench, Check, type DilemmaAnswer } from "./ModuleWork";
 
-type Entry = { bridge: string | null; bridge_at: string | null; remix: string | null; quick_check: number | null; gene: { q: string; a: string | null }[]; sealed_at: string | null; shared: boolean };
+type Entry = { bridge: string | null; bridge_at: string | null; remix: string | null; quick_check: number | null; gene: { q: string; a: string | null }[]; sealed_at: string | null; shared: boolean; dilemmas: DilemmaAnswer[]; check_answers: string[] | null; framework_data: Record<string, unknown> | null };
 
 function useAction() {
   const [busy, setBusy] = useState(false);
@@ -44,6 +45,11 @@ export function Player(props: { n: number; code: string; image: string | null; p
   const [share, setShare] = useState(entry.shared);
   const [qc, setQc] = useState<number | null>(entry.quick_check);
   const sealed = Boolean(entry.sealed_at);
+  const [calls, setCalls] = useState<DilemmaAnswer[]>(entry.dilemmas);
+  const [tensions, setTensions] = useState<Record<number, string>>({});
+  const dils = (content.dilemmas ?? []).map((d, k) => ({ ...d, tension: d.tension ?? tensions[k] }));
+  const locked = (a: DilemmaAnswer, t: string) => { setCalls((c) => [...c, a]); setTensions((x) => ({ ...x, [a.i]: t })); };
+  const first = calls.find((c) => c.i === 0);
 
   return (
     <main className="page" style={{ display: "grid", gap: 12, gridTemplateColumns: "minmax(0, 1fr)" }}>
@@ -91,7 +97,9 @@ export function Player(props: { n: number; code: string; image: string | null; p
       {slides.length <= 8 && i === 7 && <p className="help" style={{ margin: 0 }}>Slides 9–13 open after you submit your Bridge answer.</p>}
 
       <div id="activity">
-        {s.activity === "quick_check" && (
+        {s.activity === "first_call" && (dils[0] ? (
+          <DilemmaCard n={n} i={0} d={dils[0]} answer={first} onLocked={locked} label="FIRST CALL · BEFORE ANY TEACHING" disabled={sealed} />
+        ) : (
           <div className="card-activity">
             <span className="k">QUICK CHECK</span>
             {content.quick_check ? (
@@ -106,19 +114,26 @@ export function Player(props: { n: number; code: string; image: string | null; p
                 </div>
                 <button className="btn" style={{ marginTop: 10 }} disabled={qc == null || entry.quick_check != null || act.busy} onClick={() => act.run(`/api/airman/modules/${n}/quick-check`, { choice: qc })}>{entry.quick_check != null ? "Locked" : "Lock my answer"}</button>
               </>
-            ) : <p className="gap">[NOLAN: quick-check question and four options]</p>}
+            ) : <p className="gap">[NOLAN: dilemma 1 (scenario, three options, the tension)]</p>}
           </div>
-        )}
-        {s.activity === "roleplay" && (
-          <div className="card-activity">
-            <span className="k">ROLE-PLAY</span>
-            {content.roleplay ? (
-              <div style={{ display: "grid", gap: 8, marginTop: 8 }}>
-                <div className="card" style={{ padding: 10 }}><b>{content.roleplay.persona}</b><br />{content.roleplay.hook}</div>
-                {content.roleplay.beats.map((b, k) => <div key={k} className="card" style={{ padding: 10, marginLeft: k % 2 ? 24 : 0 }}>{b}</div>)}
-                <div className="card" style={{ padding: 10 }}><i>{content.roleplay.resolution}</i></div>
+        ))}
+        {s.activity === "dilemmas" && (
+          <div style={{ display: "grid", gap: 12 }}>
+            {content.framework ? <Workbench n={n} fw={content.framework} saved={entry.framework_data} sealed={sealed} /> : <div className="card-activity"><span className="k">FRAMEWORK</span><p className="gap">[NOLAN: this module&apos;s interactive framework]</p></div>}
+            {dils.slice(1).map((d, k) => (
+              <DilemmaCard key={k + 1} n={n} i={k + 1} d={d} answer={calls.find((c) => c.i === k + 1)} onLocked={locked} label={`DILEMMA ${k + 2} OF ${dils.length}`} disabled={sealed || !first} />
+            ))}
+            {dils.length > 1 && !first && <p className="help" style={{ margin: 0 }}>Make the first call on slide 4 before these open.</p>}
+            {content.roleplay && (
+              <div className="card-activity">
+                <span className="k">ROLE-PLAY</span>
+                <div style={{ display: "grid", gap: 8, marginTop: 8 }}>
+                  <div className="card" style={{ padding: 10 }}><b>{content.roleplay.persona}</b><br />{content.roleplay.hook}</div>
+                  {content.roleplay.beats.map((b, k) => <div key={k} className="card" style={{ padding: 10, marginLeft: k % 2 ? 24 : 0 }}>{b}</div>)}
+                  <div className="card" style={{ padding: 10 }}><i>{content.roleplay.resolution}</i></div>
+                </div>
               </div>
-            ) : <p className="gap">[NOLAN: role-play scenario: persona, hook, 3 decision beats, resolution]</p>}
+            )}
           </div>
         )}
         {s.activity === "bridge" && (
@@ -136,7 +151,10 @@ export function Player(props: { n: number; code: string; image: string | null; p
           </div>
         )}
         {s.activity === "unveil" && (
-          <div className="card-activity"><span className="k">YOUR BRIDGE ANSWER</span><p className="serif" style={{ fontSize: 18 }}>{entry.bridge}</p></div>
+          <div style={{ display: "grid", gap: 12 }}>
+            <div className="card-activity"><span className="k">YOUR BRIDGE ANSWER</span><p className="serif" style={{ fontSize: 18 }}>{entry.bridge}</p></div>
+            {content.check?.length ? <Check n={n} questions={content.check} saved={entry.check_answers} firstCall={first && dils[0] ? `${dils[0].options[first.choice]} (${first.why})` : null} /> : null}
+          </div>
         )}
         {s.activity === "remix" && (
           <div className="card-activity">
