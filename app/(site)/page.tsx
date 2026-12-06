@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { PHASES } from "@/lib/seed";
 import { Nocturnes } from "@/components/Nocturnes";
+import { Method } from "@/components/survey/Method";
+import { ClaimsLadder } from "@/components/survey/ClaimsLadder";
+import { Independents } from "@/components/survey/Independents";
 
 const P = "/images/paintings/";
 const phaseArt = [
@@ -49,7 +52,9 @@ export default function Home() {
         </p>
       </section>
 
-      <section id="phases" aria-labelledby="phases-h" className="wrap pb-[var(--section)]">
+      <Method />
+
+      <section id="phases" aria-labelledby="phases-h" className="section wrap">
         <div className="rule-top flex flex-wrap items-baseline justify-between gap-6 pt-8">
           <h2 id="phases-h" className="h2-sm">AAPEX, in three movements</h2>
           <Link href="/programs/aapex" className="text-[14px] tracking-[.04em]">All twenty-four modules →</Link>
@@ -94,6 +99,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ClaimsLadder />
 
       <section aria-labelledby="ways" className="section wrap">
         <h2 id="ways" className="h2 text-center">Three ways in</h2>
@@ -171,16 +178,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section aria-label="Epigraph" className="wrap pb-[var(--section)] text-center">
-        <figure className="m-0 mx-auto max-w-[40rem]">
-          <blockquote className="quote m-0 text-[clamp(24px,2.6vw,32px)] leading-[1.4]">
-            If I am not for myself, who will be for me? If I am only for myself, what am I? And if not now, when?
-          </blockquote>
-          <figcaption className="mt-6 text-[13px] tracking-[.04em]" style={{ color: "var(--color-dim)" }}>
-            Hillel the Elder, Pirkei Avot 1:14
-          </figcaption>
-        </figure>
-      </section>
+      <Independents />
     </>
   );
 }

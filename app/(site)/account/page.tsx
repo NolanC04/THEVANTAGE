@@ -17,7 +17,8 @@ export const dynamic = "force-dynamic";
 
 const TIER_LABEL = { free: "Begin (free)", library: "The Vantage Library", cohort: "The Vantage Cohort", military: "Military and veteran access" } as const;
 
-export default async function Account() {
+export default async function Account({ searchParams }: { searchParams: Promise<{ binder?: string }> }) {
+  const { binder } = await searchParams;
   const member = await currentMember();
   if (!member) redirect("/begin?next=/account");
   const db = store();
@@ -45,8 +46,7 @@ export default async function Account() {
       }),
     )
   ).filter((x) => x !== null).sort((a, b) => (a.program.slug === "aapex" ? -1 : b.program.slug === "aapex" ? 1 : 0));
-  const wordOf = (slug: string) => programs.find((p) => p.slug === slug)?.word ?? slug;
-  const totalModules = shelves.reduce((n, s) => n + s.mods.length, 0);
+    const totalModules = shelves.reduce((n, s) => n + s.mods.length, 0);
   const totalSealed = shelves.reduce((n, s) => n + s.done.size, 0);
   const seats = cohort ? cohort.seats - (await seatsTaken(cohort.id)) : 0;
   const sealedSet = new Set(sealed.filter((s) => s.program_slug === "aapex").map((s) => s.module_number));
@@ -97,44 +97,77 @@ export default async function Account() {
         <section id="almanac" aria-labelledby="alm-h" className="px-5 md:px-[72px] py-20 md:py-[120px]">
           <div className="rule-top pt-7 flex flex-wrap items-baseline justify-between gap-4">
             <h2 id="alm-h" className="h2-sm">My Almanac</h2>
-            <p className="m-0 text-[14px]" style={{ color: "var(--color-muted)" }}>{totalSealed} of {totalModules} modules sealed{shelves.length > 1 ? ` across ${shelves.length} programs` : ""}</p>
+            <p className="m-0 text-[14px]" style={{ color: "var(--color-muted)" }}>{totalSealed} of {totalModules} entries sealed{shelves.length > 1 ? ` across ${shelves.length} programs` : ""}</p>
           </div>
-          {shelves.map(({ program: pr, mods, done, next }) => (
-            <div key={pr.id} className="mt-10">
-              {shelves.length > 1 && (
-                <p className="eyebrow flex flex-wrap justify-between gap-3">
-                  <span>{pr.word}</span>
-                  <span style={{ color: "var(--color-muted)" }}>{done.size} of {mods.length}</span>
-                </p>
-              )}
-              <div className="grid gap-3 mt-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(120px, 30%), 1fr))" }}>
-                {mods.map((t) =>
-                  done.has(t.number) && t.cover_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={t.id} src={t.cover_url} alt={`${pr.word} module ${t.number} sealed`} className="aspect-[4/3] w-full object-cover" />
-                  ) : done.has(t.number) ? (
-                    <div key={t.id} className="aspect-[4/3] flex items-center justify-center title text-[28px]" style={{ background: "var(--color-surface)", color: "var(--color-gold)" }}>I</div>
-                  ) : next?.number === t.number ? (
-                    <Link key={t.id} href={`/programs/${pr.slug}/${t.number}`} className="aspect-[4/3] flex items-center justify-center border border-[var(--color-gold)] text-[12px] tracking-[.2em] no-underline" style={{ color: "var(--color-gold)" }}>{t.number} · NOW</Link>
-                  ) : (
-                    <div key={t.id} className="aspect-[4/3] flex items-center justify-center border border-[var(--color-rule)] text-[13px]" style={{ color: "var(--color-dim)" }}>{t.number}</div>
-                  ),
-                )}
+          {(() => {
+            // The binder: one kraft tab per program shelf; the open tab shows its entries and its reading.
+            const open = shelves.find((x) => x.program.slug === binder) ?? shelves[0];
+            if (!open) return null;
+            const { program: pr, mods, done, next } = open;
+            const entryFor = (n: number) => sealed.find((e) => e.program_slug === pr.slug && e.module_number === n);
+            const finished = mods.length > 0 && done.size === mods.length;
+            return (
+              <div className="mt-10">
+                <nav aria-label="Almanac programs" className="flex gap-1.5 overflow-x-auto pl-4 md:pl-6">
+                  {shelves.map((x) => (
+                    <Link key={x.program.id} href={`/account?binder=${x.program.slug}#almanac`} className="binder-tab" aria-current={x.program.slug === pr.slug ? "page" : undefined}>
+                      {x.program.word} · {x.done.size}/{x.mods.length}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="p-3 md:p-6 border border-[var(--color-ink)]" style={{ background: "var(--color-kraft)" }}>
+                  <div className="sheet grid lg:grid-cols-[1.35fr_1fr] border border-[var(--color-ink)]">
+                    <div className="p-6 md:p-8 lg:border-r border-[var(--color-ink)]">
+                      <p className="sheet-label">{pr.word} · Entries</p>
+                      <ol className="mt-5 p-0 list-none">
+                        {mods.map((t) => {
+                          const e = entryFor(t.number);
+                          const now = !e && next?.number === t.number;
+                          const row = (
+                            <span className="grid grid-cols-[40px_1fr_auto] gap-3 items-center py-3.5">
+                              <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-ink-muted)" }}>{String(t.number).padStart(2, "0")}</span>
+                              <span className="title text-[20px]" style={{ color: e || now ? "var(--color-ink)" : "var(--color-ink-muted)" }}>{t.title}</span>
+                              {e ? <span className="stamp" style={{ color: "var(--color-field)" }}>Sealed</span>
+                                : now ? <span className="stamp" style={{ color: "var(--color-ink)" }}>Now</span>
+                                : <span className="stamp" style={{ color: "var(--color-ink-muted)", borderColor: "transparent" }}>Not yet</span>}
+                            </span>
+                          );
+                          return (
+                            <li key={t.id} className="sheet-rule-faint">
+                              {e ? (
+                                <details>
+                                  <summary>{row}</summary>
+                                  <div className="pb-5 pl-[52px]">
+                                    <p className="sheet-label">Sealed {new Date(e.sealed_at).toLocaleDateString()}</p>
+                                    <p className="title text-[20px] mt-2 mb-0">{e.question}</p>
+                                    <p className="body mt-2 mb-0 text-[15px]">{e.answer}</p>
+                                    <p className="mt-3 mb-0 pl-4 border-l border-[var(--color-ink)] text-[15px]">{e.gene_reply}</p>
+                                  </div>
+                                </details>
+                              ) : now ? (
+                                <Link href={`/programs/${pr.slug}/${t.number}`} className="block no-underline">{row}</Link>
+                              ) : (
+                                row
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    </div>
+                    <div className="p-6 md:p-8 flex flex-col gap-5 lg:sticky lg:top-6 self-start w-full box-border">
+                      <p className="sheet-label">Your reading</p>
+                      <div className="min-h-[320px] border border-[var(--color-ink)] flex flex-col items-center justify-center gap-3 p-8 text-center" style={{ background: "repeating-linear-gradient(0deg, var(--color-paper-2) 0 31px, var(--color-ink-rule) 31px 32px)" }}>
+                        <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="20" width="24" height="18" fill="none" stroke="currentColor" strokeWidth="2" /><path d={finished ? "M15 20 V14 a7 7 0 0 1 14 0" : "M15 20 V14 a7 7 0 0 1 14 0 V20"} fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+                        <p className="title text-[22px] m-0">{finished ? `Every ${pr.word} entry is sealed.` : `Sealed until you finish ${pr.word}.`}</p>
+                        <p className="m-0 text-[15px]" style={{ color: "var(--color-ink-muted)" }}>{done.size} of {mods.length} entries written.</p>
+                      </div>
+                      <p className="m-0 text-[14px]" style={{ color: "var(--color-ink-muted)" }}>No points, streaks or scores. The binder fills as you do the work.</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
-          {sealed.length > 0 && (
-            <ol className="mt-14 p-0 list-none">
-              {sealed.sort((a, b) => a.program_slug.localeCompare(b.program_slug) || a.module_number - b.module_number).map((s) => (
-                <li key={s.id} className="rule-top py-6">
-                  <p className="eyebrow text-[11px]">{shelves.length > 1 ? `${wordOf(s.program_slug)} · ` : ""}Module {s.module_number} · sealed {new Date(s.sealed_at).toLocaleDateString()}</p>
-                  <p className="title text-[22px] mt-3 mb-0">{s.question}</p>
-                  <p className="body mt-2 mb-0 text-[15px]">{s.answer}</p>
-                  <p className="mt-3 mb-0 pl-4 border-l border-[var(--color-gold)] text-[15px]">{s.gene_reply}</p>
-                </li>
-              ))}
-            </ol>
-          )}
+            );
+          })()}
           {frameworks.length > 0 && (
             <div className="mt-14">
               <p className="eyebrow">Frameworks you&apos;ve worked</p>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { programBySlug, tracklist } from "@/lib/content";
+import { programBySlug, tracklist, stationOf } from "@/lib/content";
 import { currentMember } from "@/lib/auth";
 import { store } from "@/lib/store";
 import { PostButton } from "@/components/PostButton";
@@ -42,36 +42,51 @@ export default async function Preorder({ params, searchParams }: { params: Promi
         <ol className="mt-5 p-0 list-none">
           {tracks.map((t) => (
             <li key={t.id} className="rule-top py-3 flex gap-5 items-baseline">
-              <span className="text-[12px] tracking-[.2em] w-8 shrink-0" style={{ color: "var(--color-dim)" }}>{String(t.number).padStart(2, "0")}</span>
+              <span className="w-8 shrink-0" style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-dim)" }}>{String(t.number).padStart(2, "0")}</span>
               <span className="title text-[20px]">{t.title}</span>
             </li>
           ))}
         </ol>
       </div>
       <div className="md:sticky md:top-[120px]">
-        <p className="eyebrow">{p.family} · Preorder</p>
+        <p className="eyebrow">{stationOf(p.slug) ? `Station ${String(stationOf(p.slug)).padStart(2, "0")} · ` : ""}{p.family} · Preorder</p>
         <h1 className="display mt-5 leading-none" style={{ fontSize: "clamp(52px,7vw,96px)" }}>{p.word}</h1>
         {p.tagline && <p className="title italic text-[22px] mt-5 mb-0" style={{ color: "var(--color-gold)" }}>{p.tagline}</p>}
         {p.thesis && <p className="body mt-6">{/[.!?]$/.test(p.thesis) ? p.thesis : `${p.thesis}.`}</p>}
-        <ul className="mt-8 p-0 list-none grid gap-2 text-[15px]" style={{ color: "var(--color-muted)" }}>
-          <li>{tracks.length} self-paced modules, each with a lesson, a practice rep, a scenario and an Almanac entry</li>
-          <li>Your Almanac for this program, private to you</li>
-          <li>Modules open as they&apos;re released; you&apos;re notified at each one</li>
-        </ul>
-        <p className="title text-[34px] mt-10 mb-0">[NOLAN: preorder price]</p>
 
-        <div className="mt-8">
-          {done || mine ? (
-            <p className="body m-0" role="status">
-              {mine?.status === "paid" ? `You've preordered ${p.word}.` : `Your place in ${p.word} is reserved. No charge today; we'll email you when preorders open with a price.`}
-            </p>
-          ) : !member ? (
-            <Link className="btn-gold" href={`/begin?next=${encodeURIComponent(`/programs/${p.slug}/preorder`)}`}>Sign in to preorder</Link>
-          ) : (
-            <PostButton endpoint="/api/preorder" body={{ slug: p.slug }} label={priced ? `Preorder ${p.word}` : `Reserve my place in ${p.word}`} />
-          )}
+        <div className="sheet mt-10 border border-[var(--color-ink)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 px-6 md:px-8 py-5 border-b border-[var(--color-ink)]">
+            <p className="sheet-label">Order sheet · {p.word}</p>
+            <p className="title text-[28px] m-0">[NOLAN: preorder price]</p>
+          </div>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 m-0 px-6 md:px-8 py-6 text-[15px]">
+            <dt className="sheet-label pt-1">Modules</dt><dd className="m-0">{tracks.length}, self-paced</dd>
+            <dt className="sheet-label pt-1">Each holds</dt><dd className="m-0">A lesson, a practice rep, a scenario and an Almanac entry</dd>
+            <dt className="sheet-label pt-1">Almanac</dt><dd className="m-0">Private to you; facilitators and admins can&apos;t open it</dd>
+            <dt className="sheet-label pt-1">Opens</dt><dd className="m-0">Module by module as each is released; you&apos;re emailed at each one</dd>
+          </dl>
+          <div className="px-6 md:px-8 pb-8 grid gap-3">
+            {mine?.status === "paid" ? (
+              <p className="m-0 text-[16px]" role="status"><span className="stamp mr-3" style={{ color: "var(--color-field)" }}>Paid</span>You&apos;ve preordered {p.word}.</p>
+            ) : !member ? (
+              <Link className="btn-ink" href={`/begin?next=${encodeURIComponent(`/programs/${p.slug}/preorder`)}`}>Sign in to preorder</Link>
+            ) : (
+              <>
+                {(done || mine) && (
+                  <p className="m-0 text-[16px]" role="status">
+                    <span className="stamp mr-3" style={{ color: "var(--color-field)" }}>Reserved</span>
+                    Your place in {p.word} is held. {priced ? "Pay now or when it opens." : "No charge today; we'll email you when the price is set."}
+                  </p>
+                )}
+                {priced && <PostButton endpoint="/api/preorder" body={{ slug: p.slug, mode: "pay" }} label="Preorder and pay" variant="ink" />}
+                {!mine && !done && (
+                  <PostButton endpoint="/api/preorder" body={{ slug: p.slug, mode: "reserve" }} label={priced ? "Reserve now, pay when it opens" : `Reserve my place in ${p.word}`} variant={priced ? "ink-line" : "ink"} />
+                )}
+              </>
+            )}
+            {!priced && !mine && <p className="m-0 text-[13px]" style={{ color: "var(--color-ink-muted)" }}>Reservations are free and hold your place until the price is set.</p>}
+          </div>
         </div>
-        {!priced && !mine && <p className="mt-4 mb-0 text-[13px]" style={{ color: "var(--color-dim)" }}>Reservations are free and hold your place until the price is set.</p>}
         <Link href="/programs" className="inline-block mt-10 text-[14px]">← All programs</Link>
       </div>
     </section>

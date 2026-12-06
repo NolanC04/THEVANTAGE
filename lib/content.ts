@@ -1,6 +1,7 @@
 import "server-only";
 import { store } from "./store";
 import type { Program, Module, LibraryItem, Cohort, Purchase } from "./types";
+import STUDIOLO from "./studiolo-programs.json";
 
 export async function publishedPrograms() {
   return store().list<Program>("programs", { status: "published" }, { column: "release_no" });
@@ -42,8 +43,14 @@ export async function purchasesOf(memberId: string) {
 export interface CircuitCard {
   slug: string; word: string; family: string | null; thesis: string | null; pain_line: string | null; tagline: string | null;
   cover_url: string | null; cover_alt: string | null; state: "out" | "preorder";
+  /** Station number: the program's place in the Studiolo catalogue (null for the flagship). */
+  station: number | null;
   tracks: { number: number; title: string; aim: string | null }[];
 }
+
+const STATIONS = new Map(STUDIOLO.map((sp, i) => [sp.slug, i + 1]));
+/** A program's station number, from its place in the Studiolo catalogue. */
+export const stationOf = (slug: string): number | null => STATIONS.get(slug) ?? null;
 
 /** Albums on the /programs circuit: published albums (out now) and albums open for preorder. Drafts never appear. */
 export async function circuitPrograms(): Promise<CircuitCard[]> {
@@ -56,6 +63,7 @@ export async function circuitPrograms(): Promise<CircuitCard[]> {
       return {
         slug: p.slug, word: p.word, family: p.family, thesis: p.thesis, pain_line: p.pain_line, tagline: p.tagline,
         cover_url: p.cover_url, cover_alt: p.cover_alt, state: p.status === "published" ? ("out" as const) : ("preorder" as const),
+        station: stationOf(p.slug),
         tracks: mods.map((m) => ({ number: m.number, title: m.title, aim: m.aim ?? null })),
       };
     });

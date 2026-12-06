@@ -124,3 +124,56 @@ details summary::-webkit-details-marker { display: none; }
 .circuit-art img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
 .circuit-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px 18px; }
 @media (prefers-reduced-motion: reduce) { .circuit-card { transition: none; } }
+
+/* Survey sheets (5 Dec 2026 refresh): paper inserts bound into the dark classical book.
+   The ground stays dark with oil paintings; working surfaces (method, order forms, the Almanac binder) are survey paper:
+   warm paper, navy ink, kraft tabs, a faint survey grid and IBM Plex Mono sheet labels. Gold stays the accent on dark; ink on paper. */
+:root {
+  --color-paper: #efe9db;
+  --color-paper-2: #f6f2e8;
+  --color-ink: #1f2a3a;
+  --color-ink-muted: #45453f;
+  --color-ink-rule: #cfc6b2;
+  --color-kraft: #c8a97e;
+  --color-kraft-2: #dcc7a4;
+  --color-field: #0b2e1f;
+  --color-field-2: #1a4630;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@layer components {
+.sheet {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(rgba(31,42,58,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31,42,58,.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--color-ink);
+}
+.sheet a { color: var(--color-ink); }
+.sheet a:hover { color: var(--color-field); }
+.sheet a:focus-visible, .sheet button:focus-visible, .sheet input:focus-visible, .sheet textarea:focus-visible { outline-color: var(--color-ink); }
+.sheet .title, .sheet .h2, .sheet .h2-sm, .sheet .display { color: var(--color-ink); }
+.sheet .body { color: var(--color-ink-muted); }
+.sheet-label { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-muted); }
+.on-dark .sheet-label, .sheet-label.on-dark { color: var(--color-kraft); }
+.sheet-rule { border-top: 1px solid var(--color-ink); }
+.sheet-rule-faint { border-top: 1px solid var(--color-ink-rule); }
+.btn-ink {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box;
+  background: var(--color-ink); color: var(--color-paper) !important; text-decoration: none; border: none; cursor: pointer;
+  padding: 16px 28px; font: 500 15px/1 var(--font-body); letter-spacing: .04em;
+}
+.btn-ink:hover { background: var(--color-field); }
+.btn-ink:disabled { opacity: .5; cursor: not-allowed; }
+.btn-ink-line {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box;
+  background: transparent; color: var(--color-ink) !important; text-decoration: none; border: 1px solid var(--color-ink); cursor: pointer;
+  padding: 14px 24px; font: 400 15px/1 var(--font-body); letter-spacing: .04em;
+}
+.btn-ink-line:hover { background: rgba(31,42,58,.06); }
+.sheet .field label { color: var(--color-ink-muted); }
+.sheet .field input, .sheet .field textarea, .sheet .field select { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+.stamp { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border: 1px solid currentColor; white-space: nowrap; }
+.binder-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--color-ink); border-bottom: none; background: var(--color-kraft-2); color: var(--color-ink) !important; text-decoration: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.binder-tab[aria-current="page"] { background: var(--color-kraft); font-weight: 500; }
+}

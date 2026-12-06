@@ -3,14 +3,14 @@ import { useState } from "react";
 import { postJSON } from "@/lib/client-fetch";
 
 /** Posts, then follows a returned url. Loud failure with Retry. */
-export function PostButton({ endpoint, body, label, variant = "gold" }: { endpoint: string; body?: unknown; label: string; variant?: "gold" | "line" }) {
+export function PostButton({ endpoint, body, label, variant = "gold" }: { endpoint: string; body?: unknown; label: string; variant?: "gold" | "line" | "ink" | "ink-line" }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   return (
     <div>
       <button
         type="button"
-        className={variant === "gold" ? "btn-gold" : "btn-line"}
+        className={{ gold: "btn-gold", line: "btn-line", ink: "btn-ink", "ink-line": "btn-ink-line" }[variant]}
         disabled={busy}
         onClick={async () => {
           setBusy(true);
