@@ -9,6 +9,9 @@ import { seedData } from "./seed";
 
 export type TableName =
   | "members"
+  | "intake"
+  | "feedback"
+  | "favorites"
   | "programs"
   | "preorders"
   | "modules"
@@ -39,6 +42,7 @@ export interface Store {
   update<T>(table: TableName, match: Match, patch: Row): Promise<T[]>;
   upsert<T>(table: TableName, row: Row, onConflict: string): Promise<T>;
   count(table: TableName, match?: Match): Promise<number>;
+  remove(table: TableName, match: Match): Promise<number>;
 }
 
 let admin: SupabaseClient | null = null;
@@ -94,6 +98,13 @@ const supabaseStore: Store = {
       const { count, error } = await q;
       if (error) throw new Error(`${table}: ${error.message}`);
       return count ?? 0;
+    });
+  },
+  async remove(table, match) {
+    return withRetry(async () => {
+      const { data, error } = await supabaseAdmin().from(table).delete().match(match as Record<string, string>).select("member_id");
+      if (error) throw new Error(`${table}: ${error.message}`);
+      return (data ?? []).length;
     });
   },
 };
@@ -170,6 +181,13 @@ const devStore: Store = {
   },
   async count(table, match) {
     return ((await readDb())[table] ?? []).filter((r) => matches(r, match)).length;
+  },
+  async remove(table, match) {
+    return mutate((db) => {
+      const before = (db[table] ?? []).length;
+      db[table] = (db[table] ?? []).filter((r) => !matches(r, match));
+      return before - db[table].length;
+    });
   },
 };
 

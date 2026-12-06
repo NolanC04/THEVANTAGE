@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { currentMember } from "@/lib/auth";
 import type { Metadata } from "next";
 import { programBySlug, tracklist } from "@/lib/content";
 import { PHASES } from "@/lib/seed";
@@ -31,7 +32,7 @@ function Tile({ slug, m }: { slug: string; m: Module }) {
       ) : (
         <div className="aspect-[4/3] flex flex-col items-center justify-center gap-3 border border-[var(--color-gold)]" style={{ background: "var(--color-surface)" }}>
           <span className="title text-[56px] font-light" style={{ color: "var(--color-gold)" }}>{roman(m.number)}</span>
-          {m.number === 1 && <span className="eyebrow text-[11px]">Free lead single</span>}
+          {m.number === 1 && <span className="eyebrow text-[11px]">Free first module</span>}
         </div>
       )}
       <p className="mt-[18px] mb-0 text-[12px] tracking-[.24em]" style={{ color: "var(--color-dim)" }}>{String(m.number).padStart(2, "0")}</p>
@@ -40,8 +41,10 @@ function Tile({ slug, m }: { slug: string; m: Module }) {
   );
 }
 
-export default async function ProgramAlbum({ params }: { params: Promise<{ slug: string }> }) {
+/** A program's narrative journey: its modules in order. Programs sit behind sign-in; the modules inside don't ask again. */
+export default async function ProgramJourney({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (!(await currentMember())) redirect(`/begin?next=${encodeURIComponent(`/programs/${slug}`)}`);
   const program = await programBySlug(slug);
   if (!program || program.status !== "published") notFound();
   const tracks = await tracklist(program.id);
@@ -76,7 +79,7 @@ export default async function ProgramAlbum({ params }: { params: Promise<{ slug:
         <section key={ph?.key ?? "all"} aria-labelledby={`ph-${ph?.key ?? "all"}`} className="wrap pt-[var(--section)]">
           <div className="rule-top flex flex-wrap items-baseline gap-x-8 gap-y-4 pt-7">
             {ph && <p className="eyebrow">{ph.label}</p>}
-            <h2 id={`ph-${ph?.key ?? "all"}`} className="h2-sm">{ph?.name ?? "Tracklist"}</h2>
+            <h2 id={`ph-${ph?.key ?? "all"}`} className="h2-sm">{ph?.name ?? "The modules"}</h2>
           </div>
           <div className="grid gap-x-8 gap-y-14 mt-14" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(260px, 100%), 1fr))" }}>
             {list.map((m) => <Tile key={m.id} slug={program.slug} m={m} />)}

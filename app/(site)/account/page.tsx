@@ -23,7 +23,9 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   if (!member) redirect("/begin?next=/account");
   const db = store();
   const program = await programBySlug("aapex");
-  const [tracks, sealed, domeRow, purchases, cohort, frameworks] = await Promise.all([
+  const [intake, tracks, sealed, domeRow, purchases, cohort, frameworks] = await Promise.all([
+    db.get("intake", { member_id: member.id }),
+    // (feedback rows are read below, beside the sealed entries they follow)
     program ? tracklist(program.id) : Promise.resolve([]),
     // Almanac: only the signed-in member's own entries (RLS enforces the same on direct API access).
     db.list<AlmanacEntry>("almanac_entries", { member_id: member.id }),
@@ -48,6 +50,9 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   ).filter((x) => x !== null).sort((a, b) => (a.program.slug === "aapex" ? -1 : b.program.slug === "aapex" ? 1 : 0));
     const totalModules = shelves.reduce((n, s) => n + s.mods.length, 0);
   const totalSealed = shelves.reduce((n, s) => n + s.done.size, 0);
+  // Every sealed module asks once for its after-check, measured against the baseline.
+  const sent = await db.list<{ program_slug: string; module_number: number }>("feedback", { member_id: member.id });
+  const feedbackDue = sealed.filter((e) => !sent.some((f) => f.program_slug === e.program_slug && f.module_number === e.module_number));
   const seats = cohort ? cohort.seats - (await seatsTaken(cohort.id)) : 0;
   const sealedSet = new Set(sealed.filter((s) => s.program_slug === "aapex").map((s) => s.module_number));
   const current = tracks.find((t) => !sealedSet.has(t.number) && program && moduleGate(member, program, t).open) ?? null;
@@ -93,6 +98,18 @@ export default async function Account({ searchParams }: { searchParams: Promise<
             )}
           </div>
         </section>
+
+        {(!intake || feedbackDue.length > 0) && (
+          <section aria-label="Feedback" className="sheet px-5 md:px-[72px] py-8" style={{ ["--fb-on" as string]: "var(--color-paper)" }}>
+            <p className="sheet-label">Your part in the feedback loop</p>
+            <ul className="mt-4 mb-0 p-0 list-none grid gap-2">
+              {!intake && <li><Link href="/onboarding?next=/account" className="title text-[22px]">Start here: set your baseline (five minutes) →</Link></li>}
+              {feedbackDue.slice(0, 4).map((e) => (
+                <li key={`${e.program_slug}-${e.module_number}`}><Link href={`/programs/${e.program_slug}/${e.module_number}#feedback`} className="text-[17px]">How did {e.program_slug === "aapex" ? "AAPEX" : e.program_slug.toUpperCase()} module {String(e.module_number).padStart(2, "0")} land? Two minutes →</Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section id="almanac" aria-labelledby="alm-h" className="px-5 md:px-[72px] py-20 md:py-[120px]">
           <div className="rule-top pt-7 flex flex-wrap items-baseline justify-between gap-4">
@@ -170,7 +187,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           })()}
           {frameworks.length > 0 && (
             <div className="mt-14">
-              <p className="eyebrow">Frameworks you&apos;ve worked</p>
+              <p className="eyebrow">Catalyst studies you&apos;ve worked</p>
               <ol className="mt-4 p-0 list-none">
                 {frameworks.map((e) => {
                   const f = frameworkById(e.framework_id);
@@ -191,8 +208,13 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </section>
 
         <section id="dome" aria-labelledby="dome-h" className="px-5 md:px-[72px] pb-20 md:pb-[120px]">
-          <div className="rule-top pt-7"><h2 id="dome-h" className="h2-sm">The Dome</h2></div>
-          <DomeEditor given={domeRow?.given ?? []} chosen={domeRow?.chosen ?? []} />
+          <div className="sheet p-6 md:p-10 border border-[var(--color-ink)]">
+            <p className="sheet-label">Profile exercise</p>
+            <h2 id="dome-h" className="h2-sm mt-3">The Dome</h2>
+            <p className="mt-3 mb-0 max-w-[40rem]">Two lists that frame everything else: the circumstances you were handed, and the vision you chose. Your programs read against them, and you can come back and redraw either side.</p>
+            <DomeEditor given={domeRow?.given ?? []} chosen={domeRow?.chosen ?? []} />
+            <p className="mt-8 mb-0 text-[14px]" style={{ color: "var(--color-ink-muted)" }}>{intake ? <>Your baseline profile is saved. <Link href="/onboarding?next=/account%23dome">Update your profile</Link></> : <>Next: <Link href="/onboarding?next=/account%23dome">set your baseline</Link>, five minutes, so every module can show what moved.</>}</p>
+          </div>
         </section>
 
         <section id="membership" aria-labelledby="mem-h" className="px-5 md:px-[72px] pb-20 md:pb-[120px]">

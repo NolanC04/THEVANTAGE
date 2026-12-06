@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { currentMember, isAdmin } from "@/lib/auth";
 import { visibleFrameworks } from "@/lib/frameworks/registry";
 
-export const metadata: Metadata = { title: "Catalyst Concepts", description: "Interactive frameworks from The Vantage: self-assessments, maps and builds you work through on the page." };
+export const metadata: Metadata = { title: "Catalyst Catalogue", description: "The frameworks and philosophy behind The Vantage, open to work through: quick standalone studies that build on your Almanac." };
 export const dynamic = "force-dynamic";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -14,9 +14,9 @@ export default async function Frameworks() {
   return (
     <div className="pt-[120px] md:pt-[150px]">
       <section className="wrap">
-        <p className="eyebrow">The Library · Frameworks</p>
-        <h1 className="h2 mt-6 max-w-[18ch]">Catalyst Concepts</h1>
-        <p className="body mt-6 max-w-[36rem]">Each framework is drawn, then made to answer back: rate yourself, build the structure, run the test. Members open every one. Some also sit inside a program module, where they arrive as that lesson&apos;s practice.</p>
+        <p className="eyebrow">The Library · Catalyst Catalogue</p>
+        <h1 className="h2 mt-6 max-w-[18ch]">Catalyst Catalogue</h1>
+        <p className="body mt-6 max-w-[36rem]">The frameworks and the philosophy behind every program, laid open so nothing about the method is hidden. Each one is a quick, standalone study: rate yourself, build the structure, run the test, and it saves to your Almanac. Some also sit inside a program module as that lesson&apos;s practice.</p>
       </section>
       <section className="wrap section" aria-labelledby="fw-shelf">
         <h2 id="fw-shelf" className="sr-only">All frameworks</h2>

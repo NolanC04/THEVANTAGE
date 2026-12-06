@@ -4,7 +4,7 @@ export function Independents() {
     <section aria-labelledby="independents-h" className="sheet">
       <div className="wrap py-20 md:py-28 grid md:grid-cols-2 gap-12 md:gap-20 items-start">
         <div>
-          <p className="sheet-label">Sheet 03 · Who this is for</p>
+          <p className="sheet-label">Sheet 04 · Who this is for</p>
           <h2 id="independents-h" className="h2 mt-5">The Independents.</h2>
           <p className="body mt-6 mb-0 max-w-[32rem]">
             You think for yourself, you&apos;ve read widely, and you don&apos;t quite fit anywhere. The Vantage gives you the fundamentals, then trains you to find your own variables.

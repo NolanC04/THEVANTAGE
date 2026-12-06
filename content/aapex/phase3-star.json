@@ -1,0 +1,359 @@
+{
+  "phase": "star",
+  "status": "DRAFT for Nolan's review (written 5 Dec 2026). Imports land as proposals; nothing reaches learners until approved.",
+  "modules": [
+    {
+      "n": 17,
+      "title": "Identity Development",
+      "dilemmas": [
+        {
+          "scenario": "Someone at a party asks 'what do you do?' You always answer with your job. Tonight you notice it's the only answer you have.",
+          "options": ["Keep answering with the job, it's simple", "Answer with what you're building", "Answer with what you care about"],
+          "tension": "Role versus identity. If the job is the whole answer, losing the job takes the whole answer with it."
+        },
+        {
+          "scenario": "You're six months from separation. People keep asking what you'll be after. You don't know.",
+          "options": ["Pick something now to have an answer", "Say you're still exploring", "Say what stays the same about you whatever you do next"],
+          "tension": "Certainty versus honesty. What stays the same is a better anchor than a job title you haven't chosen yet."
+        },
+        {
+          "scenario": "You were raised with a clear set of beliefs. You've never examined them, and they've served you fine.",
+          "options": ["Keep them, they work", "Examine them, then keep what holds", "Set them aside and start fresh"],
+          "tension": "Inherited versus authored. A belief you've examined and chosen is stronger than one you've only received, even if it's the same belief."
+        },
+        {
+          "scenario": "An injury ends your ability to do the sport that defined you. Friends from that world drift.",
+          "options": ["Find a new sport to replace it", "Find what the sport gave you and get it elsewhere", "Take time with no replacement"],
+          "tension": "Replacing versus understanding. What the sport meant to you can outlive the sport."
+        },
+        {
+          "scenario": "No one would ever know if you cut a corner on a solo task tonight. It would save an hour.",
+          "options": ["Cut it, no one checks", "Do it right because you would know", "Do it right because someone might check"],
+          "tension": "Public standard versus private standard. Character is what you do when the only witness is you."
+        }
+      ],
+      "framework": {
+        "name": "Below the Frost Line",
+        "kind": "sort",
+        "instruction": "Drag each piece of who you are above or below the frost line. Above the line: what could freeze, crack or be taken away by orders, separation, injury or loss. Below the line: what no pressure can move.",
+        "zones": ["Above the frost line", "Below the frost line"],
+        "items": ["My rank", "My job", "My unit", "My fitness", "My reputation", "My faith", "My family role", "My values", "How I treat people", "My word"],
+        "items_prompt": "Add three of your own.",
+        "reveal": "Most people place almost everything above the line. Whatever you placed below it is your foundation. Build there on purpose."
+      },
+      "check": [
+        "What's the difference between an inherited identity and an authored one?",
+        "Name one thing you placed below the frost line, and why it belongs there.",
+        "Why is the private standard the honest measure of character?"
+      ]
+    },
+    {
+      "n": 18,
+      "title": "Life Path Projection",
+      "dilemmas": [
+        {
+          "scenario": "Two paths after your enlistment: stay in for the stability, or separate and use your GI Bill. You've been leaning on whichever you heard about last.",
+          "options": ["Decide by the latest advice", "Project each path ten years out and compare", "Delay the decision another year"],
+          "tension": "Reacting versus projecting. Imagining each path in detail turns a coin flip into a choice."
+        },
+        {
+          "scenario": "Your ten-year vision looks exactly like your supervisor's life. You're not sure it's yours.",
+          "options": ["Keep it, it's proven", "Rewrite it from your values", "Drop the vision and stay flexible"],
+          "tension": "A borrowed future versus an authored one. Proven paths still need to fit the person walking them."
+        },
+        {
+          "scenario": "You have a big goal for age 30. You don't know what to do this month to move toward it.",
+          "options": ["Keep the goal and wait for clarity", "Break it down to a 90-day step", "Swap it for something more concrete"],
+          "tension": "Vision versus momentum. A goal with no next step becomes a wish."
+        },
+        {
+          "scenario": "A friend calls your long-term plan unrealistic. You've had doubts too.",
+          "options": ["Scale it back", "Keep it, and name the one assumption that could break it", "Stop sharing it"],
+          "tension": "Ambition versus realism. Naming the riskiest assumption is more useful than shrinking the whole plan."
+        },
+        {
+          "scenario": "Your plan has no room for anything unexpected. Then you get orders you didn't ask for.",
+          "options": ["Fight the orders", "Rebuild the plan around them", "Keep the destination, change the route"],
+          "tension": "Rigid plan versus fixed direction. The destination can hold while the route changes."
+        }
+      ],
+      "framework": {
+        "name": "The Path Map",
+        "kind": "sequence",
+        "instruction": "Project one path forward in four steps: where you'll be in 10 years, in 3 years, in 1 year, and what you'll do in the next 90 days.",
+        "steps": ["10 years", "3 years", "1 year", "Next 90 days"],
+        "items_prompt": "Pick the path you're most seriously considering.",
+        "reveal": "Work backward. If the 90-day step doesn't clearly lead toward the 1-year point, the path has a gap there."
+      },
+      "check": [
+        "What's the difference between a plan and a projection?",
+        "Name the next 90-day step on your path.",
+        "Why does keeping the destination fixed and the route flexible survive orders you didn't choose?"
+      ]
+    },
+    {
+      "n": 19,
+      "title": "Cross-Domain Integration",
+      "dilemmas": [
+        {
+          "scenario": "You read about leadership, fitness, faith and money, but each lives in its own box. Nothing connects.",
+          "options": ["Pick one and go deep", "Look for one principle that shows up in all four", "Keep reading, connections will come"],
+          "tension": "Breadth versus synthesis. Reading widely only pays off when you connect what you read."
+        },
+        {
+          "scenario": "A tactic from your BJJ class would solve a scheduling problem at work. It sounds silly to say out loud.",
+          "options": ["Say nothing", "Use the tactic without explaining the source", "Explain where the idea came from"],
+          "tension": "Credibility versus originality. Ideas from other fields look strange right up until they work."
+        },
+        {
+          "scenario": "Your supervisor says to stop spreading yourself thin and focus.",
+          "options": ["Focus as told", "Show how two of your interests feed your work", "Keep your interests private"],
+          "tension": "Focus versus integration. Spread thin is many unrelated things; integration is many things feeding one direction."
+        },
+        {
+          "scenario": "You learned a budgeting method for money. You wonder if it would work for your time.",
+          "options": ["Keep them separate", "Test it on one week of time", "Look for a time-specific method instead"],
+          "tension": "Specialist tools versus transferred principles. The structure of one domain often fits another."
+        },
+        {
+          "scenario": "You have a lot of interests and no expertise. You feel like a beginner at everything.",
+          "options": ["Drop most interests", "Go deep on one, keep the others as inputs", "Stay a generalist"],
+          "tension": "Generalist versus specialist. A polymath is deep in at least one thing and borrows from the rest."
+        }
+      ],
+      "framework": {
+        "name": "The Polymath Inventory",
+        "kind": "map",
+        "instruction": "Place each domain you know something about by how deep your knowledge goes and how often you use it outside that domain.",
+        "axes": ["Depth (beginner to expert)", "Used outside its domain (never to often)"],
+        "items_prompt": "List up to eight domains: your job, a sport, a faith, a craft, money, music and so on.",
+        "reveal": "Deep domains you never use elsewhere are untapped. Pick one principle from one and try it in another this week."
+      },
+      "check": [
+        "What's the difference between having many interests and integrating them?",
+        "Name one principle from one area of your life that works in another.",
+        "Why does a polymath still need depth somewhere?"
+      ]
+    },
+    {
+      "n": 20,
+      "title": "Leading Conversation",
+      "dilemmas": [
+        {
+          "scenario": "You're leading a flight meeting. One senior Airman keeps taking over the discussion.",
+          "options": ["Let them, they have experience", "Thank them and ask a quieter person directly", "Address it with them after"],
+          "tension": "Respect versus space. Leading a conversation means deciding who gets heard, not just who talks."
+        },
+        {
+          "scenario": "You have to deliver unpopular news about a schedule change. You didn't make the decision.",
+          "options": ["Blame leadership", "Deliver it as your own", "Explain the reason, own the delivery"],
+          "tension": "Distance versus ownership. Blaming up protects you and weakens everyone's trust in the chain."
+        },
+        {
+          "scenario": "A conversation drifts into complaints. You were meant to be solving a problem.",
+          "options": ["Let it run, people need to vent", "Name the drift and bring it back", "End the meeting"],
+          "tension": "Venting versus progress. A short vent can unblock people; a long one replaces the work."
+        },
+        {
+          "scenario": "You open a team meeting with your plan. Nobody pushes back, and you suspect they disagree.",
+          "options": ["Take silence as agreement", "Ask 'what's wrong with this plan?'", "Ask for feedback by message later"],
+          "tension": "Speed versus truth. Silence after a leader speaks is rarely agreement."
+        },
+        {
+          "scenario": "You want to mentor a junior Airman, but every talk turns into you giving advice.",
+          "options": ["Keep advising, it's what they need", "Ask three questions before any advice", "Let them lead the conversation"],
+          "tension": "Telling versus drawing out. Advice solves today's problem; questions build the person who solves the next one."
+        }
+      ],
+      "framework": {
+        "name": "The Conversation Design",
+        "kind": "sequence",
+        "instruction": "Design one conversation you'll lead this month: the outcome you want, your opening line, the question you'll ask, how you'll handle pushback, and how you'll close.",
+        "steps": ["Outcome", "Opening line", "The question", "If they push back", "The close"],
+        "items_prompt": "One conversation you'll lead in the next 30 days.",
+        "reveal": "If the outcome box is about what you'll say rather than what they'll do or decide, rewrite it."
+      },
+      "check": [
+        "What does it mean to lead a conversation rather than dominate it?",
+        "Write the opening line for one conversation you'll lead this month.",
+        "Why is silence after a leader speaks rarely agreement?"
+      ]
+    },
+    {
+      "n": 21,
+      "title": "Original Thinking",
+      "dilemmas": [
+        {
+          "scenario": "Your unit does a task the same way it has for ten years. You see a better way.",
+          "options": ["Follow the standard", "Propose the change with a small test", "Do it your way quietly"],
+          "tension": "Conformity versus initiative. A proposal with a test respects the standard and still moves it."
+        },
+        {
+          "scenario": "In a discussion, everyone agrees. You think they're wrong, but you're the most junior person there.",
+          "options": ["Stay quiet", "Ask a question that exposes the gap", "State your view plainly"],
+          "tension": "Authority versus conscience. A conscience that always defers to rank is one you've lent out."
+        },
+        {
+          "scenario": "You have an idea for a framework that explains something you've noticed. You haven't seen it anywhere else.",
+          "options": ["Assume someone already thought of it", "Write it down and test it", "Share it before it's ready"],
+          "tension": "Humility versus contribution. Most original thinking starts as a note someone almost didn't write."
+        },
+        {
+          "scenario": "You feel real anger about something unfair in your unit. Others say to let it go.",
+          "options": ["Let it go", "Act on it immediately", "Write down what's unfair and what you'd change"],
+          "tension": "Righteous anger versus reaction. Anger that's examined can drive change; anger that's ignored becomes resignation."
+        },
+        {
+          "scenario": "A popular opinion online matches what you believe. You notice you never actually thought it through.",
+          "options": ["Keep the belief", "Find the strongest argument against it", "Stop following the topic"],
+          "tension": "Agreeing versus thinking. A view you can't argue against isn't fully yours yet."
+        }
+      ],
+      "framework": {
+        "name": "The Framework Builder",
+        "kind": "sequence",
+        "instruction": "Turn one thing you've noticed into a framework: the pattern, its parts, the rule that connects them, a name, and one case where it fails.",
+        "steps": ["What I've noticed", "Its parts", "The rule connecting them", "A name for it", "Where it fails"],
+        "items_prompt": "One pattern you've seen repeat at work or in life.",
+        "reveal": "A framework that names where it fails is more credible, not less."
+      },
+      "check": [
+        "What separates original thinking from disagreeing for its own sake?",
+        "Name one pattern you've noticed that no one taught you.",
+        "What do you lose when your conscience defers to authority by default?"
+      ]
+    },
+    {
+      "n": 22,
+      "title": "Community Cultivation",
+      "dilemmas": [
+        {
+          "scenario": "There's no run club on base. You'd like one. Starting it means being the one who shows up every week.",
+          "options": ["Wait for someone else to start it", "Start it, small and consistent", "Join one off base"],
+          "tension": "Joining versus building. Communities exist because one person kept showing up first."
+        },
+        {
+          "scenario": "Your new group has grown to 20 people. Five do all the work.",
+          "options": ["Keep doing it with the five", "Give each of the 20 one small job", "Shrink the group"],
+          "tension": "Efficiency versus ownership. People stay in communities where they have a part to play."
+        },
+        {
+          "scenario": "A member of your group is negative at every meeting. Others are starting to skip.",
+          "options": ["Ask them to leave", "Talk to them privately", "Ignore it, it'll pass"],
+          "tension": "Inclusion versus the group's health. A private conversation usually comes before any harder choice."
+        },
+        {
+          "scenario": "You PCS in six months. The community you built depends on you.",
+          "options": ["Keep running it until you leave", "Train two people to lead it now", "Let it end with you"],
+          "tension": "Leading versus outlasting. A community that ends when you leave was a following, not a community."
+        },
+        {
+          "scenario": "Your group is close but has started to feel closed to new people.",
+          "options": ["Protect the closeness", "Bring in one new person a month", "Split into two groups"],
+          "tension": "Depth versus openness. Closed groups stay close and slowly shrink."
+        }
+      ],
+      "framework": {
+        "name": "The Community Ladder",
+        "kind": "sort",
+        "instruction": "Place each person in a group you belong to or lead on the rung that fits: attends, contributes, leads a part, could lead the whole.",
+        "zones": ["Attends", "Contributes", "Leads a part", "Could lead the whole"],
+        "items_prompt": "Pick one group and list up to twelve people in it.",
+        "reveal": "The rung most groups lack is 'could lead the whole'. Name one person to move up a rung this month."
+      },
+      "check": [
+        "What's the difference between a community and a following?",
+        "Name one person you could move up a rung in a group you're part of.",
+        "Why do people stay in communities where they have a job to do?"
+      ]
+    },
+    {
+      "n": 23,
+      "title": "Intentional Authoring",
+      "dilemmas": [
+        {
+          "scenario": "You're asked to write a short personal philosophy. You worry it will sound pretentious.",
+          "options": ["Skip it", "Write it privately, for you only", "Write it and share it with one person"],
+          "tension": "Exposure versus clarity. A philosophy written down can be tested; one in your head can't."
+        },
+        {
+          "scenario": "Looking back, your story so far has a clear low point. You'd rather leave it out.",
+          "options": ["Leave it out", "Include it and what it taught you", "Include it without explanation"],
+          "tension": "Image versus truth. The low point is often the chapter that gives the rest its meaning."
+        },
+        {
+          "scenario": "Your life philosophy says family first, but your calendar says work first.",
+          "options": ["Change the philosophy", "Change the calendar", "Accept the gap for this season"],
+          "tension": "Stated values versus lived values. The calendar tells the truth about what you're authoring."
+        },
+        {
+          "scenario": "You want to leave a legacy, but you're 22 and it feels premature.",
+          "options": ["Wait until you're older", "Write what you want said about you at 70", "Focus only on this year"],
+          "tension": "Now versus later. Legacy is built in the small choices you make long before anyone writes it down."
+        },
+        {
+          "scenario": "Someone else is telling your story, at work or at home, in a way you don't recognize.",
+          "options": ["Let it go", "Correct it publicly", "Live a different chapter so the story changes"],
+          "tension": "Narration versus action. You change your story most reliably by changing what happens next."
+        }
+      ],
+      "framework": {
+        "name": "The Life Philosophy Builder",
+        "kind": "sequence",
+        "instruction": "Write your philosophy in five lines: what I believe, what I stand against, how I treat people, what I'm building, and what I'll never trade.",
+        "steps": ["What I believe", "What I stand against", "How I treat people", "What I'm building", "What I'll never trade"],
+        "items_prompt": "One line each; plain words.",
+        "reveal": "Hold it next to last week's calendar. Wherever they disagree, one of them needs to change."
+      },
+      "check": [
+        "What makes a life authored rather than lived by default?",
+        "Write one line of your personal philosophy.",
+        "Why is the calendar a more honest record than a philosophy?"
+      ]
+    },
+    {
+      "n": 24,
+      "title": "Physical Asset",
+      "dilemmas": [
+        {
+          "scenario": "Your inner standards have risen over this program, but you look and carry yourself the same as a year ago.",
+          "options": ["Appearance doesn't matter", "Change one visible habit to match the inner change", "Overhaul everything at once"],
+          "tension": "Inner change versus outer expression. People can only read what you show them."
+        },
+        {
+          "scenario": "You're 22 and fit without trying. A mentor says to start building strength and mobility habits now.",
+          "options": ["Start now", "Wait until it gets harder", "Do only what the PT test requires"],
+          "tension": "Now versus later. What you build in your twenties compounds the way money does."
+        },
+        {
+          "scenario": "You walk into a room of senior leaders to brief. Your posture is closed and your voice rushes.",
+          "options": ["Get through it fast", "Plant your feet, slow your first sentence", "Look at your notes the whole time"],
+          "tension": "Getting through versus commanding. How you stand and pace changes how you think as well as how they listen."
+        },
+        {
+          "scenario": "You set a physique goal mostly to impress others.",
+          "options": ["Keep it, any motivation works", "Rewrite it around what you want to be able to do", "Drop the goal"],
+          "tension": "Image versus capability. Goals about what your body can do hold up better than goals about how it looks."
+        },
+        {
+          "scenario": "This is the last module. You could make a physical commitment you'll keep for a year, or one that sounds impressive.",
+          "options": ["The impressive one", "The one you'll keep", "No commitment"],
+          "tension": "Ambition versus integrity. A commitment kept for a year says more about you than one announced."
+        }
+      ],
+      "framework": {
+        "name": "The Physical Asset Declaration",
+        "kind": "sequence",
+        "instruction": "Write your declaration in four parts: how I carry myself, what my body can do, the one habit I'll keep for a year, and how someone could tell I kept it.",
+        "steps": ["How I carry myself", "What my body can do", "The one-year habit", "How someone could tell"],
+        "items_prompt": "Plain words; one line each.",
+        "reveal": "If no one could tell you kept it, it's a private goal. A declaration is meant to be visible."
+      },
+      "check": [
+        "What does it mean for your body to express your identity?",
+        "Write the one physical habit you'll keep for a year.",
+        "Why does a capability goal last longer than an appearance goal?"
+      ]
+    }
+  ]
+}

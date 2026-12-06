@@ -10,7 +10,7 @@ const STORE_URL: string | null = null; // [NOLAN: Amazon listing URL once Volume
 
 export function Nocturnes() {
   return (
-    <section aria-labelledby="nocturnes-h" className="nocturnes">
+    <section aria-labelledby="nocturnes-h" className="nocturnes sheet">
       <div className="wrap grid md:grid-cols-2 gap-12 md:gap-20 items-center py-24 md:py-36">
         <div className="nocturnes-plate aspect-[4/5]">
           {PLATE ? (
@@ -21,7 +21,7 @@ export function Nocturnes() {
           )}
         </div>
         <div>
-          <p className="nocturnes-eyebrow">New from Nolan Langford · Short stories</p>
+          <p className="nocturnes-eyebrow">Sheet 03 · New from Nolan Langford · Short stories</p>
           <h2 id="nocturnes-h" className="display mt-6 text-[clamp(52px,7vw,104px)] leading-none">Nocturnes</h2>
           <p className="title mt-4 mb-0 text-[clamp(22px,2.4vw,30px)] font-light">Volume One</p>
           <p className="body mt-8 max-w-[32rem]">

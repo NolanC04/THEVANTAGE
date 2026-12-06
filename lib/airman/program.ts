@@ -1,8 +1,8 @@
 // AAPEX structure: 24 modules, 3 phases of 8, 8 pilot sessions (session k = modules k, k+8, k+16).
 export const PHASES = [
-  { key: "shield", n: 1, name: "Resiliency", emblem: "Shield", light: "dawn" },
-  { key: "sword", n: 2, name: "Efficacy", emblem: "Sword", light: "midday" },
-  { key: "star", n: 3, name: "Polymathy", emblem: "Star", light: "dusk" },
+  { key: "shield", n: 1, name: "Resilient Foundations", emblem: "Shield", light: "dawn" },
+  { key: "sword", n: 2, name: "Efficacy Impacts", emblem: "Sword", light: "midday" },
+  { key: "star", n: 3, name: "Polymathy Application", emblem: "Star", light: "dusk" },
 ] as const;
 export type PhaseKey = (typeof PHASES)[number]["key"];
 export const phaseOf = (n: number) => PHASES[Math.floor((n - 1) / 8)];
@@ -12,15 +12,20 @@ export const SCENES = ["Well", "Aqueduct", "Stained glass", "Bridge", "Ship", "H
 export const code = (n: number) => `M${String(n).padStart(2, "0")}`;
 export const FIVE_CS = ["Character", "Competence", "Capability", "Cohesion", "Capacity"] as const;
 
-/** The default 13-slide module map (approved design). Admin can edit per module. */
-export const SLIDE_MAP: { n: number; screen: string; activity: null | "quick_check" | "roleplay" | "bridge" | "unveil" | "remix" | "gene" | "seal" | "interlude" }[] = [
+/**
+ * The default 13-slide module map (approved design), with Operating Model v1.0 (5 Dec 2026):
+ * slide 4 is the First Call (commit to dilemma 1 before any teaching), slide 7 carries the module's
+ * framework and dilemmas 2-5, and slide 9 adds the three-question check from memory.
+ */
+export type Activity = null | "first_call" | "dilemmas" | "roleplay" | "bridge" | "unveil" | "remix" | "gene" | "seal" | "interlude";
+export const SLIDE_MAP: { n: number; screen: string; activity: Activity }[] = [
   { n: 1, screen: "Hook", activity: null },
   { n: 2, screen: "Hook", activity: null },
   { n: 3, screen: "Expose", activity: null },
-  { n: 4, screen: "Expose", activity: "quick_check" },
+  { n: 4, screen: "First call", activity: "first_call" },
   { n: 5, screen: "Verse", activity: null },
   { n: 6, screen: "Verse", activity: null },
-  { n: 7, screen: "Verse", activity: "roleplay" },
+  { n: 7, screen: "Framework", activity: "dilemmas" },
   { n: 8, screen: "Bridge", activity: "bridge" },
   { n: 9, screen: "Unveil", activity: "unveil" },
   { n: 10, screen: "Remix", activity: "remix" },
@@ -55,6 +60,33 @@ export interface ModuleContent {
   quick_check?: { question: string; options: string[] };
   roleplay?: { persona: string; hook: string; beats: string[]; resolution: string };
   closing_draft?: string; // compendium DRAFT: never shown to learners
+  // Operating Model v1.0 (5 Dec 2026)
+  dilemmas?: Dilemma[]; // five per module; dilemma 1 is the First Call
+  framework?: Framework;
+  check?: string[]; // three written questions, answered from memory
+  recall_prompt?: string; // this module's recall rep (day 2, 7 or 21 by phase)
+  lineup?: LineupContent; // carried on the lineup's Phase 1 module only
+}
+
+export interface Dilemma { scenario: string; options: string[]; tension: string }
+export interface Framework {
+  name: string;
+  kind: "sort" | "map" | "scale" | "sequence";
+  instruction: string;
+  zones?: string[];
+  axes?: string[];
+  scale?: string[];
+  levers?: string[];
+  steps?: string[];
+  items?: string[];
+  items_prompt?: string;
+  reveal: string;
+}
+export interface LineupContent {
+  name: string;
+  hook: string;
+  name_status: "approved" | "draft";
+  field_set: { situation: string; action: string; reflection: string[]; action_post: string };
 }
 
 export interface ModuleRow {
@@ -71,5 +103,5 @@ export interface ModuleRow {
 }
 
 /** Fields learners may receive. Facilitator opener and the closing draft never leave the server for learners. */
-export const LEARNER_FIELDS: (keyof ModuleContent)[] = ["title", "arc", "dlo", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "summary", "quote", "scene", "reads", "quick_check", "roleplay", "daily_rep", "focus_skill"];
+export const LEARNER_FIELDS: (keyof ModuleContent)[] = ["title", "arc", "dlo", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "summary", "quote", "scene", "reads", "quick_check", "roleplay", "daily_rep", "focus_skill", "dilemmas", "framework", "check", "recall_prompt", "lineup"];
 export const gap = (what: string) => `[NOLAN: ${what}]`;

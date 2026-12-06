@@ -9,21 +9,22 @@ export function DomeEditor({ given, chosen }: { given: string[]; chosen: string[
   const [err, setErr] = useState("");
   return (
     <div>
-      <div className="grid md:grid-cols-2 gap-10 mt-10">
-        {[
-          ["Given", "dome-given", g, setG, "What was given to you. One per line."],
-          ["Chosen", "dome-chosen", c, setC, "What you chose to build. One per line."],
-        ].map(([label, id, v, set, hint]) => (
-          <div key={id as string} className="field">
-            <label htmlFor={id as string} className="eyebrow" style={{ color: "var(--color-gold)" }}>{label as string}</label>
-            <textarea id={id as string} rows={5} value={v as string} placeholder={hint as string} onChange={(e) => (set as (s: string) => void)(e.target.value)} style={{ fontFamily: "var(--font-display)", fontSize: 22 }} />
+      <div className="grid md:grid-cols-2 gap-10 mt-8">
+        {([
+          ["Given · your circumstances", "dome-given", g, setG, "One per line", ["Where you live and what that asks of you", "Family, duty and who depends on you", "Time, money and health as they are now", "What happened that you didn't choose"]],
+          ["Chosen · your vision", "dome-chosen", c, setC, "One per line", ["What you're building, in your own words", "Why it matters to you, and to whom", "Who you'll be in five years if it works", "What you're willing to give up for it"]],
+        ] as const).map(([label, id, v, set, hint, asks]) => (
+          <div key={id} className="field">
+            <label htmlFor={id} className="sheet-label">{label}</label>
+            <ul className="mt-3 mb-4 pl-5 text-[14px]" style={{ color: "var(--color-ink-muted)" }}>{asks.map((a) => <li key={a}>{a}</li>)}</ul>
+            <textarea id={id} rows={6} value={v} placeholder={hint} onChange={(e) => (set as (s: string) => void)(e.target.value)} style={{ fontFamily: "var(--font-display)", fontSize: 21 }} />
           </div>
         ))}
       </div>
       {state === "failed" && <p role="alert" className="error">Your Dome didn&apos;t save: {err}</p>}
       <button
         type="button"
-        className="btn-line mt-8"
+        className="btn-ink mt-8"
         disabled={state === "busy"}
         onClick={async () => {
           setState("busy");
@@ -36,7 +37,7 @@ export function DomeEditor({ given, chosen }: { given: string[]; chosen: string[
           }
         }}
       >
-        {state === "busy" ? "Saving…" : state === "failed" ? "Retry" : state === "saved" ? "Saved" : "Save the Dome"}
+        {state === "busy" ? "Saving…" : state === "failed" ? "Retry" : state === "saved" ? "Saved" : "Save my Dome"}
       </button>
     </div>
   );

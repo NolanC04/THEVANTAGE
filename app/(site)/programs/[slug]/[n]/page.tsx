@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { programBySlug, moduleOf } from "@/lib/content";
 import { currentMember, isAdmin } from "@/lib/auth";
 import { moduleGate } from "@/lib/access";
@@ -11,6 +11,7 @@ import { GeneAsks } from "@/components/GeneAsks";
 import { FrameworkShelf } from "@/components/frameworks/FrameworkCard";
 import { frameworksForModule } from "@/lib/frameworks/registry";
 import { memberSaved } from "@/lib/frameworks/entries";
+import { ShiftForm } from "@/components/feedback/ShiftForm";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,8 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
   const mod = await moduleOf(program.id, number);
   if (!mod) notFound();
   const member = await currentMember();
+  // Programs sit behind sign-in; modules inside them don't ask again.
+  if (!member) redirect(`/begin?next=${encodeURIComponent(`/programs/${slug}/${number}`)}`);
   const gate = moduleGate(member, program, mod);
   if (!gate.open && gate.reason === "draft") notFound();
   const ph = program.slug === "aapex" ? phaseFor(number) : null;
@@ -53,7 +56,10 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
   const admin = isAdmin(member);
   const practice = slug === "aapex" ? frameworksForModule(number, admin) : [];
   const savedFw = member && practice.length ? await memberSaved(member.id) : {};
-  const sealed = member ? await store().get<AlmanacEntry>("almanac_entries", { member_id: member.id, program_slug: slug, module_number: number }) : null;
+  const sealed = await store().get<AlmanacEntry>("almanac_entries", { member_id: member.id, program_slug: slug, module_number: number });
+  const [intake, sentFeedback] = sealed
+    ? await Promise.all([store().get("intake", { member_id: member.id }), store().get("feedback", { member_id: member.id, program_slug: slug, module_number: number })])
+    : [null, null];
 
   return (
     <>
@@ -88,9 +94,26 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           question={mod.gene_question}
           sealed={sealed ? { answer: sealed.answer, reply: sealed.gene_reply } : null}
         />
+        {sealed && (
+          <div id="feedback" className="sheet mt-16 p-6 md:p-10 border border-[var(--color-ink)]" style={{ ["--fb-on" as string]: "var(--color-paper)", ["--fb-inset" as string]: "var(--color-paper-2)" }}>
+            <p className="sheet-label">After this module · Two minutes</p>
+            <h2 className="title text-[30px] mt-3 mb-0">How did it land?</h2>
+            {sentFeedback ? (
+              <p className="mt-4 mb-0">Sent. Thank you; it shapes the next version of this module.</p>
+            ) : (
+              <>
+                <p className="mt-3 mb-6 text-[15px]" style={{ color: "var(--color-ink-muted)" }}>
+                  The same five statements as your baseline, so the shift shows.{" "}
+                  {!intake && <>You haven&apos;t set a baseline yet: <Link href={`/onboarding?next=/programs/${slug}/${number}`}>start here</Link> first, or answer now and set it after.</>}
+                </p>
+                <ShiftForm endpoint="/api/feedback" mode="after" extra={{ program: slug, module: number }} done="Sent. Thank you; it shapes the next version of this module." />
+              </>
+            )}
+          </div>
+        )}
         <div className="rule-top mt-20 pt-8 flex justify-between text-[15px]">
           {number > 1 ? <Link href={`/programs/${slug}/${number - 1}`}>← Module {number - 1}</Link> : <span />}
-          <Link href={`/programs/${slug}`}>Tracklist</Link>
+          <Link href={`/programs/${slug}`}>All modules</Link>
           <Link href={`/programs/${slug}/${number + 1}`}>Module {number + 1} →</Link>
         </div>
       </section>

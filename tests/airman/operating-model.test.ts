@@ -1,0 +1,93 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "fs";
+import { lineupOf, recallDayOf, recallDue, fieldSetLineups, peerTargets, standbyUsed, missedInARow, needsCheckIn, huddles, week0Done, repsRecorded } from "../../lib/airman/cycle.ts";
+import { buildSlides } from "../../lib/airman/slides.ts";
+import { SLIDE_MAP, trio, type ModuleContent } from "../../lib/airman/program.ts";
+
+const DAY = 86_400_000;
+const read = (f: string) => JSON.parse(readFileSync(`content/aapex/${f}`, "utf8"));
+const mods = ["phase1-shield.json", "phase2-sword.json", "phase3-star.json"].flatMap((f) => read(f).modules) as (ModuleContent & { n: number })[];
+const lineups = read("lineups.json").lineups as { n: number; modules: number[]; name: string; recall: { day: number; module: number }[] }[];
+
+test("content: 24 modules, each with 5 dilemmas of 3 options and a tension, a framework and a 3-question check", () => {
+  assert.deepEqual(mods.map((m) => m.n), Array.from({ length: 24 }, (_, i) => i + 1));
+  for (const m of mods) {
+    assert.equal(m.dilemmas!.length, 5, `M${m.n} dilemmas`);
+    for (const d of m.dilemmas!) { assert.equal(d.options.length, 3); assert.ok(d.tension && d.scenario); }
+    assert.equal(m.check!.length, 3, `M${m.n} check`);
+    assert.ok(m.framework?.name && m.framework.reveal, `M${m.n} framework`);
+  }
+});
+
+test("content: 8 lineups, trio k/k+8/k+16, recall on day 2/7/21 by phase, no clinical words", () => {
+  assert.equal(lineups.length, 8);
+  for (const l of lineups) {
+    assert.deepEqual(l.modules, trio(l.n));
+    assert.deepEqual(l.recall.map((r) => [r.day, r.module]), trio(l.n).map((n) => [recallDayOf(n), n]));
+  }
+  assert.equal(lineups[0].name, "Be a better you, before they are too");
+  const all = JSON.stringify([mods, lineups]);
+  assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment/i.test(all), false);
+});
+
+test("slide map: first call on 4, framework + dilemmas on 7, Bridge still 8", () => {
+  assert.equal(SLIDE_MAP[3].activity, "first_call");
+  assert.equal(SLIDE_MAP[6].activity, "dilemmas");
+  assert.equal(SLIDE_MAP[7].activity, "bridge");
+  const s = buildSlides(17, mods[16]);
+  assert.equal(s[6].heading, "Below the Frost Line");
+  assert.ok(s[2].body.some((b) => b.includes("party")));
+});
+
+test("lineups and recall days", () => {
+  assert.deepEqual([1, 9, 17, 8, 24].map(lineupOf), [1, 1, 1, 8, 8]);
+  assert.deepEqual([1, 9, 17].map(recallDayOf), [2, 7, 21]);
+  const sealed = "2027-03-09T21:00:00Z", t = Date.parse(sealed);
+  const es = [{ n: 1, sealed_at: sealed, reviewed: [] }, { n: 9, sealed_at: sealed, reviewed: [] }, { n: 17, sealed_at: sealed, reviewed: [] }];
+  assert.deepEqual(recallDue(es, t + 1 * DAY).map((r) => r.n), []);
+  assert.deepEqual(recallDue(es, t + 7 * DAY).map((r) => r.n), [1, 9]);
+  assert.deepEqual(recallDue([{ ...es[0], reviewed: [2] }, es[1], es[2]], t + 21 * DAY).map((r) => r.n), [9, 17]);
+  assert.equal(repsRecorded(3, 4), 7);
+});
+
+test("field sets open only for joined, closed lineup classes", () => {
+  const sessions = [
+    { id: "a", module_numbers: [17, 1, 9], closed_at: "2027-03-09T21:00:00Z", class_id: "c" },
+    { id: "b", module_numbers: [2, 10, 18], closed_at: null, class_id: "c" },
+    { id: "x", module_numbers: [3], closed_at: "2027-01-01T00:00:00Z", class_id: "c" },
+  ];
+  assert.deepEqual(fieldSetLineups(sessions, new Set(["a", "b", "x"])), [1]);
+  assert.deepEqual(fieldSetLineups(sessions, new Set(["b"])), []);
+});
+
+test("peer ring: every post gets two replies, nobody reviews themself", () => {
+  const ids = ["e", "a", "d", "b", "c"];
+  const got = new Map<string, number>();
+  for (const me of ids) for (const t of peerTargets(ids, me)) { assert.notEqual(t, me); got.set(t, (got.get(t) ?? 0) + 1); }
+  assert.deepEqual([...got.values()], [2, 2, 2, 2, 2]);
+  assert.deepEqual(peerTargets(["a", "b"], "a"), ["b"]);
+  assert.deepEqual(peerTargets(["a"], "a"), []);
+});
+
+test("standby: once per calendar year", () => {
+  assert.equal(standbyUsed([{ standby: true, submitted_at: "2027-04-01T00:00:00Z" }], 2027), true);
+  assert.equal(standbyUsed([{ standby: true, submitted_at: "2027-04-01T00:00:00Z" }], 2028), false);
+  assert.equal(standbyUsed([{ standby: false, submitted_at: "2027-04-01T00:00:00Z" }], 2027), false);
+});
+
+test("early warning: two missed touches in a row; a done touch resets", () => {
+  const now = 100;
+  assert.equal(missedInARow([{ due: 1, done: false }, { due: 2, done: false }], now), 2);
+  assert.equal(needsCheckIn([{ due: 1, done: false }, { due: 2, done: true }, { due: 3, done: false }], now), false);
+  assert.equal(needsCheckIn([{ due: 1, done: false }, { due: 2, done: false }, { due: 200, done: false }], now), true);
+});
+
+test("huddles of about five, stable", () => {
+  const m = Array.from({ length: 15 }, (_, i) => ({ id: `u${String(i).padStart(2, "0")}` }));
+  const g = huddles(m);
+  assert.equal(g.length, 3);
+  assert.ok(g.every((x) => x.length === 5));
+  assert.deepEqual(huddles([...m].reverse()), g);
+  assert.equal(week0Done({ signedIn: true, cohort: true, agreement: true, t0: false }), false);
+});
