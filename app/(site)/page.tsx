@@ -1,16 +1,10 @@
 import Link from "next/link";
-import { PHASES } from "@/lib/seed";
 import { Nocturnes } from "@/components/Nocturnes";
-import { Method } from "@/components/survey/Method";
+import { ArtOfTheProgram } from "@/components/survey/ArtOfTheProgram";
 import { ClaimsLadder } from "@/components/survey/ClaimsLadder";
 import { Independents } from "@/components/survey/Independents";
 
 const P = "/images/paintings/";
-const phaseArt = [
-  { src: P + "candle-on-stone.jpg", alt: "A single candle burning on a stone in darkness" },
-  { src: P + "iron-key-on-marble.jpg", alt: "An ornate iron key resting on dark veined marble" },
-  { src: P + "mountain-path-golden-peaks.jpg", alt: "A mountain path winding toward golden peaks" },
-];
 
 export default function Home() {
   return (
@@ -35,8 +29,8 @@ export default function Home() {
             <Link className="btn-gold" href="/begin?next=/programs/aapex/1">
               Begin with the free module
             </Link>
-            <a href="#phases" className="text-[15px] tracking-[.04em] underline-offset-[6px]" style={{ color: "var(--color-text)" }}>
-              See the program
+            <a href="#art" className="text-[15px] tracking-[.04em] underline-offset-[6px]" style={{ color: "var(--color-text)" }}>
+              How a program works
             </a>
             <Link href="/cohort/join" className="text-[15px] tracking-[.04em] underline-offset-[6px]" style={{ color: "var(--color-text)" }}>
               Join your cohort
@@ -52,53 +46,7 @@ export default function Home() {
         </p>
       </section>
 
-      <Method />
-
-      <section id="phases" aria-labelledby="phases-h" className="section wrap">
-        <div className="rule-top flex flex-wrap items-baseline justify-between gap-6 pt-8">
-          <h2 id="phases-h" className="h2-sm">AAPEX, in three movements</h2>
-          <Link href="/programs/aapex" className="text-[14px] tracking-[.04em]">All twenty-four modules →</Link>
-        </div>
-        <div className="grid gap-8 mt-14" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
-          {PHASES.map((ph, i) => (
-            <Link key={ph.key} href="/programs/aapex" className="no-underline" style={{ color: "var(--color-text)" }}>
-              <div className="frame aspect-[3/4]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={phaseArt[i].src} alt={phaseArt[i].alt} loading="lazy" />
-              </div>
-              <p className="eyebrow mt-7">{ph.label}</p>
-              <p className="title mt-2.5 mb-0 text-[32px]">{ph.short}</p>
-              <p className="body mt-2 mb-0 text-[16px]">{ph.line}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="inside" style={{ background: "var(--color-surface)" }}>
-        <div className="max-w-[1360px] mx-auto flex flex-wrap items-center gap-12 md:gap-24 md:pl-0" style={{ paddingRight: "var(--pad-x)" }}>
-          <div className="relative flex-[1_1_520px] min-w-0 self-stretch min-h-[360px] md:min-h-[640px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={P + "open-book-quill.jpg"} alt="An open book with a quill resting across its pages" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
-          <div className="flex-[1_1_400px] min-w-0 py-16 md:py-40" style={{ paddingLeft: "var(--pad-x)" }}>
-            <p className="eyebrow">The Library</p>
-            <h2 id="inside" className="h2 mt-6">Inside, the program reads you back.</h2>
-            <dl className="mt-14 mb-0">
-              {[
-                ["GENE", "Reads your reasoning, not your answers."],
-                ["The Almanac", "A record that compounds, and stays yours."],
-                ["The Dome", "What was given to you, and what you chose to build."],
-              ].map(([t, d], i) => (
-                <div key={t} className={`rule-top py-6 flex flex-wrap gap-6 ${i === 2 ? "border-b border-[var(--color-rule)]" : ""}`}>
-                  <dt className="title w-[140px] text-[24px]">{t}</dt>
-                  <dd className="body m-0 flex-[1_1_220px] text-[16px]">{d}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/library" className="inline-block mt-10 text-[15px] tracking-[.04em]">Step inside a member&apos;s library →</Link>
-          </div>
-        </div>
-      </section>
+      <ArtOfTheProgram />
 
       <ClaimsLadder />
 

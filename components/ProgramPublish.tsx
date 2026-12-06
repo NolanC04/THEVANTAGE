@@ -21,7 +21,7 @@ export function ProgramPublish({ slug, published, preorder = false, priceId = nu
     }
   }
   if (published)
-    return <button className="btn-line" disabled={busy} onClick={() => act("unpublish")}>{err ? "Retry" : "Unpublish album"}</button>;
+    return <button className="btn-line" disabled={busy} onClick={() => act("unpublish")}>{err ? "Retry" : "Unpublish journey"}</button>;
   const preorderControls = (
     <div className="flex flex-wrap items-end gap-4 w-full">
       <button className={preorder ? "btn-line" : "btn-gold"} disabled={busy} onClick={() => act(preorder ? "preorder_close" : "preorder_open")}>
@@ -46,9 +46,9 @@ export function ProgramPublish({ slug, published, preorder = false, priceId = nu
         <input id={`aor-${slug}`} value={author} onChange={(e) => setAuthor(e.target.value)} />
       </div>
       <label className="flex gap-2 items-center text-[14px]" style={{ color: "var(--color-muted)" }}>
-        <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} /> Approve album
+        <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} /> Approve narrative journey
       </label>
-      <button className="btn-gold" disabled={busy || !confirm || !author.trim()} onClick={() => act("publish")}>{err ? "Retry" : "Publish album"}</button>
+      <button className="btn-gold" disabled={busy || !confirm || !author.trim()} onClick={() => act("publish")}>{err ? "Retry" : "Publish journey"}</button>
       {err && <p role="alert" className="error m-0 w-full">{err}</p>}
     </div>
   );

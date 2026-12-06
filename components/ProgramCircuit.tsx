@@ -12,9 +12,9 @@ const hrefFor = (c: CircuitCard) => (c.state === "out" ? `/programs/${c.slug}` :
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
 
 /**
- * The program circuit: album covers on a revolving ring. Scroll, swipe, the arrows or the arrow keys turn it;
+ * The program circuit: narrative-journey covers on a revolving ring. Scroll, swipe, the arrows or the arrow keys turn it;
  * the card in front is selected and its title, description, outcomes and lineup show below.
- * Tapping a side card brings it to the front; tapping the front card opens its preorder paywall (or the album if it's out).
+ * Tapping a side card brings it to the front; tapping the front card opens its preorder paywall (or the narrative journey if it's out).
  */
 export function ProgramCircuit({ cards }: { cards: CircuitCard[] }) {
   const n = cards.length;
@@ -88,7 +88,7 @@ export function ProgramCircuit({ cards }: { cards: CircuitCard[] }) {
               }}
             >
               {front ? (
-                <Link href={hrefFor(c)} className="circuit-face no-underline" aria-label={`${c.word}: ${c.state === "out" ? "open the album" : "preorder"}`} onClick={(e) => drag.current?.moved && e.preventDefault()}>
+                <Link href={hrefFor(c)} className="circuit-face no-underline" aria-label={`${c.word}: ${c.state === "out" ? "open the narrative journey" : "preorder"}`} onClick={(e) => drag.current?.moved && e.preventDefault()}>
                   <Face c={c} />
                 </Link>
               ) : (
