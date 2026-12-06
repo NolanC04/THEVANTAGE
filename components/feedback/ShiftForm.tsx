@@ -51,8 +51,8 @@ export function ShiftForm({ endpoint, mode, extra, initial, done }: { endpoint: 
   if (state === "done") return <p role="status" style={{ margin: 0, fontWeight: 500 }}>{done ?? "Saved. Thank you."}</p>;
 
   const scale = (name: string, text: string) => (
-    <fieldset key={name} style={{ border: "none", margin: 0, padding: "14px 0", borderTop: "1px solid color-mix(in srgb, currentColor 25%, transparent)" }}>
-      <legend style={{ fontSize: 16, padding: 0, marginBottom: 10 }}>{text}</legend>
+    <fieldset key={name} style={{ border: "none", margin: 0, padding: "14px 0 0", minWidth: 0 }}>
+      <legend style={{ fontSize: 16, padding: "14px 0 0", marginBottom: 10, width: "100%", borderTop: "1px solid color-mix(in srgb, currentColor 25%, transparent)" }}>{text}</legend>
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="radiogroup">
         {SCALE.map((n) => {
           const on = v[name] === String(n);

@@ -21,7 +21,7 @@ export default async function Impact() {
   const a = audience(intakes);
   const base = new Map(intakes.map((i) => [i.user_id, i.ratings]));
   const impact = impactByModule(base, fb.map((r) => ({ ...r, who: r.user_id })));
-  const titleOf = (n: number) => mods.find((m) => m.number === n)?.content.title ?? code(n);
+  const titleOf = (n: number) => mods.find((m) => m.number === n)?.content.title ?? "[NOLAN: title]";
   const progress = Array.from({ length: 24 }, (_, i) => i + 1).map((n) => {
     const es = entries.filter((e) => e.module_number === n);
     return { n, started: es.length, bridged: es.filter((e) => e.bridge_at).length, finished: es.filter((e) => e.check_answers || e.sealed_at).length, fb: fb.filter((r) => r.module_number === n).length };
