@@ -34,9 +34,9 @@ const TRACKS: [number, string, string | null, string | null][] = [
 ];
 
 export const PHASES = [
-  { key: "Shield", numeral: "I", label: "I · The Shield", name: "Foundational Resiliency", short: "Resiliency", line: "Hold steady while everything moves.", from: 1, to: 8 },
-  { key: "Sword", numeral: "II", label: "II · The Sword", name: "Efficacy Impacts", short: "Efficacy", line: "Act with intent, under pressure.", from: 9, to: 16 },
-  { key: "Star", numeral: "III", label: "III · The Star", name: "Polymathy", short: "Polymathy", line: "Build across every part of your life.", from: 17, to: 24 },
+  { key: "Shield", numeral: "I", label: "I · The Shield", name: "Resilient Foundations", short: "Resilient Foundations", line: "Hold steady while everything moves.", from: 1, to: 8 },
+  { key: "Sword", numeral: "II", label: "II · The Sword", name: "Efficacy Impacts", short: "Efficacy Impacts", line: "Act with intent, under pressure.", from: 9, to: 16 },
+  { key: "Star", numeral: "III", label: "III · The Star", name: "Polymathy Application", short: "Polymathy Application", line: "Build across every part of your life.", from: 17, to: 24 },
 ] as const;
 
 export const phaseFor = (n: number) => PHASES.find((p) => n >= p.from && n <= p.to)!;
