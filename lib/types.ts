@@ -33,6 +33,8 @@ export interface Program {
   military_free: boolean;
   author_of_record: string | null;
   published_at: string | null;
+  preorder_open?: boolean; // album shown in the circuit and open for preorder before its tracks publish
+  preorder_price_id?: string | null; // Stripe price; null = reservation only, no charge
 }
 
 export interface Module {
@@ -45,6 +47,7 @@ export interface Module {
   cover_alt: string | null;
   body_md: string | null;
   gene_question: string | null;
+  aim?: string | null; // verb-led outcome line, shown as the program's desired learning outcomes
   minutes: number | null;
   status: Status;
   author_of_record: string | null;

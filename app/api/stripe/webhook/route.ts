@@ -19,6 +19,10 @@ export async function POST(req: Request) {
     if (event.type === "checkout.session.completed") {
       const s = event.data.object as Stripe.Checkout.Session;
       const member_id = s.metadata?.member_id;
+      if (member_id && s.metadata?.kind === "preorder" && s.metadata.program_id && s.payment_status !== "unpaid") {
+        await db.upsert("preorders", { program_id: s.metadata.program_id, member_id, status: "paid", stripe_session_id: s.id, amount_cents: s.amount_total }, "program_id,member_id");
+        return ok({ received: true });
+      }
       const kind = s.metadata?.kind as "library" | "cohort" | undefined;
       if (member_id && kind && s.payment_status !== "unpaid") {
         await db.upsert("purchases", { member_id, kind, stripe_session_id: s.id, cohort_id: s.metadata?.cohort_id ?? null, amount_cents: s.amount_total, status: "paid" }, "stripe_session_id");
