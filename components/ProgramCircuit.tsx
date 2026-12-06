@@ -109,49 +109,51 @@ export function ProgramCircuit({ cards }: { cards: CircuitCard[] }) {
         <button type="button" className="btn-line" onClick={() => go(1)} aria-label="Next program">→</button>
       </div>
 
-      <article className="wrap mt-14 grid md:grid-cols-[1fr_1fr] gap-12 md:gap-20" aria-live="polite">
+      <div className="sheet mt-14">
+      <article className="wrap py-16 md:py-24 grid md:grid-cols-[1fr_1fr] gap-12 md:gap-20" aria-live="polite">
         <div>
-          <p className="eyebrow">{card.family ?? "Flagship"} · {card.state === "out" ? "Out now" : "Preorder"}</p>
+          <p className="sheet-label">{card.station ? `Station ${String(card.station).padStart(2, "0")} · ` : ""}{card.family ?? "Flagship"} · {card.state === "out" ? "Out now" : "Preorder"}</p>
           <h2 className="title text-[clamp(48px,6vw,84px)] font-light m-0 mt-4 leading-none">{card.word}</h2>
-          {card.tagline && <p className="title italic text-[22px] mt-5 mb-0" style={{ color: "var(--color-gold)" }}>{card.tagline}</p>}
+          {card.tagline && <p className="title italic text-[22px] mt-5 mb-0" style={{ color: "var(--color-ink)" }}>{card.tagline}</p>}
           {card.thesis && <p className="body mt-6 mb-0">{/[.!?]$/.test(card.thesis) ? card.thesis : `${card.thesis}.`}</p>}
-          {card.pain_line && <p className="body mt-4 mb-0 text-[16px]" style={{ color: "var(--color-muted)" }}>For you if: {card.pain_line}</p>}
+          {card.pain_line && <p className="body mt-4 mb-0 text-[16px]" >For you if: {card.pain_line}</p>}
 
           {outcomes.length > 0 && (
             <>
-              <h3 className="eyebrow mt-12 mb-0">What you&apos;ll be able to do</h3>
+              <h3 className="sheet-label mt-12 mb-0">What you&apos;ll be able to do</h3>
               <ul className="mt-4 p-0 list-none grid gap-3">
                 {outcomes.slice(0, SHOWN_OUTCOMES).map((o, i) => (
-                  <li key={`${card.slug}-${i}`} className="body text-[16px] pl-5 relative m-0"><span className="absolute left-0" style={{ color: "var(--color-gold)" }}>·</span>{o}</li>
+                  <li key={`${card.slug}-${i}`} className="body text-[16px] pl-5 relative m-0"><span className="absolute left-0" style={{ color: "var(--color-ink)" }}>·</span>{o}</li>
                 ))}
               </ul>
-              {outcomes.length > SHOWN_OUTCOMES && <p className="mt-3 mb-0 text-[14px]" style={{ color: "var(--color-dim)" }}>And {outcomes.length - SHOWN_OUTCOMES} more, one per module.</p>}
+              {outcomes.length > SHOWN_OUTCOMES && <p className="mt-3 mb-0 text-[14px]" style={{ color: "var(--color-ink-muted)" }}>And {outcomes.length - SHOWN_OUTCOMES} more, one per module.</p>}
             </>
           )}
 
-          <Link href={hrefFor(card)} className={card.state === "out" ? "btn-line mt-12" : "btn-gold mt-12"}>
+          <Link href={hrefFor(card)} className={card.state === "out" ? "btn-ink-line mt-12" : "btn-ink mt-12"}>
             {card.state === "out" ? `Open ${card.word}` : `Preorder ${card.word}`}
           </Link>
         </div>
 
         <div>
-          <h3 className="eyebrow m-0">The lineup · {card.tracks.length} module{card.tracks.length === 1 ? "" : "s"}</h3>
-          <p className="mt-3 mb-0 text-[14px]" style={{ color: "var(--color-dim)" }}>Every module comes with: {MATERIALS.join(" · ")}.</p>
+          <h3 className="sheet-label m-0">The lineup · {card.tracks.length} module{card.tracks.length === 1 ? "" : "s"}</h3>
+          <p className="mt-3 mb-0 text-[14px]" style={{ color: "var(--color-ink-muted)" }}>Every module comes with: {MATERIALS.join(" · ")}.</p>
           <ol className="mt-6 p-0 list-none">
             {tracks.map((t) => (
-              <li key={t.number} className="rule-top py-4 flex gap-5 items-baseline">
-                <span className="text-[12px] tracking-[.2em] w-8 shrink-0" style={{ color: "var(--color-dim)" }}>{String(t.number).padStart(2, "0")}</span>
+              <li key={t.number} className="sheet-rule-faint py-4 flex gap-5 items-baseline">
+                <span className="w-8 shrink-0" style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-ink-muted)" }}>{String(t.number).padStart(2, "0")}</span>
                 <span className="title text-[22px]">{t.title}</span>
               </li>
             ))}
           </ol>
           {card.tracks.length > SHOWN_TRACKS && (
-            <button type="button" className="btn-line mt-4" onClick={() => setAllTracks((v) => !v)}>
+            <button type="button" className="btn-ink-line mt-4" onClick={() => setAllTracks((v) => !v)}>
               {allTracks ? "Show fewer" : `Show all ${card.tracks.length}`}
             </button>
           )}
         </div>
       </article>
+      </div>
     </section>
   );
 }
@@ -168,7 +170,10 @@ function Face({ c }: { c: CircuitCard }) {
         )}
       </span>
       <span className="circuit-label">
-        <span className="title text-[26px] leading-none">{c.word}</span>
+        <span className="grid gap-1.5">
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".14em", color: "var(--color-kraft)" }}>{c.station ? `STATION ${String(c.station).padStart(2, "0")}` : "FLAGSHIP"}</span>
+          <span className="title text-[26px] leading-none">{c.word}</span>
+        </span>
         <span className="text-[11px] tracking-[.2em] uppercase" style={{ color: c.state === "out" ? "var(--color-gold)" : "var(--color-dim)" }}>
           {c.state === "out" ? "Out now" : "Preorder"}
         </span>

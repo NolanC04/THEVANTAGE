@@ -105,13 +105,13 @@ details summary::-webkit-details-marker { display: none; }
 .prose-v blockquote { border-left: 1px solid var(--color-gold); margin: 32px 0; padding-left: 24px; font-family: var(--font-display); font-style: italic; font-size: 24px; }
 
 /* Nocturnes ad: black and white only (the series is illustrated in black and white, places and artifacts). */
-.nocturnes { background: #f2f0eb; color: #0a0a0a; }
+.nocturnes { background: #c9c6be; color: #0a0a0a; }
 .nocturnes .display, .nocturnes .title, .nocturnes .body { color: #0a0a0a; }
-.nocturnes-eyebrow { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: #4a4a4a; margin: 0; }
-.nocturnes-plate { position: relative; overflow: hidden; border: 1px solid #0a0a0a; display: flex; align-items: center; justify-content: center; padding: 32px; text-align: center; color: #4a4a4a; background: #e6e3dc; }
+.nocturnes-eyebrow { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: #2e2e2e; margin: 0; }
+.nocturnes-plate { position: relative; overflow: hidden; border: 1px solid #0a0a0a; display: flex; align-items: center; justify-content: center; padding: 32px; text-align: center; color: #2e2e2e; background: #bcb8af; }
 .nocturnes-plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
-.nocturnes-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #0a0a0a; color: #f2f0eb; text-decoration: none; font-size: 15px; letter-spacing: .04em; }
-.nocturnes-btn:hover { background: #2a2a2a; color: #fff; }
+.nocturnes-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #0a0a0a; color: #e8e6e1; text-decoration: none; font-size: 15px; letter-spacing: .04em; }
+.nocturnes-btn:hover { background: #2a2a2a; color: #e8e6e1; }
 
 /* Program circuit: covers on a revolving ring (components/ProgramCircuit.tsx). */
 .circuit { --circuit-w: min(62vw, 300px); --circuit-step: min(38vw, 230px); }
@@ -124,3 +124,61 @@ details summary::-webkit-details-marker { display: none; }
 .circuit-art img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
 .circuit-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px 18px; }
 @media (prefers-reduced-motion: reduce) { .circuit-card { transition: none; } }
+
+/* Survey sheets (5 Dec 2026 refresh): paper inserts bound into the dark classical book.
+   The ground stays dark with oil paintings; working surfaces (method, order forms, the Almanac binder) are survey paper:
+   warm paper, navy ink, kraft tabs, a faint survey grid and IBM Plex Mono sheet labels. Gold stays the accent on dark; ink on paper. */
+:root {
+  --color-paper: #d3c6a8;
+  --color-paper-2: #c6b796; /* inset: write-in fields and the reading pad, a shade deeper than the sheet */
+  --color-ink: #1f2a3a;
+  --color-ink-muted: #45453f;
+  --color-ink-rule: #b0a07e;
+  --color-kraft: #b09265;
+  --color-kraft-2: #bba27a;
+  --color-field: #0b2e1f;
+  --color-field-2: #1a4630;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@layer components {
+.sheet {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(rgba(31,42,58,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31,42,58,.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--color-ink);
+}
+.sheet a { color: var(--color-ink); }
+.sheet a:hover { color: var(--color-field); }
+.sheet a:focus-visible, .sheet button:focus-visible, .sheet input:focus-visible, .sheet textarea:focus-visible { outline-color: var(--color-ink); }
+.sheet .title, .sheet .h2, .sheet .h2-sm, .sheet .display { color: var(--color-ink); }
+.sheet .body { color: var(--color-ink-muted); }
+.sheet-label { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-muted); }
+.on-dark .sheet-label, .sheet-label.on-dark { color: var(--color-kraft); }
+.sheet-rule { border-top: 1px solid var(--color-ink); }
+.sheet-rule-faint { border-top: 1px solid var(--color-ink-rule); }
+.btn-ink {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box;
+  background: var(--color-ink); color: var(--color-paper) !important; text-decoration: none; border: none; cursor: pointer;
+  padding: 16px 28px; font: 500 15px/1 var(--font-body); letter-spacing: .04em;
+}
+.btn-ink:hover { background: var(--color-field); }
+.btn-ink:disabled { opacity: .5; cursor: not-allowed; }
+.btn-ink-line {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box;
+  background: transparent; color: var(--color-ink) !important; text-decoration: none; border: 1px solid var(--color-ink); cursor: pointer;
+  padding: 14px 24px; font: 400 15px/1 var(--font-body); letter-spacing: .04em;
+}
+.btn-ink-line:hover { background: rgba(31,42,58,.08); }
+/* Workbook inputs on a sheet: write-in boxes inset a shade deeper than the page, ink underline, no white. */
+.sheet .field input, .sheet .field textarea, .sheet .field select, .sheet .inset {
+  background: var(--color-paper-2); padding: 12px 14px; box-shadow: inset 0 1px 0 rgba(31,42,58,.12);
+}
+.sheet .field input::placeholder, .sheet .field textarea::placeholder { color: #5a5548; }
+.sheet .field label { color: var(--color-ink-muted); }
+.sheet .field input, .sheet .field textarea, .sheet .field select { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+.stamp { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border: 1px solid currentColor; white-space: nowrap; }
+.binder-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--color-ink); border-bottom: none; background: var(--color-kraft-2); color: var(--color-ink) !important; text-decoration: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.binder-tab[aria-current="page"] { background: var(--color-kraft); font-weight: 500; }
+}
