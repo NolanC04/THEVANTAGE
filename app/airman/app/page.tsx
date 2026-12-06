@@ -30,7 +30,9 @@ export default async function Modules({ searchParams }: { searchParams: Promise<
     );
   const myCohorts = await cohortsOf(p.id);
   const db = store();
-  const [seats, agreed, t0, openSets, mySets, repCount] = await Promise.all([
+  const [intake, feedbackRows, seats, agreed, t0, openSets, mySets, repCount] = await Promise.all([
+    db.get("intake", { user_id: p.id }),
+    db.list<{ module_number: number }>("feedback", { user_id: p.id }),
     db.list<{ seat?: string; mentor?: boolean }>("class_members", { user_id: p.id }),
     db.get("agreements", { user_id: p.id, version: AGREEMENT_VERSION }),
     db.get("checkins", { user_id: p.id, wave: "T0" }),
@@ -51,6 +53,9 @@ export default async function Modules({ searchParams }: { searchParams: Promise<
   const sealed = new Set(entries.filter((e) => e.sealed_at).map((e) => e.module_number));
   const resume = [...tonight].sort((a, b) => a - b).find((n) => !sealed.has(n));
   const resumeEntry = entries.find((e) => e.module_number === resume);
+  // Every finished module asks for its after-check once: the same five statements as the baseline.
+  const answered = new Set(feedbackRows.map((f) => f.module_number));
+  const feedbackDue = entries.filter((e) => (e.check_answers || e.sealed_at) && !answered.has(e.module_number)).map((e) => e.module_number).sort((a, b) => a - b);
   return (
     <main className="page" style={{ display: "grid", gap: 14 }}>
       <h1 style={{ fontSize: 22, margin: "8px 0 0" }}>Your modules</h1>
@@ -77,6 +82,18 @@ export default async function Modules({ searchParams }: { searchParams: Promise<
           <div style={{ fontWeight: 600, marginTop: 4 }}>Join with the class code</div>
         </Link>
       )}
+      {!intake && (
+        <Link href="/airman/app/start" className="card" style={{ textDecoration: "none", color: "var(--color-ink)", borderColor: "var(--color-primary)" }}>
+          <span className="k">START HERE · YOUR BASELINE</span>
+          <div style={{ fontWeight: 600, marginTop: 4 }}>Five minutes on where you stand before Module 01</div>
+        </Link>
+      )}
+      {feedbackDue.map((n) => (
+        <Link key={`fb-${n}`} href={`/airman/app/m/${n}#feedback`} className="card" style={{ textDecoration: "none", color: "var(--color-ink)" }}>
+          <span className="k">AFTER {code(n)} · TWO MINUTES</span>
+          <div style={{ fontWeight: 600, marginTop: 4 }}>How did {code(n)} land? Same five statements as your baseline.</div>
+        </Link>
+      ))}
       {core && !week0Done(w0) && (
         <div className="card" style={{ borderColor: "var(--color-primary)" }}>
           <span className="k">BEFORE LINEUP 1 · WEEK 0</span>

@@ -9,6 +9,7 @@ import { Player } from "./Player";
 import { FrameworkShelf } from "@/components/frameworks/FrameworkCard";
 import { frameworksForModule } from "@/lib/frameworks/registry";
 import { airmanSaved } from "@/lib/frameworks/entries";
+import { ShiftForm } from "@/components/feedback/ShiftForm";
 
 export default async function ModulePage({ params }: { params: Promise<{ n: string }> }) {
   const n = Number((await params).n);
@@ -34,7 +35,9 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
   if (learner.dilemmas) learner.dilemmas = learner.dilemmas.map((d, k) => (committed.has(k) ? d : { ...d, tension: undefined as unknown as string }));
   const law = m.closing_law_id ? await store().get<{ text: string; approved: boolean }>("closing_laws", { id: m.closing_law_id }) : null;
   const slides = visibleSlides(buildSlides(n, learner), Boolean(entry.bridge_at));
-  return (
+  const finished = Boolean(entry.check_answers || entry.sealed_at);
+  const sentFeedback = finished ? await store().get("feedback", { user_id: p.id, module_number: n }) : null;
+  const player = (
     <Player
       n={n}
       code={code(n)}
@@ -47,5 +50,25 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
       closingLaw={law?.approved ? law.text : null}
       practice={<FrameworkShelf frameworks={practiceFw} admin={isAdmin(p)} eyebrowClass="k" title="PRACTICE · ON YOUR OWN" saved={savedFw} save={{ endpoint: "/api/airman/frameworks/save", moduleNumber: n }} />}
     />
+  );
+  if (!finished) return player;
+  return (
+    <>
+      {player}
+      <section id="feedback" className="page" aria-labelledby="fb-h" style={{ ["--fb-on" as string]: "var(--color-bg, #f4efe4)", ["--fb-inset" as string]: "rgba(31,58,44,.07)" }}>
+        <div className="card" style={{ display: "grid", gap: 10 }}>
+          <span className="k">AFTER {code(n)} · TWO MINUTES</span>
+          <h2 id="fb-h" style={{ fontSize: 20, margin: 0 }}>How did this module land?</h2>
+          {sentFeedback ? (
+            <p className="help" style={{ margin: 0 }}>Sent. Thank you; it shapes the next version of this module.</p>
+          ) : (
+            <>
+              <p className="help" style={{ margin: 0 }}>The same five statements as your baseline, so the shift shows. Group numbers only, never with your name.</p>
+              <ShiftForm endpoint="/api/airman/feedback" mode="after" extra={{ module: n }} done="Sent. Thank you; it shapes the next version of this module." />
+            </>
+          )}
+        </div>
+      </section>
+    </>
   );
 }
