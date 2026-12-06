@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentMember, isAdmin } from "@/lib/auth";
 import { store } from "@/lib/store";
-import type { ImportDraft } from "@/lib/types";
+import type { ImportDraft, Program, Module } from "@/lib/types";
+import { ProgramPublish } from "@/components/ProgramPublish";
 import type { StudioloPackage } from "@/lib/studiolo-package";
 
 export const metadata = { title: "Admin", robots: { index: false } };
@@ -13,15 +14,38 @@ export default async function Admin() {
   if (!m) redirect("/begin?next=/admin");
   if (!isAdmin(m)) return <section className="wrap pt-[150px] pb-24"><p className="body">This page is for the author of record only.</p></section>;
   const db = store();
-  const [drafts, apps, inquiries] = await Promise.all([
+  const [drafts, apps, inquiries, programs, modules] = await Promise.all([
     db.list<ImportDraft>("import_drafts", undefined, { column: "received_at", ascending: false }),
     db.list<{ id: string; full_name: string; email: string; where_now: string; intends_to_build: string; created_at: string }>("cohort_applications", undefined, { column: "created_at", ascending: false }),
     db.list<{ id: string; name: string; organization: string; work_email: string; created_at: string }>("org_inquiries", undefined, { column: "created_at", ascending: false }),
+    db.list<Program>("programs", undefined, { column: "word", ascending: true }),
+    db.list<Module>("modules"),
   ]);
+  const byProgram = (word: string) => drafts.filter((d) => (d.payload as StudioloPackage).piece.program?.toUpperCase() === word);
   return (
     <section className="wrap pt-[150px] pb-[var(--section)]">
       <p className="eyebrow">Admin</p>
-      <h1 className="h2 mt-6">Studiolo drafts</h1>
+      <h1 className="h2 mt-6">Programs</h1>
+      <p className="body mt-4">Each album publishes on its own. Its tracks appear as you publish their lesson drafts below; an unpublished track never shows publicly.</p>
+      <ul className="mt-10 p-0 list-none">
+        {programs.map((pr) => {
+          const tracks = modules.filter((mo) => mo.program_id === pr.id);
+          const live = tracks.filter((mo) => mo.status === "published").length;
+          const pending = byProgram(pr.word).filter((d) => d.status === "draft").length;
+          return (
+            <li key={pr.id} className="rule-top py-6 grid gap-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-4">
+                <p className="title text-[26px] m-0">{pr.word} <span className="text-[14px]" style={{ color: "var(--color-dim)" }}>{pr.family ?? "Flagship"}</span></p>
+                <span className="text-[13px]" style={{ color: pr.status === "published" ? "var(--color-gold)" : "var(--color-dim)" }}>
+                  Album {pr.status} · {live}/{tracks.length} tracks live · {pending} lesson draft{pending === 1 ? "" : "s"} waiting
+                </span>
+              </div>
+              {pr.slug !== "aapex" && <ProgramPublish slug={pr.slug} published={pr.status === "published"} />}
+            </li>
+          );
+        })}
+      </ul>
+      <h2 className="h2 mt-24">Studiolo drafts</h2>
       <p className="body mt-4">Releases from Studiolo land here. Nothing is public until you publish it as author of record.</p>
       <ul className="mt-10 p-0 list-none">
         {drafts.length === 0 && <li className="body rule-top pt-6">No drafts.</li>}

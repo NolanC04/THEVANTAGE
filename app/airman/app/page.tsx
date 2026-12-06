@@ -5,6 +5,7 @@ import { store } from "@/lib/airman/store";
 import { PHASES, code, sessionOf, gap } from "@/lib/airman/program";
 import { Painting } from "@/components/airman/Painting";
 import type { Join } from "@/lib/airman/access";
+import { cohortsOf } from "@/lib/airman/cohorts";
 import { DailyRep } from "./DailyRep";
 import { Reviews } from "./Reviews";
 
@@ -24,7 +25,10 @@ export default async function Modules({ searchParams }: { searchParams: Promise<
         <Link className="btn" href="/airman/app/checkins">Open check-ins</Link>
       </main>
     );
+  const myCohorts = await cohortsOf(p.id);
   const joined = new Set(joins.map((j) => j.class_session_id));
+  // An open class for one of my cohorts that I haven't joined yet: one tap to join.
+  const cohortClass = sessions.find((x) => x.class_id && !joined.has(x.id) && myCohorts.some((c) => c.id === x.class_id));
   const tonight = new Set(sessions.filter((x) => joined.has(x.id)).flatMap((x) => x.module_numbers));
   const staff = p.role !== "learner";
   const sealed = new Set(entries.filter((e) => e.sealed_at).map((e) => e.module_number));
@@ -33,6 +37,15 @@ export default async function Modules({ searchParams }: { searchParams: Promise<
   return (
     <main className="page" style={{ display: "grid", gap: 14 }}>
       <h1 style={{ fontSize: 22, margin: "8px 0 0" }}>Your modules</h1>
+      {myCohorts.length > 0 && (
+        <p className="help" style={{ margin: 0 }}>Your cohort: <b>{myCohorts.map((c) => c.name ?? "Unnamed").join(" · ")}</b></p>
+      )}
+      {cohortClass && (
+        <Link href={`/airman/app/join?code=${cohortClass.code}`} className="card" style={{ textDecoration: "none", color: "var(--color-ink)", borderColor: "var(--color-primary)" }}>
+          <span className="k">YOUR COHORT&apos;S CLASS IS OPEN</span>
+          <div style={{ fontWeight: 600, marginTop: 4 }}>Join {cohortClass.module_numbers.map(code).join(" · ")}</div>
+        </Link>
+      )}
       {resume ? (
         <Link href={`/airman/app/m/${resume}`} className="card" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", textDecoration: "none", color: "var(--color-ink)", minHeight: 64 }}>
           <span style={{ display: "grid", gap: 4 }}>
