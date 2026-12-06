@@ -4,7 +4,7 @@ import { diff } from "./diff";
 import { mentionsVantage } from "./brand";
 import type { ModuleContent, ModuleRow } from "./program";
 
-const ALLOWED: (keyof ModuleContent)[] = ["title", "arc", "dlo", "method", "materials", "focus_skill", "unit_outcome", "daily_rep", "facilitator_opener", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "debrief", "summary", "science", "selfdebrief", "quote", "scene", "reads", "quick_check", "roleplay", "closing_draft"];
+const ALLOWED: (keyof ModuleContent)[] = ["title", "arc", "dlo", "method", "materials", "focus_skill", "unit_outcome", "daily_rep", "facilitator_opener", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "debrief", "summary", "science", "selfdebrief", "quote", "scene", "reads", "quick_check", "roleplay", "closing_draft", "dilemmas", "framework", "check", "recall_prompt", "lineup"];
 
 export class ImportRejected extends Error {
   name = "ImportRejected";

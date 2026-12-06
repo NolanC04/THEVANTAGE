@@ -22,8 +22,12 @@ async function genePrompt() {
 /** What produced a reading. Filed with every read so a score can be reproduced, compared and priced. */
 export interface GeneMeta { model: string; prompt_ref: string; prompt_sha256: string; rubric_version: string; input_tokens: number | null; output_tokens: number | null; latency_ms: number }
 
-export async function geneRead(input: { reflectPrompt: string; answer: string; history: { q: string; a: string }[]; last: boolean }): Promise<{ read: GeneRead; meta: GeneMeta }> {
-  if (/hurried\s+heart/i.test(input.answer)) throw new Error("Sealed lane: this material is never sent to a model.");
+/**
+ * `attempt` (Operating Model v1.0) is the learner's whole attempt before the Bridge settled: first-call pick and why,
+ * dilemmas 2-5, the three-question check. GENE reads the change between first call and remix. No names, only text.
+ */
+export async function geneRead(input: { reflectPrompt: string; answer: string; history: { q: string; a: string }[]; last: boolean; attempt?: string }): Promise<{ read: GeneRead; meta: GeneMeta }> {
+  if (/hurried\s+heart/i.test(input.answer + " " + (input.attempt ?? ""))) throw new Error("Sealed lane: this material is never sent to a model.");
   if (!env.anthropicKey) throw new ConfigError("ANTHROPIC_API_KEY");
   const prompt = await genePrompt();
   const system = `${prompt.text}
@@ -35,7 +39,7 @@ ${input.last ? "This is the last turn: reply with ONE closing sentence naming wh
 If the writing suggests risk of harm, set flag true.
 Respond with JSON only: {"reasoning_grade": 1-5, "thinking_pattern": "short", "follow_up_question": "…", "flag": false}`;
   const messages = [
-    { role: "user" as const, content: `Bridge question: ${input.reflectPrompt}\n\nAnswer: ${input.answer}` },
+    { role: "user" as const, content: `${input.attempt ? `Attempt history (first thinking, before the teaching):\n${input.attempt}\n\n` : ""}Bridge question: ${input.reflectPrompt}\n\nAnswer: ${input.answer}` },
     ...input.history.flatMap((h) => [{ role: "assistant" as const, content: JSON.stringify({ follow_up_question: h.q }) }, { role: "user" as const, content: h.a }]),
   ];
   const started = Date.now();

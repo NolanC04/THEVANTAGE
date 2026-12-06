@@ -8,6 +8,9 @@ import type { Join } from "@/lib/airman/access";
 import { cohortsOf } from "@/lib/airman/cohorts";
 import { DailyRep } from "./DailyRep";
 import { Reviews } from "./Reviews";
+import { WEEK0_ITEMS, week0Done, repsRecorded, lineupOf, type Week0 } from "@/lib/airman/cycle";
+import { openFieldSets, type FieldSet } from "@/lib/airman/fieldsets";
+import { AGREEMENT_VERSION } from "@/lib/airman/agreement";
 
 export default async function Modules({ searchParams }: { searchParams: Promise<{ phase?: string }> }) {
   const p = (await currentProfile())!;
@@ -26,6 +29,20 @@ export default async function Modules({ searchParams }: { searchParams: Promise<
       </main>
     );
   const myCohorts = await cohortsOf(p.id);
+  const db = store();
+  const [seats, agreed, t0, openSets, mySets, repCount] = await Promise.all([
+    db.list<{ seat?: string; mentor?: boolean }>("class_members", { user_id: p.id }),
+    db.get("agreements", { user_id: p.id, version: AGREEMENT_VERSION }),
+    db.get("checkins", { user_id: p.id, wave: "T0" }),
+    openFieldSets(p),
+    db.list<FieldSet>("field_sets", { user_id: p.id }),
+    db.count("daily_reps", { user_id: p.id }),
+  ]);
+  const core = seats.some((x) => x.seat === "core");
+  const w0: Week0 = { signedIn: true, cohort: myCohorts.length > 0, agreement: Boolean(agreed), t0: Boolean(t0) };
+  const dueSets = openSets.filter((k) => !mySets.some((f) => f.lineup === k && !f.standby));
+  const lineupNames = Object.fromEntries(mods.filter((m) => m.number <= 8).map((m) => [m.number, m.content.lineup?.name ?? null]));
+  const reps = repsRecorded(entries.reduce((a, e) => a + e.reviews.length, 0), repCount);
   const joined = new Set(joins.map((j) => j.class_session_id));
   // An open class for one of my cohorts that I haven't joined yet: one tap to join.
   const cohortClass = sessions.find((x) => x.class_id && !joined.has(x.id) && myCohorts.some((c) => c.id === x.class_id));
@@ -60,6 +77,21 @@ export default async function Modules({ searchParams }: { searchParams: Promise<
           <div style={{ fontWeight: 600, marginTop: 4 }}>Join with the class code</div>
         </Link>
       )}
+      {core && !week0Done(w0) && (
+        <div className="card" style={{ borderColor: "var(--color-primary)" }}>
+          <span className="k">BEFORE LINEUP 1 · WEEK 0</span>
+          <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
+            {WEEK0_ITEMS.map(([k, label]) => <li key={k} style={{ textDecoration: w0[k] ? "line-through" : undefined, color: w0[k] ? "var(--color-muted)" : undefined }}>{label}</li>)}
+          </ul>
+          <p className="help" style={{ margin: "8px 0 0" }}>Arrive at Lineup 1 with these done, so the first hour goes to the work. <Link href="/airman/app/checkins">Agreement and check-in</Link></p>
+        </div>
+      )}
+      {dueSets.map((k) => (
+        <Link key={k} href={`/airman/app/field-set?l=${k}`} className="card" style={{ textDecoration: "none", color: "var(--color-ink)", borderColor: "var(--color-primary)" }}>
+          <span className="k">FIELD SET · LINEUP {k}{lineupNames[lineupOf(k)] ? ` · ${String(lineupNames[lineupOf(k)]).toUpperCase()}` : ""}</span>
+          <div style={{ fontWeight: 600, marginTop: 4 }}>Due at the start of your next lineup</div>
+        </Link>
+      ))}
       {s.daily_reps_between_sessions && <DailyRep prompt={mods.find((m) => m.number === resume)?.content.daily_rep ?? null} done={Boolean(rep)} />}
       <Reviews entries={entries.filter((e) => e.sealed_at).map((e) => ({ n: e.module_number, sealed_at: e.sealed_at!, reviews: e.reviews.map((r) => r.day) }))} />
       <div className="seg" role="tablist" aria-label="Phase">
@@ -88,6 +120,7 @@ export default async function Modules({ searchParams }: { searchParams: Promise<
           );
         })}
       </div>
+      <p className="help" style={{ margin: 0 }}>Reps recorded: <b>{reps}</b> · <Link href="/airman/app/huddle">Your huddle</Link> · <Link href="/airman/app/manual">Field Manual</Link></p>
       <p className="help">Your facilitator opens modules for your class. Everything you write goes into your Almanac, which you can export or delete from the Almanac tab.</p>
     </main>
   );

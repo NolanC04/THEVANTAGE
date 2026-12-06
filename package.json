@@ -12,7 +12,8 @@
     "prebuild": "node scripts/airman/module-images.mjs --check",
     "airman:seed-admin": "node scripts/airman/seed-admin.mjs",
     "airman:bundle-pilot": "node scripts/airman/pilot-bundle.mjs",
-    "airman:seed-images": "node scripts/airman/module-images.mjs"
+    "airman:seed-images": "node scripts/airman/module-images.mjs",
+    "airman:bundle-operating-model": "node scripts/airman/operating-model-bundle.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

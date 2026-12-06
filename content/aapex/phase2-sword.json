@@ -1,0 +1,359 @@
+{
+  "phase": "sword",
+  "status": "DRAFT for Nolan's review (written 5 Dec 2026). Imports land as proposals; nothing reaches learners until approved.",
+  "modules": [
+    {
+      "n": 9,
+      "title": "Authenticity Impact",
+      "dilemmas": [
+        {
+          "scenario": "At a new section, everyone jokes in a way you don't. Fitting in would be easy if you joined in.",
+          "options": ["Join in to belong faster", "Be yourself and accept a slower start", "Stay quiet until you understand the culture"],
+          "tension": "Belonging versus congruence. Performing a version of yourself wins the room faster and costs more to keep up."
+        },
+        {
+          "scenario": "In a board interview, you're asked about a weakness. The rehearsed answer is 'I work too hard.' The true answer is that you avoid conflict.",
+          "options": ["Give the rehearsed answer", "Give the true answer and what you're doing about it", "Pick a smaller, safer weakness"],
+          "tension": "Safety versus credibility. Boards hear the rehearsed answer all day; the true one is what they remember."
+        },
+        {
+          "scenario": "You act one way with your flight and another way with leadership. A friend calls it two-faced. You call it professional.",
+          "options": ["Your friend is right, change it", "You're right, it's context", "Keep the context, keep the values the same"],
+          "tension": "Adapting style versus changing values. Style can shift by room; what you stand for shouldn't."
+        },
+        {
+          "scenario": "You walk into a meeting where you're the most junior person. You notice you've shrunk: arms crossed, eyes down.",
+          "options": ["Stay small, it's appropriate", "Sit upright and make eye contact before you speak", "Wait until someone addresses you"],
+          "tension": "Deference versus presence. Respect for rank doesn't require shrinking; the room reads your posture before your words."
+        },
+        {
+          "scenario": "You built a reputation as the funny one. You want to be taken seriously for a leadership role, but the jokes are part of who you are.",
+          "options": ["Drop the humor", "Keep it, but choose when", "Lean in, it's your brand"],
+          "tension": "Identity versus impression. Authenticity isn't showing everything; it's showing nothing false."
+        }
+      ],
+      "framework": {
+        "name": "The Two Rooms",
+        "kind": "sort",
+        "instruction": "Sort the things you say, do or show into what you keep the same in every room and what you change for the room you're in.",
+        "zones": ["Same in every room", "Changes by room"],
+        "items_prompt": "List eight things: how you talk, what you joke about, what you stand for, how you dress, what you admit, and so on.",
+        "reveal": "Values belong in the first column and style in the second. Anything you value sitting in the second column is where trust leaks."
+      },
+      "check": [
+        "What's the difference between adapting to a room and performing for it?",
+        "Name one place you present a version of yourself that isn't true.",
+        "Why does congruence build trust faster than polish?"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Aligned Systems",
+      "dilemmas": [
+        {
+          "scenario": "You want to read 20 minutes a day. You've tried four times and quit by week two each time.",
+          "options": ["Try harder this time", "Attach it to something you already do daily", "Drop the goal, it's not for you"],
+          "tension": "Willpower versus systems. A habit that depends on motivation fails on the days you need it most."
+        },
+        {
+          "scenario": "Your shift pattern changes every month. Every productivity system you've tried assumes a fixed schedule.",
+          "options": ["Give up on systems", "Build one for each shift pattern", "Build one routine that runs on wake-up, not the clock"],
+          "tension": "Structure versus flexibility. Anchor routines to events, not times, when the times keep changing."
+        },
+        {
+          "scenario": "You have a planner, two apps, sticky notes and a notebook. You spend more time organizing than doing.",
+          "options": ["Pick one tool and drop the rest", "Keep them all, each has a use", "Buy a better system"],
+          "tension": "Capture versus execution. More tools increase the places things can hide."
+        },
+        {
+          "scenario": "Your supervisor praises how organized you are. Privately, your system works only because you stay up late fixing what slipped.",
+          "options": ["Keep it quiet, the result is what matters", "Fix the system so it works in work hours", "Ask for help with the load"],
+          "tension": "Appearance versus sustainability. A system that relies on lost sleep is a debt, not a system."
+        },
+        {
+          "scenario": "You set up a weekly review on Sunday nights. It's been skipped three weeks running.",
+          "options": ["Move it to a time that's actually free", "Make it shorter", "Skip reviews, they don't stick"],
+          "tension": "Ideal design versus the life you have. The best review is the one that happens."
+        }
+      ],
+      "framework": {
+        "name": "The System Blueprint",
+        "kind": "sequence",
+        "instruction": "Build one habit as a system: the trigger that starts it, the smallest version of the action, where it's recorded, and when you'll review it.",
+        "steps": ["Trigger (after I...)", "Smallest action", "Where it's recorded", "Weekly review point"],
+        "items_prompt": "Pick one habit you've tried and dropped before.",
+        "reveal": "If the trigger depends on a clock time and your schedule changes, move the trigger to an event that happens every day regardless."
+      },
+      "check": [
+        "Why do systems beat willpower over months?",
+        "Name one habit and the trigger you'd attach it to.",
+        "What's the first sign that a system is too complex to last?"
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Unique Value",
+      "dilemmas": [
+        {
+          "scenario": "You're one of six Airmen with the same training and the same job. Promotion boards see near-identical records.",
+          "options": ["Out-work everyone at the same tasks", "Build one skill no one else in the section has", "Wait for a chance to stand out"],
+          "tension": "Competing on the same axis versus creating a new one. Being slightly better is fragile; being different is durable."
+        },
+        {
+          "scenario": "You're good at video editing, unrelated to your job. The unit needs recruiting content and no one's asked you.",
+          "options": ["Offer it, unprompted", "Keep work and hobby separate", "Wait to be asked"],
+          "tension": "Staying in your lane versus combining lanes. Unique value usually lives where two unrelated skills meet."
+        },
+        {
+          "scenario": "A mentor says to pick one thing and go deep. Another says to stay broad. You're 22.",
+          "options": ["Go deep now", "Stay broad now", "Go deep on one, keep two side skills alive"],
+          "tension": "Depth versus breadth. A deep skill with a couple of adjacent ones is hard to replace."
+        },
+        {
+          "scenario": "Your unique value at work is that you fix anything. It means you get every broken thing and no time to build.",
+          "options": ["Keep fixing, it's your value", "Teach others to fix, then build", "Say no to some fixes"],
+          "tension": "Being needed versus being valuable. If you're the only one who can fix it, the system depends on you, not on what you know."
+        },
+        {
+          "scenario": "AI tools can now draft the reports you're known for writing well.",
+          "options": ["Resist the tools", "Use them and move to the judgment the tools can't make", "Look for a different strength"],
+          "tension": "Protecting a skill versus moving up from it. The part of the work that needs judgment is the part to own."
+        }
+      ],
+      "framework": {
+        "name": "The Overlap",
+        "kind": "sort",
+        "instruction": "Sort your skills into three circles: what you're good at, what others need, and what few others around you can do. Then find what sits in all three.",
+        "zones": ["Good at it", "Others need it", "Few others can do it"],
+        "items_prompt": "List ten skills, from work and outside it.",
+        "reveal": "Anything in all three circles is your unique value. If nothing is, the gap is usually 'few others can do it', which you fix by combining two skills."
+      },
+      "check": [
+        "What makes value unique rather than just good?",
+        "Name two of your skills that rarely appear in the same person.",
+        "Why is being the only one who can fix something a risk as well as an asset?"
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Communication and Difficult Conversations",
+      "dilemmas": [
+        {
+          "scenario": "A peer keeps showing up late to relieve you on post. It's happened five times. You haven't said anything.",
+          "options": ["Tell your supervisor", "Talk to the peer directly first", "Keep absorbing it"],
+          "tension": "Escalation versus directness. Going over someone's head first costs the relationship; never saying it costs you."
+        },
+        {
+          "scenario": "Your supervisor's plan for an event has an obvious gap. Pointing it out in front of everyone would embarrass them.",
+          "options": ["Say it in the meeting", "Say it privately right after", "Let it fail and learn"],
+          "tension": "Timing versus truth. The point is the fix, not who sees you make it."
+        },
+        {
+          "scenario": "Before a hard conversation, you've rehearsed your opening line ten times and you still feel sick.",
+          "options": ["Postpone until you feel ready", "Open with the one sentence that names the issue", "Send it in a message instead"],
+          "tension": "Comfort versus clarity. You may never feel ready; a clear first sentence does most of the work."
+        },
+        {
+          "scenario": "A conversation with your partner turns into an argument about the dishes. You both know it isn't about the dishes.",
+          "options": ["Win the dishes argument", "Name what it's actually about", "Drop it and apologize"],
+          "tension": "The topic versus the issue. Resolving the surface leaves the real one for the next fight."
+        },
+        {
+          "scenario": "Someone in your flight said something you think is wrong, and you feel real anger about it. You could stay quiet to keep the peace.",
+          "options": ["Stay quiet", "Say it calmly, once, with your reason", "Wait and see if anyone else speaks"],
+          "tension": "Peace versus conviction. Anger that's never spoken becomes silence you didn't choose."
+        }
+      ],
+      "framework": {
+        "name": "The Hard Conversation Card",
+        "kind": "sequence",
+        "instruction": "Fill the five boxes for one conversation you've been avoiding, then read the first box aloud.",
+        "steps": ["The issue in one sentence", "Why it matters to me", "What I've seen (facts, not judgments)", "What I'm asking for", "What I'll do if nothing changes"],
+        "items_prompt": "One conversation you've put off for more than a week.",
+        "reveal": "If the first box takes more than one sentence, you aren't clear yet. Shorten it until it does."
+      },
+      "check": [
+        "What makes a conversation difficult, beyond the topic?",
+        "Write the one-sentence opener for a conversation you're avoiding.",
+        "Why does naming the issue early lower the temperature?"
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Influencing Thought",
+      "dilemmas": [
+        {
+          "scenario": "You want your flight to adopt a new shift-swap system. Your argument is logically airtight. Nobody's interested.",
+          "options": ["Add more data", "Find the person they already listen to", "Tell a story of the last time a swap went wrong"],
+          "tension": "Logic versus narrative. People rarely change their minds from facts alone; stories and trusted voices move them first."
+        },
+        {
+          "scenario": "A rumor is spreading that the unit's PT standards are changing. It's false, and people are getting worked up.",
+          "options": ["Post the facts in the group chat", "Talk to the people spreading it", "Let leadership handle it"],
+          "tension": "Correcting versus reframing. Repeating a rumor to correct it can spread it further."
+        },
+        {
+          "scenario": "You notice you've adopted a belief ('nobody here cares') just from hearing it daily.",
+          "options": ["Keep it, it's probably true", "List the evidence for and against", "Find one person who disproves it"],
+          "tension": "Absorbed belief versus examined belief. What you hear daily becomes what you think is true."
+        },
+        {
+          "scenario": "You want a junior Airman to stop cutting corners. You could tell them, or ask a question that makes them see it.",
+          "options": ["Tell them directly", "Ask what would happen if everyone did the same", "Let them get caught"],
+          "tension": "Speed versus ownership. A question takes longer and the change lasts longer."
+        },
+        {
+          "scenario": "An influencer you follow says something you agree with, then something you know is false.",
+          "options": ["Keep following, take the good", "Unfollow", "Check their other claims before deciding"],
+          "tension": "Trust by source versus trust by claim. Agreeing with someone once doesn't make the next claim true."
+        }
+      ],
+      "framework": {
+        "name": "The Belief Audit",
+        "kind": "sequence",
+        "instruction": "Pick one belief that shapes how you act at work. Trace it back: where you first heard it, who repeats it, what evidence supports it, and what it causes you to do.",
+        "steps": ["The belief", "Where I first heard it", "Evidence for and against", "What it causes me to do"],
+        "items_prompt": "One belief about your unit, your career or yourself.",
+        "reveal": "Beliefs with a clear source and weak evidence are the ones to test first."
+      },
+      "check": [
+        "Why do stories move people more than data alone?",
+        "Name one belief you absorbed rather than chose.",
+        "What's one way to influence someone without telling them what to think?"
+      ]
+    },
+    {
+      "n": 14,
+      "title": "Inner Circle",
+      "dilemmas": [
+        {
+          "scenario": "Your closest friend on base is fun but always pulls you into late nights before duty. You like them.",
+          "options": ["Keep the friendship as is", "Keep the friendship, set limits on the nights", "Distance yourself"],
+          "tension": "Loyalty versus trajectory. You can keep a friend and change what you do together."
+        },
+        {
+          "scenario": "Someone more senior offers to mentor you. You're not sure you trust them yet.",
+          "options": ["Say yes, it's a good opportunity", "Say yes to one conversation first", "Decline politely"],
+          "tension": "Opportunity versus trust. A trial meeting lets you decide on evidence, not on feelings either way."
+        },
+        {
+          "scenario": "Your five closest people all complain about the same things. You've started complaining more too.",
+          "options": ["Accept it, it's the culture", "Add one person who's building something", "Call it out in the group"],
+          "tension": "Belonging versus growth. You become the average of the people you spend time with; adding one changes the average."
+        },
+        {
+          "scenario": "A friend asks to borrow $400 again. They paid back last time, slowly.",
+          "options": ["Lend it", "Say no", "Lend a smaller amount, with a date"],
+          "tension": "Generosity versus boundaries. Clear terms protect the friendship more than a vague yes."
+        },
+        {
+          "scenario": "You've outgrown a friendship from tech school, but they still message you weekly.",
+          "options": ["Keep responding out of loyalty", "Respond less and let it fade", "Tell them honestly you've drifted"],
+          "tension": "Loyalty versus honesty. Fading out is easier; honesty respects the history."
+        }
+      ],
+      "framework": {
+        "name": "The Inner Circle Rings",
+        "kind": "sort",
+        "instruction": "Place the people closest to you in three rings by the effect they have on who you're becoming, not by how much you like them.",
+        "zones": ["Raises me", "Keeps me level", "Pulls me down"],
+        "items_prompt": "List the eight people you spend the most time with.",
+        "reveal": "No one is all one ring. The question is which ring gets the most of your hours."
+      },
+      "check": [
+        "What's the difference between a friend and your inner circle?",
+        "Name one person who raises you, and one way they do it.",
+        "Why does adding one person often work better than cutting one?"
+      ]
+    },
+    {
+      "n": 15,
+      "title": "Thinking on Paper",
+      "dilemmas": [
+        {
+          "scenario": "You have a decision to make about reenlisting. It's been circling in your head for a month.",
+          "options": ["Keep thinking until it's clear", "Write both options and what each costs", "Ask five people what they'd do"],
+          "tension": "Mental looping versus external thinking. Writing forces the vague into the specific."
+        },
+        {
+          "scenario": "You took notes in every training this year. You can't find any of them.",
+          "options": ["Start a better notebook", "Put everything in one place with four folders", "Stop taking notes"],
+          "tension": "Collecting versus retrieving. Notes you can't find are notes you never took."
+        },
+        {
+          "scenario": "Your supervisor asks you to explain a new procedure to the flight. You understand it, but your explanation keeps getting long.",
+          "options": ["Read the procedure aloud", "Explain it as if to a new Airman, in five sentences", "Hand out copies"],
+          "tension": "Understanding versus compression. If you can't explain it simply, you probably understand it less than you think."
+        },
+        {
+          "scenario": "You have a great idea at 0200 on post. You'll remember it later, you think.",
+          "options": ["Trust your memory", "Write three words now", "Text it to yourself"],
+          "tension": "Memory versus capture. The ideas you lose are rarely the ones you'd have kept."
+        },
+        {
+          "scenario": "A journaling habit feels self-indulgent to you. A friend swears by it.",
+          "options": ["Skip it", "Try writing about decisions, not feelings", "Journal privately and don't mention it"],
+          "tension": "The label versus the use. Writing to think is a tool, whatever you call it."
+        }
+      ],
+      "framework": {
+        "name": "The Feynman Five",
+        "kind": "sequence",
+        "instruction": "Pick one idea from this program. Explain it in five sentences a new Airman would understand, then circle the sentence you struggled with.",
+        "steps": ["The idea in one line", "Why it matters", "An example from your life", "Where it doesn't apply", "The sentence you struggled with"],
+        "items_prompt": "One idea from any module so far.",
+        "reveal": "The sentence you struggled with is exactly where your understanding ends. That's where to study next."
+      },
+      "check": [
+        "Why does writing a problem down change how you think about it?",
+        "Explain one idea from tonight in two sentences.",
+        "Where do your notes go now, and can you find last month's?"
+      ]
+    },
+    {
+      "n": 16,
+      "title": "Pillars of Fitness",
+      "dilemmas": [
+        {
+          "scenario": "You train hard six days a week. Your lifts have stalled for two months.",
+          "options": ["Train harder", "Take a lighter week and reassess", "Switch programs entirely"],
+          "tension": "Intensity versus recovery. Stalls often come from too little recovery, not too little effort."
+        },
+        {
+          "scenario": "You only enjoy running. Your PT test is fine but you're weak in the gym.",
+          "options": ["Keep running, enjoyment matters", "Add two short strength sessions", "Switch fully to lifting"],
+          "tension": "Enjoyment versus balance. The program you'll do beats the perfect one you won't, but gaps show up eventually."
+        },
+        {
+          "scenario": "Your flight wants to train together at 0500. You're not a morning person and you'd do better at 1600.",
+          "options": ["Join at 0500 for the team", "Train alone at 1600", "Join once a week, train your way the rest"],
+          "tension": "Team versus performance. Training together builds the unit; your best training builds you."
+        },
+        {
+          "scenario": "A supplement promises faster recovery. Half the gym uses it.",
+          "options": ["Try it", "Check the evidence first", "Fix sleep and protein first, then decide"],
+          "tension": "Shortcuts versus fundamentals. Most supplements improve the last few percent after the basics are solid."
+        },
+        {
+          "scenario": "You track every workout but nothing about sleep, food or stress.",
+          "options": ["Keep tracking workouts only", "Add one more measure", "Stop tracking, it's obsessive"],
+          "tension": "What you measure versus what drives results. Training is one of four pillars; tracking only one hides the others."
+        }
+      ],
+      "framework": {
+        "name": "The Pillar Check",
+        "kind": "scale",
+        "instruction": "Rate each pillar for the last two weeks, then write the one change that would lift your weakest pillar.",
+        "scale": ["Weak", "Strong"],
+        "levers": ["Structure (a plan you follow)", "Intensity (effort when it counts)", "Recovery (sleep and rest days)", "Fuel (food and water)"],
+        "items_prompt": "One rating per pillar, last two weeks only.",
+        "reveal": "The weakest pillar limits the other three. Strengthen it before adding volume."
+      },
+      "check": [
+        "What are the four pillars, and which one do most people skip?",
+        "Which pillar is weakest for you right now?",
+        "Why can more effort make results worse?"
+      ]
+    }
+  ]
+}

@@ -8,8 +8,10 @@ export interface Settings { id: string; modules_readable_after_completion: boole
 export interface Entry {
   id: string; user_id: string; module_number: number; bridge: string | null; bridge_at: string | null; remix: string | null;
   quick_check: number | null; gene: { q: string; a: string | null }[]; commitment_when: string | null; commitment_will: string | null;
-  shared: boolean; sealed_at: string | null; reviews: { day: 7 | 30; answer: string; at: string }[];
+  shared: boolean; sealed_at: string | null; reviews: { day: number; answer: string; at: string }[];
+  dilemmas?: DilemmaAnswer[]; check_answers?: { answers: string[]; at: string } | null; framework_data?: Record<string, unknown> | null;
 }
+export interface DilemmaAnswer { i: number; choice: number; why: string; at: string }
 
 export const settings = async () => (await store().get<Settings>("settings", { id: "settings" }))!;
 export const modules = () => store().list<ModuleRow>("modules", undefined, { column: "number" });
@@ -28,5 +30,5 @@ export async function canRead(p: Profile, n: number) {
 }
 
 export async function ensureEntry(userId: string, n: number) {
-  return (await entryOf(userId, n)) ?? store().insert<Entry>("module_entries", { user_id: userId, module_number: n, bridge: null, bridge_at: null, remix: null, quick_check: null, gene: [], commitment_when: null, commitment_will: null, shared: false, sealed_at: null, reviews: [] });
+  return (await entryOf(userId, n)) ?? store().insert<Entry>("module_entries", { user_id: userId, module_number: n, bridge: null, bridge_at: null, remix: null, quick_check: null, gene: [], commitment_when: null, commitment_will: null, shared: false, sealed_at: null, reviews: [], dilemmas: [], check_answers: null, framework_data: null });
 }

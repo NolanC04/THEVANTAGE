@@ -96,3 +96,17 @@ Run one phase per request: "Execute Phase N in docs/build-phases.md." Each phase
 ## Open decision for Nolan (blocks Phase 6 scope)
 
 The 15 Nov 2026 pilot app (Claude artifact) keeps all Airman data on-device with no server. This app uses a backend. Decide: this app replaces the pilot app, or the pilot app stays as the March 2027 cohort tool and this app serves the unit side.
+
+---
+
+## Phase 11 — Operating Model v1.0 (5 Dec 2026)
+
+Source of truth: the "AAPEX Operating Model v1.0" doc (https://claude.ai/artifact/V8akcPerChvfXA3nfTCFL7). Combines CS50 (field sets), Duolingo (recall reps), altMBA (applications, peer feedback), Brilliant (dilemma first) and Building a Second Brain (versions, Field Manual, mentors).
+
+- Module content model: `dilemmas` (5, dilemma 1 = First Call), `framework`, `check` (3), `recall_prompt`; lineup content (`lineup`: name, hook, field set) rides on modules 1–8. Draft content for all 24 modules is in `content/aapex/`; `npm run airman:bundle-operating-model` builds an import bundle that goes through the diff-and-approve gate.
+- Slide map: 4 = First Call (commit + one line of why before teaching; tension shown only after commit), 7 = framework + dilemmas 2–5 (role-play kept where written), 9 = Unveil + three-question check. GENE receives the attempt history.
+- Between lineups: recall reps on day 2/7/21 by phase (replaces Day 7/30 reviews); field sets unlock when the lineup's class closes (private reflection + action post, one standby pass a year); peer feedback in a ring of two with three fixed boxes; midpoint huddles of five with optional huddle leads.
+- Seats: `class_members.seat` core | open, `mentor` flag; public core-seat application at `/airman/apply` with supervisor consent; Week 0 checklist on Home for core seats.
+- Facilitator: Cohort cycle (early warning at two missed touches, seats, leads, applications), Versions (Group A → B notes), Field Manual (admin-authored, draft → published).
+- Migration `20261205000000_operating_model_v1.sql`. Tests: `tests/airman/operating-model.test.ts`.
+- **Needs Nolan:** approve the content proposals; approve or replace draft names and hooks for Lineups 2–8; update the locked GENE prompt in SIGNETOPS for the 2:2:1 rubric and the attempt history; set the showcase date.

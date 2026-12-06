@@ -1,0 +1,149 @@
+{
+  "status": "DRAFT for Nolan's review (written 5 Dec 2026). Lineup 1's name and hook are Nolan's (28 Nov 2026); names and hooks for Lineups 2-8 are drafts for him to keep, change or replace.",
+  "lineups": [
+    {
+      "n": 1,
+      "modules": [1, 9, 17],
+      "name": "Below the Frost Line",
+      "hook": "Pressure can't move what's dug deep enough.",
+      "name_status": "approved",
+      "field_set": {
+        "situation": "Pick one moment in the next two weeks when pressure arrives: a hard shift, bad news, a conflict.",
+        "action": "In that moment, do three things: name one thing of value still present (M1), act the same way you would in front of anyone (M9), and decide from something you placed below the frost line (M17).",
+        "reflection": ["What happened, in facts only?", "What did you notice of value that you would normally have missed?", "Which below-the-line piece did you decide from, and what did it change?"],
+        "action_post": "In one to three sentences: what you did when the pressure came, and what happened."
+      },
+      "recall": [
+        {"day": 2, "module": 1, "prompt": "From memory: why is gratitude a trained perception and not a mood? Give one example from the last two days."},
+        {"day": 7, "module": 9, "prompt": "Where this week did you act the same way in two different rooms, and where didn't you?"},
+        {"day": 21, "module": 17, "prompt": "Name one thing below your frost line. What did it hold steady this month?"}
+      ]
+    },
+    {
+      "n": 2,
+      "modules": [2, 10, 18],
+      "name": "The Long Road",
+      "hook": "Know where you're going, and build the road there.",
+      "name_status": "draft",
+      "field_set": {
+        "situation": "Pick one goal that matters to you for the next year.",
+        "action": "Name the value it serves (M2), build one daily system that moves it forward with a trigger you already have (M10), and write the 90-day step on its path (M18). Run the system for ten days.",
+        "reflection": ["Which value does the goal serve?", "How many of the ten days did the system run, and what stopped it on the days it didn't?", "Does the 90-day step still point at the 1-year point?"],
+        "action_post": "In one to three sentences: the system you ran, and how many days it held."
+      },
+      "recall": [
+        {"day": 2, "module": 2, "prompt": "From memory: what's the difference between a goal and the value it serves?"},
+        {"day": 7, "module": 10, "prompt": "What is the trigger for your system, and did it fire every day this week?"},
+        {"day": 21, "module": 18, "prompt": "What is your next 90-day step, and what have you done on it so far?"}
+      ]
+    },
+    {
+      "n": 3,
+      "modules": [3, 11, 19],
+      "name": "What You Bring",
+      "hook": "Find what only you can bring, and bring it.",
+      "name_status": "draft",
+      "field_set": {
+        "situation": "Look for one problem at work or at home that nobody has solved.",
+        "action": "Solve it or move it forward using a strength (M3) combined with a skill from another part of your life (M11, M19).",
+        "reflection": ["Which strength did you use, and which outside skill did you combine it with?", "What happened?", "Would someone else in your section have approached it the same way?"],
+        "action_post": "In one to three sentences: the problem, the combination you used, and the result."
+      },
+      "recall": [
+        {"day": 2, "module": 3, "prompt": "From memory: what separates a strength from a skill you're merely good at?"},
+        {"day": 7, "module": 11, "prompt": "Name the two skills you combine that few people around you have together."},
+        {"day": 21, "module": 19, "prompt": "Name one principle from one area of your life that you used in another this month."}
+      ]
+    },
+    {
+      "n": 4,
+      "modules": [4, 12, 20],
+      "name": "Say It Straight",
+      "hook": "Read it right, say it clearly, lead where it goes.",
+      "name_status": "draft",
+      "field_set": {
+        "situation": "Pick the conversation you've been avoiding the longest.",
+        "action": "Run the event behind it through the BEAR Rewrite (M4), fill the Hard Conversation Card (M12), design how you'll lead it (M20), and have the conversation.",
+        "reflection": ["What was your first story about the situation, and what was the alternative?", "What was your one-sentence opener, and how did they respond?", "What would you change about how you led it?"],
+        "action_post": "In one to three sentences: the conversation you had (no names needed) and what changed."
+      },
+      "recall": [
+        {"day": 2, "module": 4, "prompt": "From memory: how do you know a reframe is real and not cosmetic?"},
+        {"day": 7, "module": 12, "prompt": "Write the one-sentence opener for a hard conversation you still need to have."},
+        {"day": 21, "module": 20, "prompt": "In one conversation you led this month, who did you make space for?"}
+      ]
+    },
+    {
+      "n": 5,
+      "modules": [5, 13, 21],
+      "name": "Think for Yourself",
+      "hook": "Test what you think before it runs you.",
+      "name_status": "draft",
+      "field_set": {
+        "situation": "Pick one belief that shapes how you act at work.",
+        "action": "Run it through the Evidence Scale (M5) and the Belief Audit (M13), then build one small framework from what you found (M21) and test it on a real decision.",
+        "reflection": ["Where did the belief come from, and where did the evidence put it?", "What is your framework, and where does it fail?", "What decision did you test it on?"],
+        "action_post": "In one to three sentences: the belief you tested and what you decided differently."
+      },
+      "recall": [
+        {"day": 2, "module": 5, "prompt": "From memory: what is the difference between balanced thinking and positive thinking?"},
+        {"day": 7, "module": 13, "prompt": "Name one belief you absorbed rather than chose. Where did it come from?"},
+        {"day": 21, "module": 21, "prompt": "Name a pattern you've noticed that no one taught you, and where it fails."}
+      ]
+    },
+    {
+      "n": 6,
+      "modules": [6, 14, 22],
+      "name": "Your People",
+      "hook": "Choose your circle, then build something with it.",
+      "name_status": "draft",
+      "field_set": {
+        "situation": "Look at the people you spend the most hours with.",
+        "action": "Invest in one high-trust person you've neglected (M6), add one person who raises you (M14), and move one person up a rung in a group you belong to (M22).",
+        "reflection": ["Who did you invest in, and what did you do?", "Who did you add, and how did it go?", "Who did you move up a rung, and what job did you give them?"],
+        "action_post": "In one to three sentences: one of the three moves and what happened."
+      },
+      "recall": [
+        {"day": 2, "module": 6, "prompt": "From memory: why does how you respond to good news matter so much?"},
+        {"day": 7, "module": 14, "prompt": "Who raises you, and how did you spend time with them this week?"},
+        {"day": 21, "module": 22, "prompt": "What's the difference between a community and a following? Answer with one group you're in."}
+      ]
+    },
+    {
+      "n": 7,
+      "modules": [7, 15, 23],
+      "name": "Write Your Story",
+      "hook": "See clearly, think on paper, author on purpose.",
+      "name_status": "draft",
+      "field_set": {
+        "situation": "Spend one hour in the next week with a pen, away from your phone.",
+        "action": "Log your attention for 20 minutes with the Attention Flashlight (M7), explain one idea in five sentences (M15), then write your five-line life philosophy and hold it next to last week's calendar (M23).",
+        "reflection": ["Where did your attention go most?", "Which sentence did you struggle to write?", "Where does your calendar disagree with your philosophy?"],
+        "action_post": "In one to three sentences: one line of your philosophy and one calendar change you made because of it."
+      },
+      "recall": [
+        {"day": 2, "module": 7, "prompt": "From memory: describe mindfulness without using the word 'calm'."},
+        {"day": 7, "module": 15, "prompt": "Explain one idea from this program in two sentences."},
+        {"day": 21, "module": 23, "prompt": "Write one line of your life philosophy from memory. Did this week's calendar match it?"}
+      ]
+    },
+    {
+      "n": 8,
+      "modules": [8, 16, 24],
+      "name": "Built to Last",
+      "hook": "The body carries everything you've built.",
+      "name_status": "draft",
+      "field_set": {
+        "situation": "This field set is the capstone's last thread.",
+        "action": "Raise your lowest lever for 14 days (M8), lift your weakest pillar (M16), and write your Physical Asset Declaration (M24). Then pick the three actions from all eight field sets that changed something.",
+        "reflection": ["What did 14 days on your lowest lever change?", "What is your one-year physical habit?", "Which three actions from the year changed the most, and what connects them?"],
+        "action_post": "In one to three sentences: the three actions you'll present at the showcase."
+      },
+      "recall": [
+        {"day": 2, "module": 8, "prompt": "From memory: why does the program treat sleep as training?"},
+        {"day": 7, "module": 16, "prompt": "Which pillar is weakest for you right now, and what did you do about it this week?"},
+        {"day": 21, "module": 24, "prompt": "What's your one-year physical habit, and how could someone tell you kept it?"}
+      ]
+    }
+  ]
+}
