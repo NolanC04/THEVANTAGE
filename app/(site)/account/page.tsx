@@ -137,7 +137,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                               {e ? (
                                 <details>
                                   <summary>{row}</summary>
-                                  <div className="pb-5 pl-[52px]">
+                                  <div className="inset mb-5 ml-[52px]">
                                     <p className="sheet-label">Sealed {new Date(e.sealed_at).toLocaleDateString()}</p>
                                     <p className="title text-[20px] mt-2 mb-0">{e.question}</p>
                                     <p className="body mt-2 mb-0 text-[15px]">{e.answer}</p>
@@ -156,7 +156,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                     </div>
                     <div className="p-6 md:p-8 flex flex-col gap-5 lg:sticky lg:top-6 self-start w-full box-border">
                       <p className="sheet-label">Your reading</p>
-                      <div className="min-h-[320px] border border-[var(--color-ink)] flex flex-col items-center justify-center gap-3 p-8 text-center" style={{ background: "repeating-linear-gradient(0deg, var(--color-paper-2) 0 31px, var(--color-ink-rule) 31px 32px)" }}>
+                      <div className="min-h-[320px] border border-[var(--color-ink)] flex flex-col items-center justify-center gap-3 p-8 text-center" style={{ background: "repeating-linear-gradient(0deg, var(--color-paper-2) 0 31px, var(--color-ink-rule) 31px 32px)", boxShadow: "inset 0 1px 0 rgba(31,42,58,.12)" }}>
                         <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="20" width="24" height="18" fill="none" stroke="currentColor" strokeWidth="2" /><path d={finished ? "M15 20 V14 a7 7 0 0 1 14 0" : "M15 20 V14 a7 7 0 0 1 14 0 V20"} fill="none" stroke="currentColor" strokeWidth="2" /></svg>
                         <p className="title text-[22px] m-0">{finished ? `Every ${pr.word} entry is sealed.` : `Sealed until you finish ${pr.word}.`}</p>
                         <p className="m-0 text-[15px]" style={{ color: "var(--color-ink-muted)" }}>{done.size} of {mods.length} entries written.</p>
