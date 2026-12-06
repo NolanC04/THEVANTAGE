@@ -4,7 +4,8 @@
  * Shared by The Vantage (tables intake / feedback) and the military segment (airman_intake / airman_feedback);
  * the two never mix (pilot data is research data).
  *
- * SHIFT_ITEMS are drafts for Nolan's sign-off. Keep them about what a person does, not what they are
+ * SHIFT_ITEMS were approved by Nolan on 6 Dec 2026; change them only with his sign-off, since every
+ * before-and-after comparison is measured on them. They stay about what a person does, not what they are
  * (feedback aimed at the task, not the self: Kluger & DeNisi 1996), and never clinical.
  * Reports show group numbers only, and nothing for a module until 5 people have answered.
  */
