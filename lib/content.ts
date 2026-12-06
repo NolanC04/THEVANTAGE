@@ -37,3 +37,29 @@ export async function seatsTaken(cohortId: string) {
 export async function purchasesOf(memberId: string) {
   return store().list<Purchase>("purchases", { member_id: memberId }, { column: "created_at", ascending: false });
 }
+
+/** What a circuit card needs: the album, and every track's title and outcome line (no lesson bodies). */
+export interface CircuitCard {
+  slug: string; word: string; family: string | null; thesis: string | null; pain_line: string | null; tagline: string | null;
+  cover_url: string | null; cover_alt: string | null; state: "out" | "preorder";
+  tracks: { number: number; title: string; aim: string | null }[];
+}
+
+/** Albums on the /programs circuit: published albums (out now) and albums open for preorder. Drafts never appear. */
+export async function circuitPrograms(): Promise<CircuitCard[]> {
+  const db = store();
+  const all = await db.list<Program>("programs", undefined, { column: "word" });
+  const shown = all.filter((p) => p.status === "published" || p.preorder_open);
+  const allMods = shown.length ? await db.list<Module>("modules", undefined, { column: "number" }) : [];
+  const cards = shown.map((p) => {
+      const mods = allMods.filter((m) => m.program_id === p.id);
+      return {
+        slug: p.slug, word: p.word, family: p.family, thesis: p.thesis, pain_line: p.pain_line, tagline: p.tagline,
+        cover_url: p.cover_url, cover_alt: p.cover_alt, state: p.status === "published" ? ("out" as const) : ("preorder" as const),
+        tracks: mods.map((m) => ({ number: m.number, title: m.title, aim: m.aim ?? null })),
+      };
+    });
+  // Flagship first, then by family order, then alphabetically.
+  const FAM = ["The Self", "The Mind", "The Engine", "The Structure", "The Legacy"];
+  return cards.sort((a, b) => (a.family === null ? -1 : b.family === null ? 1 : FAM.indexOf(a.family) - FAM.indexOf(b.family) || a.word.localeCompare(b.word)));
+}

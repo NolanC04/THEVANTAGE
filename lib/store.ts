@@ -10,6 +10,7 @@ import { seedData } from "./seed";
 export type TableName =
   | "members"
   | "programs"
+  | "preorders"
   | "modules"
   | "library_items"
   | "almanac_entries"

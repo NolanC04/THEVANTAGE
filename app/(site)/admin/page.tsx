@@ -4,6 +4,7 @@ import { currentMember, isAdmin } from "@/lib/auth";
 import { store } from "@/lib/store";
 import type { ImportDraft, Program, Module } from "@/lib/types";
 import { ProgramPublish } from "@/components/ProgramPublish";
+import { PostButton } from "@/components/PostButton";
 import type { StudioloPackage } from "@/lib/studiolo-package";
 
 export const metadata = { title: "Admin", robots: { index: false } };
@@ -26,6 +27,7 @@ export default async function Admin() {
     <section className="wrap pt-[150px] pb-[var(--section)]">
       <p className="eyebrow">Admin</p>
       <h1 className="h2 mt-6">Programs</h1>
+      <div className="mt-6"><PostButton endpoint="/api/admin/programs" body={{ action: "preorder_open_all" }} label="Open every ready album for preorder" variant="line" /></div>
       <p className="body mt-4">Each album publishes on its own. Its tracks appear as you publish their lesson drafts below; an unpublished track never shows publicly.</p>
       <ul className="mt-10 p-0 list-none">
         {programs.map((pr) => {
@@ -37,10 +39,10 @@ export default async function Admin() {
               <div className="flex flex-wrap items-baseline justify-between gap-4">
                 <p className="title text-[26px] m-0">{pr.word} <span className="text-[14px]" style={{ color: "var(--color-dim)" }}>{pr.family ?? "Flagship"}</span></p>
                 <span className="text-[13px]" style={{ color: pr.status === "published" ? "var(--color-gold)" : "var(--color-dim)" }}>
-                  Album {pr.status} · {live}/{tracks.length} tracks live · {pending} lesson draft{pending === 1 ? "" : "s"} waiting
+                  Album {pr.status}{pr.preorder_open ? " · open for preorder" : ""} · {live}/{tracks.length} tracks live · {pending} lesson draft{pending === 1 ? "" : "s"} waiting
                 </span>
               </div>
-              {pr.slug !== "aapex" && <ProgramPublish slug={pr.slug} published={pr.status === "published"} />}
+              {pr.slug !== "aapex" && <ProgramPublish slug={pr.slug} published={pr.status === "published"} preorder={Boolean(pr.preorder_open)} priceId={pr.preorder_price_id ?? null} />}
             </li>
           );
         })}
