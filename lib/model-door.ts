@@ -34,14 +34,14 @@ export async function callClaude(opts: { system: string; messages: { role: "user
 
 /** Locked prompts are read from NolanC04/SIGNETOPS. Never copied into this repo. */
 const cache = new Map<string, { text: string; at: number }>();
-export async function lockedPrompt(file: "cowork-prompts/gene.md") {
+export async function lockedPrompt(file: "cowork-prompts/gene.md" | "cowork-prompts/forge.md") {
   const hit = cache.get(file);
   if (hit && Date.now() - hit.at < 3600_000) return hit.text;
   const res = await fetch(`${env.signetopsRawBase}/${file}`, {
     headers: env.githubToken ? { Authorization: `Bearer ${env.githubToken}` } : {},
     cache: "no-store",
   });
-  if (!res.ok) throw new Error(`Could not load the locked GENE prompt from SIGNETOPS (${res.status}).`);
+  if (!res.ok) throw new Error(`Could not load the locked prompt ${file} from SIGNETOPS (${res.status}).`);
   const text = await res.text();
   cache.set(file, { text, at: Date.now() });
   return text;
