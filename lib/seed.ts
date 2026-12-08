@@ -105,6 +105,7 @@ export function seedData() {
     cohorts,
     cohort_applications: [],
     org_inquiries: [],
+    one_on_one_applications: [],
     subscribers: [],
     import_drafts: [],
     publish_log: [],
