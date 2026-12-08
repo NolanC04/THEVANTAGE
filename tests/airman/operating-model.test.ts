@@ -26,7 +26,7 @@ test("content: 8 lineups, trio k/k+8/k+16, recall on day 2/7/21 by phase, no cli
     assert.deepEqual(l.modules, trio(l.n));
     assert.deepEqual(l.recall.map((r) => [r.day, r.module]), trio(l.n).map((n) => [recallDayOf(n), n]));
   }
-  assert.equal(lineups[0].name, "Be a better you, before they are too");
+  assert.equal(lineups[0].name, "Be a better you, the first thing to do");
   const all = JSON.stringify([mods, lineups]);
   assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment/i.test(all), false);
 });

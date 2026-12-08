@@ -13,7 +13,7 @@ export function Footer() {
         <Link href="/newsletter" style={{ color: "var(--color-dim)" }}>Newsletter</Link>
         <Link href="/military" style={{ color: "var(--color-dim)" }}>Military and veterans</Link>
       </nav>
-      <p className="m-0">© 2026 Langford Signet LLC</p>
+      <p className="m-0">© 2026 The Vantage by Langford</p>
     </footer>
   );
 }

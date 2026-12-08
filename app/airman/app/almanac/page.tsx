@@ -23,7 +23,7 @@ export default async function Almanac() {
         if (!list.length) return null;
         return (
           <section key={ph.key} style={{ display: "grid", gap: 10 }}>
-            <h2 style={{ fontSize: 16, margin: "8px 0 0" }}>The {ph.emblem} · {ph.name}</h2>
+            <h2 style={{ fontSize: 16, margin: "8px 0 0" }}>{ph.emblem} · {ph.name}</h2>
             {list.map((e) => (
               <article key={e.id} className="card" style={{ display: "grid", gap: 8 }}>
                 <div style={{ display: "flex", gap: 12, alignItems: "center" }}>

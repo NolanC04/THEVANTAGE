@@ -1,8 +1,8 @@
 // AAPEX structure: 24 modules, 3 phases of 8, 8 pilot sessions (session k = modules k, k+8, k+16).
 export const PHASES = [
-  { key: "shield", n: 1, name: "Resilient Foundations", emblem: "Shield", light: "dawn" },
-  { key: "sword", n: 2, name: "Efficacy Impacts", emblem: "Sword", light: "midday" },
-  { key: "star", n: 3, name: "Polymathy Application", emblem: "Star", light: "dusk" },
+  { key: "shield", n: 1, name: "Resilient Foundations", emblem: "Reflect", light: "dawn" },
+  { key: "sword", n: 2, name: "Efficacy Impacts", emblem: "Reveal", light: "midday" },
+  { key: "star", n: 3, name: "Polymathy Application", emblem: "Resolve", light: "dusk" },
 ] as const;
 export type PhaseKey = (typeof PHASES)[number]["key"];
 export const phaseOf = (n: number) => PHASES[Math.floor((n - 1) / 8)];
