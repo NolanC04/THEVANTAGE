@@ -92,9 +92,9 @@ test("huddles of about five, stable", () => {
   assert.equal(week0Done({ signedIn: true, cohort: true, agreement: true, t0: false }), false);
 });
 
-test("booklets: Lineup 1 modules, three chapters each, choice checks answerable, sources, no clinical words", () => {
+test("booklets: all 24 modules, three chapters each, choice checks answerable, sources, no clinical words", () => {
   const b = read("booklets.json").booklets as { n: number; hook: string; chapters: { title: string; paragraphs: string[]; check?: { kind: string; options?: string[]; answer?: number } }[]; sources: string[] }[];
-  assert.deepEqual(b.map((x) => x.n), trio(1));
+  assert.deepEqual(b.map((x) => x.n), Array.from({ length: 24 }, (_, i) => i + 1));
   for (const m of b) {
     assert.ok(m.hook, `M${m.n} hook`);
     assert.equal(m.chapters.length, 3, `M${m.n} chapters`);
@@ -104,7 +104,7 @@ test("booklets: Lineup 1 modules, three chapters each, choice checks answerable,
     }
     assert.ok(m.sources.length > 0, `M${m.n} sources`);
   }
-  assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment/i.test(JSON.stringify(b)), false);
+  assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment|streak/i.test(JSON.stringify(b)), false);
 });
 
 test("run of show: 19 steps per lineup, times ascending, learner text never carries the facilitator cue", async () => {
