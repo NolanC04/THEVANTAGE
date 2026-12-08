@@ -58,7 +58,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const current = tracks.find((t) => !sealedSet.has(t.number) && program && moduleGate(member, program, t).open) ?? null;
 
   return (
-    <div className="flex flex-wrap pt-[100px] md:pt-[120px]">
+    <div className="flex flex-wrap pt-[100px] md:pt-14">
       <aside className="flex-[1_1_220px] md:max-w-[280px] md:border-r border-[var(--color-rule-faint)] px-5 md:px-9 py-6 md:py-10">
         <nav aria-label="Library" className="flex md:flex-col flex-wrap gap-x-6 gap-y-1 text-[15px]">
           {[["#today", "Today"], ["/programs", "Programs"], ["#almanac", "My Almanac"], ["#dome", "The Dome"], ["/cohort", "Cohorts"], ["#membership", "Membership"]].map(([h, l]) => (

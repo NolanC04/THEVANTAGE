@@ -30,7 +30,7 @@ export default async function Preorder({ params, searchParams }: { params: Promi
   const priced = Boolean(p.preorder_price_id);
 
   return (
-    <section className="wrap pt-[130px] md:pt-[150px] pb-[var(--section)] grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 md:gap-20 items-start">
+    <section className="wrap pt-14 md:pt-20 pb-[var(--section)] grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 md:gap-20 items-start">
       <div>
         {p.cover_url && (
           <div className="frame aspect-[4/3]">

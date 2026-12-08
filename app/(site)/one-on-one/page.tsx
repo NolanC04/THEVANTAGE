@@ -8,15 +8,19 @@ const P = "/images/paintings/";
 export default function OneOnOne() {
   return (
     <>
-      <section className="relative min-h-[80svh] md:min-h-[720px] flex flex-col overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero-img absolute inset-0 w-full h-full object-cover" src={P + "open-book-quill.jpg"} alt="An open book with a quill resting across its pages" />
-        <div className="scrim" />
-        <div className="hero-copy wrap relative mt-auto pb-16 md:pb-28">
-          <p className="eyebrow">Paideia · One to one · By application</p>
-          <h1 className="display mt-6 max-w-[14ch]">Author the next chapter, with someone across the table.</h1>
-          <p className="body mt-6 max-w-[34rem]" style={{ color: "var(--color-text)" }}>A life path projection built on your strengths, values and capabilities. Seats are few, so it starts with an application.</p>
-          <a className="btn-line mt-8" href="#apply">Apply</a>
+      <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-14 md:pt-[88px] pb-8">
+        <div className="grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-16 items-center">
+          <div className="flex flex-col gap-7">
+            <p className="mono text-[13px] tracking-[.12em] m-0" style={{ color: "#3A3A38" }}>PAIDEIA · ONE TO ONE · BY APPLICATION</p>
+            <h1 className="m-0 font-medium text-[clamp(48px,6vw,80px)] leading-[.98]">Author the next chapter, with someone across the table.</h1>
+            <p className="m-0 text-[22px] leading-[1.45] max-w-[34ch]" style={{ color: "#3A3A38" }}>A life path projection built on your strengths, values and capabilities. Seats are few, so it starts with an application.</p>
+            <div><a className="btn-gold" href="#apply">Apply</a></div>
+          </div>
+          <div className="plate">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={P + "open-book-quill.jpg"} alt="Oil painting: an open book with a quill resting across its pages" style={{ aspectRatio: "4 / 3" }} />
+            <div className="plate-caption"><span>THE BLANK PAGE</span><span>ONE TO ONE</span></div>
+          </div>
         </div>
       </section>
 

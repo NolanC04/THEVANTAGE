@@ -16,7 +16,7 @@ const f = (x: number | null | undefined, signed = false) => (x == null ? "—" :
 export default async function Insights() {
   const m = await currentMember();
   if (!m) redirect("/begin?next=/admin/insights");
-  if (!isAdmin(m)) return <section className="wrap pt-[150px] pb-24"><p className="body">This page is for the author of record only.</p></section>;
+  if (!isAdmin(m)) return <section className="wrap pt-14 md:pt-20 pb-24"><p className="body">This page is for the author of record only.</p></section>;
   const db = store();
   const [intakes, fb] = await Promise.all([
     db.list<Intake & { member_id: string }>("intake"),
@@ -25,7 +25,7 @@ export default async function Insights() {
   const a = audience(intakes);
   const impact = impactByModule(new Map(intakes.map((i) => [i.member_id, i.ratings])), fb.map((r) => ({ ...r, who: r.member_id })));
   return (
-    <div className="pt-[120px]">
+    <div className="pt-14">
       <section className="wrap pb-10">
         <p className="eyebrow"><Link href="/admin" className="no-underline">Admin</Link> · Insights</p>
         <h1 className="h2 mt-5">Who&apos;s here, and what moved.</h1>

@@ -15,7 +15,7 @@ export default async function JoinCohort({ searchParams }: { searchParams: Promi
   const next = await currentCohort();
   const starts = next?.starts_on ? new Date(next.starts_on + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : null;
   return (
-    <section className="wrap pt-[150px] pb-[var(--section)] grid md:grid-cols-2 gap-16 items-start">
+    <section className="wrap pt-14 md:pt-20 pb-[var(--section)] grid md:grid-cols-2 gap-16 items-start">
       <div>
         <p className="eyebrow">Cohorts</p>
         <h1 className="h2 mt-6">Join a Cohort.</h1>

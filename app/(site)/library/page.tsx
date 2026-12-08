@@ -49,7 +49,7 @@ export default async function Library({ searchParams }: { searchParams: Promise<
   );
 
   return (
-    <div className="pt-[120px] md:pt-[150px]">
+    <div className="pt-14 md:pt-20">
       <section className="relative overflow-hidden">
         <div className="wrap grid md:grid-cols-2 gap-12 items-end">
           <div>

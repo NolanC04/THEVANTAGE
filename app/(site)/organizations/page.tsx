@@ -1,83 +1,94 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/ActionForm";
+import { CLAIM_STAGES, CURRENT_STAGE } from "@/lib/claims";
 
-export const metadata: Metadata = { title: "Vantage Licensing", description: "A program that arrives with its evidence. Licensed for your people, delivered by your facilitators." };
+export const metadata: Metadata = { title: "Organizations", description: "Proof first, then the license. Where the evidence for AAPEX stands, and how licensing will work." };
 
-const P = "/images/paintings/";
+const mono = "mono text-[13px] tracking-[.12em] m-0";
 
 export default function Organizations() {
   return (
-    <>
-      <section className="relative min-h-[100svh] md:min-h-[820px] flex flex-col overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero-img absolute inset-0 w-full h-full object-cover" src={P + "leader-before-company.jpg"} alt="A leader in a cloak standing before a gathered company in a dark hall" />
-        <div className="scrim" />
-        <div className="hero-copy wrap relative mt-auto pb-16 md:pb-28">
-          <p className="eyebrow">For organizations · Vantage Licensing</p>
-          <h1 className="display mt-6 max-w-[14ch]">A program that arrives with its evidence.</h1>
-          <p className="body mt-6 max-w-[34rem]" style={{ color: "var(--color-text)" }}>Licensed for your people, delivered by your facilitators, measured against a comparison group.</p>
-          <a className="btn-line mt-8" href="#contact">Request the report</a>
-        </div>
+    <div style={{ color: "#1F2A3A" }}>
+      <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-14 md:pt-[88px] pb-16 flex flex-col gap-6 max-w-[1280px]">
+        <p className={mono} style={{ color: "#3A3A38" }}>FOR ORGANIZATIONS · UNITS · COMPANIES · SCHOOLS</p>
+        <h1 className="m-0 font-medium text-[clamp(52px,7vw,88px)] leading-[.98] max-w-[16ch]">Proof first. Then the license.</h1>
+        <p className="m-0 text-[22px] md:text-[24px] leading-[1.45] max-w-[40ch]" style={{ color: "#3A3A38" }}>
+          We license AAPEX once the pilot cohort has outcome data against a comparison group. Until then, here is exactly where the evidence stands.
+        </p>
       </section>
 
-      <section aria-labelledby="report" className="wrap section grid md:grid-cols-2 gap-16">
-        <div>
-          <p className="eyebrow">The outcome report</p>
-          <h2 id="report" className="h2 mt-6">Three numbers your leadership will ask for.</h2>
-          <p className="body mt-6">Measured before, midway, at the end and 90 days after. First pilot data publishes after March 2027.</p>
-          <p className="body mt-6 text-[15px]">The licensed program is <strong style={{ color: "var(--color-text)", fontWeight: 400 }}>AAPEX</strong>: twenty-four modules in three movements, delivered by your certified facilitators.</p>
-        </div>
-        <dl className="m-0">
-          {["Change against a comparison group", "Completion rate", "Cost per participant"].map((t, i) => (
-            <div key={t} className={`rule-top py-7 flex flex-wrap justify-between gap-4 ${i === 2 ? "border-b border-[var(--color-rule)]" : ""}`}>
-              <dt className="body m-0">{t}</dt>
-              <dd className="title text-[32px] m-0 bracket">[ — ]</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section aria-labelledby="path" style={{ background: "var(--color-surface)" }}>
-        <div className="wrap section">
-          <h2 id="path" className="h2">From first call to license</h2>
-          <ol className="grid gap-10 mt-16 p-0 list-none" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))" }}>
-            {[
-              ["I", "Conversation", "Your people, your outcome, the right program."],
-              ["II", "Pilot", "Twenty seats and a comparison group, measured."],
-              ["III", "Report", "Ninety-day outcomes and a recommendation."],
-              ["IV", "License", "Your certified facilitators run it, with our materials."],
-            ].map(([n, t, d]) => (
-              <li key={n} className="rule-top pt-8">
-                <p className="title text-[28px] m-0" style={{ color: "var(--color-gold)" }}>{n}</p>
-                <p className="title text-[28px] mt-3 mb-0">{t}</p>
-                <p className="body mt-3 text-[16px]">{d}</p>
-              </li>
-            ))}
+      <section aria-labelledby="proof-h" style={{ background: "#C8A97E" }}>
+        <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 flex flex-col gap-8">
+          <div className="flex flex-col gap-2.5 max-w-[760px]">
+            <p className={mono}>SHEET 01 · THE CLAIMS LADDER</p>
+            <h2 id="proof-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Proof Over Promises.</h2>
+            <p className="m-0 text-[21px] leading-[1.5]">We say only what the results ledger supports. Here is the ladder every public claim has to climb.</p>
+          </div>
+          <ol className="grid md:grid-cols-3 m-0 p-0 list-none" style={{ border: "1.5px solid #1F2A3A", background: "#F2EEE3" }}>
+            {CLAIM_STAGES.map((s) => {
+              const here = s.n === CURRENT_STAGE;
+              return (
+                <li key={s.n} aria-current={here ? "step" : undefined} className="p-7 flex flex-col gap-2.5 min-h-[200px] [&:not(:last-child)]:border-b md:[&:not(:last-child)]:border-b-0 md:[&:not(:last-child)]:border-r" style={{ borderColor: "#1F2A3A", background: here ? "#1F2A3A" : undefined, color: here ? "#F2EEE3" : undefined }}>
+                  <span className="mono text-[12px] tracking-[.1em]" style={{ color: here ? "#C8A97E" : "#3A3A38" }}>STAGE {s.n}{here ? " · WE ARE HERE" : ""}</span>
+                  <span className="label font-bold text-[30px] leading-none">{s.name}</span>
+                  <span className="text-[18px] leading-[1.45]">{s.line}</span>
+                </li>
+              );
+            })}
           </ol>
-          <p className="title text-[32px] font-light mt-16 mb-0">
-            $5,000 – $15,000 <span className="text-[16px]" style={{ color: "var(--color-muted)", fontFamily: "var(--font-body)" }}>per site, per year · pilot sites receive founding terms</span>
-          </p>
+          <p className="m-0 text-[18px]">The results ledger is public, aggregated and opt-in. Null results are published too.</p>
         </div>
       </section>
 
-      <section id="contact" aria-labelledby="contact-h" className="wrap section grid md:grid-cols-[1fr_1.3fr] gap-16">
-        <div>
-          <h2 id="contact-h" className="h2">Request the outcome report</h2>
-          <p className="body mt-6">We&apos;ll send the latest report, and a time to talk if it fits.</p>
+      <section id="licensing" aria-labelledby="lic-h" className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px]">
+        <div className="grid md:grid-cols-[1.1fr_1fr] gap-12 md:gap-16 items-start">
+          <div className="flex flex-col gap-5">
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 02 · VANTAGE LICENSING · OPENS AFTER THE PILOT</p>
+            <h2 id="lic-h" className="m-0 font-medium text-[clamp(44px,5.5vw,64px)] leading-[1.02]">Run it under your own roof.</h2>
+            <p className="m-0 text-[22px] leading-[1.5]" style={{ color: "#3A3A38" }}>License the program, the software and the method. Your institution keeps its own name: [Your school], an AAPEX Academy.</p>
+            <ol className="grid sm:grid-cols-3 m-0 p-0 list-none" style={{ border: "1px solid #1F2A3A" }}>
+              {[["Military & government", "Units and transition programs."], ["Corporate", "Leadership development for managers and teams."], ["Schools & families", "Schools, co-ops and homeschool families."]].map(([t, d], i) => (
+                <li key={t} className="p-5 flex flex-col gap-1.5" style={{ borderLeft: i ? "1px solid #1F2A3A" : undefined }}>
+                  <span className="label text-[18px]">{t}</span>
+                  <span className="text-[17px] leading-[1.4]" style={{ color: "#3A3A38" }}>{d}</span>
+                </li>
+              ))}
+            </ol>
+            <ul className="m-0 pl-5 text-[19px] leading-[1.6]" style={{ color: "#3A3A38" }}>
+              <li>Custom models: FORGE adapts the modules to your people and your language.</li>
+              <li>Facilitator certification so your own staff run the lineups. <span className="bracket">[NOLAN: when available]</span></li>
+              <li>Results reported on the same claims ladder as ours.</li>
+            </ul>
+          </div>
+          <div className="plate">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/paintings/smith-forging-golden-figure.jpg" alt="Oil painting: a smith forging a golden figure at the fire" style={{ aspectRatio: "4 / 5" }} loading="lazy" />
+            <div className="plate-caption"><span>THE FORGE</span><span>CUSTOM MODELS</span></div>
+          </div>
         </div>
-        <ActionForm
-          endpoint="/api/organizations/inquiry"
-          columns={2}
-          submit="Send request"
-          success="Received. Nolan reads every request and will reply."
-          fields={[
-            { name: "name", label: "Your name", autoComplete: "name" },
-            { name: "organization", label: "Organization", autoComplete: "organization" },
-            { name: "work_email", label: "Work email", type: "email", autoComplete: "email" },
-            { name: "outcome", label: "The outcome that matters most", type: "textarea" },
-          ]}
-        />
       </section>
-    </>
+
+      <section id="contact" aria-labelledby="contact-h" style={{ borderTop: "1px solid #1F2A3A" }}>
+        <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 grid md:grid-cols-[1fr_1.3fr] gap-12 md:gap-16">
+          <div className="flex flex-col gap-4">
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 03 · THE WAITLIST</p>
+            <h2 id="contact-h" className="m-0 font-medium text-[clamp(36px,4vw,48px)] leading-[1.05]">Join the licensing waitlist.</h2>
+            <p className="m-0 text-[20px] leading-[1.5]" style={{ color: "#3A3A38" }}>Nolan reads every request. You&apos;ll get the pilot report when it publishes, and a time to talk if it fits.</p>
+          </div>
+          <ActionForm
+            endpoint="/api/organizations/inquiry"
+            columns={2}
+            submit="Join the waitlist"
+            success="Received. Nolan reads every request and will reply."
+            fields={[
+              { name: "name", label: "Your name", autoComplete: "name" },
+              { name: "organization", label: "Organization", autoComplete: "organization" },
+              { name: "work_email", label: "Work email", type: "email", autoComplete: "email" },
+              { name: "outcome", label: "The outcome that matters most", type: "textarea" },
+            ]}
+          />
+        </div>
+      </section>
+    </div>
   );
 }

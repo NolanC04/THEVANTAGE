@@ -32,7 +32,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
 
   if (!gate.open) {
     return (
-      <section className="wrap pt-[150px] pb-[var(--section)] max-w-[760px]">
+      <section className="wrap pt-14 md:pt-20 pb-[var(--section)] max-w-[760px]">
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="h2 mt-6">{mod.title}</h1>
         {gate.reason === "sign_in" ? (
@@ -69,7 +69,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           <img src={mod.cover_url} alt={mod.cover_alt ?? ""} className="hero-img absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />
         )}
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(13,11,8,.55) 0%, rgba(13,11,8,0) 35%, rgba(13,11,8,.95) 100%)" }} />
-        <div className="wrap relative pb-14 pt-[140px]">
+        <div className="wrap relative pb-14 pt-24">
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="h2 mt-5 max-w-[16ch]" style={{ fontSize: "clamp(40px,5vw,72px)" }}>{mod.title}</h1>
           {mod.minutes && <p className="mt-6 text-[15px]" style={{ color: "var(--color-muted)" }}>Lesson · {mod.minutes} min</p>}

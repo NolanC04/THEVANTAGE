@@ -20,7 +20,7 @@ export default async function Military({ searchParams }: { searchParams: Promise
   const sp = await searchParams;
   const m = await currentMember();
   return (
-    <section className="wrap pt-[150px] pb-[var(--section)] max-w-[880px]">
+    <section className="wrap pt-14 md:pt-20 pb-[var(--section)] max-w-[880px]">
       <p className="eyebrow">Active duty and veterans</p>
       <h1 className="h2 mt-6">AAPEX is free for those who serve and have served.</h1>
       <p className="body mt-8">

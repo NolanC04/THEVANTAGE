@@ -6,7 +6,7 @@ const TOKENS = [
 ];
 export default function Tokens() {
   return (
-    <section className="wrap pt-[150px] pb-24">
+    <section className="wrap pt-14 md:pt-20 pb-24">
       <p className="eyebrow">Theme tokens</p>
       <h1 className="display mt-6">Author the life you were built for.</h1>
       <h2 className="h2 mt-10">Section heading</h2>

@@ -18,7 +18,7 @@ export default async function Begin({ searchParams }: { searchParams: Promise<{ 
   const next = sp.next?.startsWith("/") && !sp.next.startsWith("//") ? sp.next : "/programs/aapex/1";
   if (await currentMember()) redirect(next);
   return (
-    <section className="wrap pt-[150px] pb-[var(--section)] grid md:grid-cols-2 gap-16 items-start">
+    <section className="wrap pt-14 md:pt-20 pb-[var(--section)] grid md:grid-cols-2 gap-16 items-start">
       <div>
         <p className="eyebrow">Begin · Free</p>
         <h1 className="h2 mt-6">The first module, whole.</h1>
