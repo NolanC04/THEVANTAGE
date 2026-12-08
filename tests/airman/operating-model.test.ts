@@ -106,3 +106,16 @@ test("booklets: Lineup 1 modules, three chapters each, choice checks answerable,
   }
   assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment/i.test(JSON.stringify(b)), false);
 });
+
+test("run of show: 19 steps per lineup, times ascending, learner text never carries the facilitator cue", async () => {
+  const { runOfShow, lineupOfSession } = await import("../../lib/airman/runofshow.ts");
+  for (let k = 1; k <= 8; k++) {
+    const s = runOfShow(k);
+    assert.equal(s.length, 19);
+    assert.deepEqual(s.filter((x) => x.module).map((x) => x.module).filter((v, i, a) => a.indexOf(v) === i), trio(k));
+    for (let i = 1; i < s.length; i++) assert.ok(s[i].t > s[i - 1].t, `L${k} step ${i} time`);
+    for (const x of s) assert.ok(!x.learner.includes(x.cue));
+  }
+  assert.equal(lineupOfSession([1, 9, 17]), 1);
+  assert.equal(lineupOfSession([4]), null);
+});

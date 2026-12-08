@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/airman/AppHeader";
 import { Footer } from "@/components/airman/Footer";
 
 export const dynamic = "force-dynamic";
-const NAV = [["/airman/facilitator", "Overview"], ["/airman/facilitator/class", "Classes & room"], ["/airman/facilitator/run", "Run sheets"], ["/airman/facilitator/cycle", "Cohort cycle"], ["/airman/facilitator/versions", "Versions"], ["/airman/facilitator/manual", "Field Manual"], ["/airman/facilitator/impact", "Impact"], ["/airman/facilitator/outcomes", "Outcomes"], ["/airman/facilitator/people", "People"]];
+const NAV = [["/airman/facilitator", "Overview"], ["/airman/facilitator/class", "Classes & room"], ["/airman/facilitator/run", "Run sheets"], ["/airman/facilitator/live", "Live class"], ["/airman/facilitator/cycle", "Cohort cycle"], ["/airman/facilitator/versions", "Versions"], ["/airman/facilitator/manual", "Field Manual"], ["/airman/facilitator/impact", "Impact"], ["/airman/facilitator/outcomes", "Outcomes"], ["/airman/facilitator/people", "People"]];
 
 export default async function FacilitatorLayout({ children }: { children: React.ReactNode }) {
   const p = await requireRole(["facilitator", "admin"]);
