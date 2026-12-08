@@ -11,7 +11,7 @@ Read `.github/copilot-instructions.md` (project context), `.github/instructions/
 - No streaks, points, XP, badges or leaderboards.
 - Loud failure: one silent retry, then a visible error with a Retry button. A failed load never shows as empty data.
 - Nonpartisan. No military branding or rank; no implied DoD/Air Force endorsement.
-- AAPEX is named publicly only on Organizations (licensed program), the military/veteran tier, and its own album (approved canvas). `lib/rules.ts` enforces this on publish.
+- AAPEX is named publicly on Home (keystone advert, approved 8 Dec 2026), Organizations (licensed program), the military/veteran tier, and its own album. Every other published piece is checked by `lib/rules.ts`.
 - No clinical language. Footer keeps the non-clinical disclaimer and the 988 line.
 - The Almanac is private to the member (RLS: owner only, no facilitator/admin policy).
 - Locked prompts live in NolanC04/SIGNETOPS. GENE's prompt is fetched at runtime (`lib/model-door.ts`); never copy prompt text here.

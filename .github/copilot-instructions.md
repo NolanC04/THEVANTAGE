@@ -41,7 +41,7 @@ Next.js (App Router, TypeScript), Tailwind, Supabase (auth, Postgres, RLS), Stri
 
 1. **Nonpartisan.** No political or ideological language.
 2. **No military branding.** Service mentioned only as plain fact ("serving in the U.S. Air Force"); no rank, uniform, insignia, or implied DoD/Air Force endorsement.
-3. **AAPEX** is named publicly only as the licensed program on Organizations and in the free military/veteran tier.
+3. **AAPEX** is named publicly on Home (the keystone advert, approved 8 Dec 2026), as the licensed program on Organizations, and in the free military/veteran tier. Other published pieces stay generic.
 4. **No clinical or diagnostic language** (therapy, counseling, treatment, diagnosis). Footer keeps a non-clinical disclaimer and the 988 line.
 5. **No fabrication.** No lorem ipsum, invented stats, fake testimonials, prices or dates. Use [BRACKETS] Nolan fills.
 6. **No engagement mechanics** (streaks, points, XP, badges, leaderboards).

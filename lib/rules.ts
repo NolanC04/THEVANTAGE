@@ -24,8 +24,9 @@ function scan(text: string, words: string[], allow: RegExp[] = []) {
 
 /**
  * @param fields name → text of every public field in the piece
- * @param context where the piece will appear. AAPEX may be named only on Organizations,
- *   the military/veteran free tier, and the AAPEX program album itself (approved canvas, 19 Nov 2026).
+ * @param context where the piece will appear. AAPEX may be named on Home (keystone advert, 8 Dec 2026),
+ *   Organizations, the military/veteran free tier, and the AAPEX program album itself.
+ *   Those are hand-built pages; every other published piece passes aapexAllowed: false.
  */
 export function checkPublic(
   fields: Record<string, string | null | undefined>,
@@ -37,7 +38,7 @@ export function checkPublic(
   for (const [field, raw] of Object.entries(fields)) {
     const text = raw ?? "";
     if (!context.aapexAllowed)
-      for (const m of scan(text, ["aapex"])) out.push({ rule: "aapex_name", field, match: m, message: "AAPEX is named publicly only on Organizations and the military/veteran tier." });
+      for (const m of scan(text, ["aapex"])) out.push({ rule: "aapex_name", field, match: m, message: "AAPEX is named only on Home, Organizations, the military/veteran tier and its own album." });
     for (const m of scan(text, MILITARY_BRANDING)) out.push({ rule: "military_branding", field, match: m, message: "No rank, insignia or implied endorsement. Mention service as plain fact only." });
     for (const m of scan(text, CLINICAL, CLINICAL_ALLOW)) out.push({ rule: "clinical_language", field, match: m, message: "No clinical language. This is an educational program." });
     for (const m of scan(text, PARTISAN)) out.push({ rule: "partisan_language", field, match: m, message: "Public pieces are nonpartisan." });

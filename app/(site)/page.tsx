@@ -48,6 +48,43 @@ export default function Home() {
 
       <ArtOfTheProgram />
 
+      <section aria-labelledby="library-h" className="section wrap">
+        <Link href="/programs" className="no-underline block rule-top border-b border-[var(--color-rule)] py-12 md:py-16" style={{ color: "var(--color-text)" }}>
+          <p className="eyebrow">The Program Library</p>
+          <span id="library-h" className="display block mt-5 text-[clamp(40px,6vw,84px)]">Enter the Program Library →</span>
+          <span className="body block mt-5 max-w-[34rem] text-[16px]">AAPEX is the keystone. More programs are on the shelf, and more are coming.</span>
+        </Link>
+      </section>
+
+      <section aria-labelledby="aapex-h" className="wrap pb-[var(--section)] grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className="frame aspect-[4/5]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={P + "mountain-path-golden-peaks.jpg"} alt="Oil painting of a mountain path climbing toward golden peaks" loading="lazy" />
+        </div>
+        <div>
+          <p className="eyebrow">The keystone program</p>
+          <h2 id="aapex-h" className="display mt-5">AAPEX</h2>
+          <p className="quote mt-6 mb-0 text-[clamp(22px,2.4vw,30px)] leading-snug">Pressure can&apos;t move what&apos;s dug deep enough.</p>
+          <p className="body mt-6 max-w-[32rem]">Twenty-four modules in three phases: Reflect, Reveal, Resolve. Every module teaches one principle, tests it in a scenario, and leaves an entry in your Almanac.</p>
+          <dl className="mt-8 m-0">
+            {[
+              ["Free", "Module one, whole, for anyone."],
+              ["Free in full", "For serving members and veterans, verified."],
+              ["In a cohort", "Live, with Launchpad in the room."],
+            ].map(([t, d]) => (
+              <div key={t} className="rule-top py-4 flex flex-wrap justify-between gap-4">
+                <dt className="title text-[22px] m-0">{t}</dt>
+                <dd className="body m-0 text-[16px]">{d}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-5 mt-10">
+            <Link className="btn-gold" href="/programs/aapex">See AAPEX</Link>
+            <Link href="/military">Serving or a veteran? It&apos;s free.</Link>
+          </div>
+        </div>
+      </section>
+
       <ClaimsLadder />
 
       <section aria-labelledby="ways" className="section wrap">
