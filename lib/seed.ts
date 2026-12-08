@@ -66,7 +66,7 @@ export function seedData() {
     ...STUDIOLO.map((sp): Program => ({
       id: `prog-${sp.slug}`, slug: sp.slug, word: sp.word, acronym: null, family: sp.family as Program["family"],
       thesis: sp.thesis, pain_line: sp.pain_line, tagline: sp.mantra, cover_url: sp.cover, cover_alt: sp.cover_alt,
-      release_no: null, release_label: null, status: "draft", military_free: false, author_of_record: null, published_at: null,
+      release_no: null, release_label: null, status: "draft", preorder_open: true, military_free: false, author_of_record: null, published_at: null,
     })),
   ];
   const modules: Module[] = TRACKS.map(([n, title, img, alt]) => ({
