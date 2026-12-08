@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT for Nolan's review (written 7 Dec 2026). Drafted from the Drive module decks (17 Nov 2026), the Lineup 1 flyers and the 5 Dec content files. Every [NOLAN: …] is an open sign-off. Mirrors the Claude Doc 'Lineup 1 Booklet'.",
+  "status": "All 24 booklets. Lineup 1 approved by Nolan (8 Dec 2026). Lineups 2–8 drafted 8 Dec 2026 from the AAPEX Complete 24-Module Deck (Drive) with sourced research; closing laws marked [NOLAN: closing law] are reserved for Nolan's own words (Hard Constraint II). M02 and M08 use the deck's closing laws.",
   "booklets": [
     {
       "n": 1,
@@ -15,7 +15,17 @@
             "The reflex outlives its use. On a quiet shift, in a safe house, at a dinner with friends, the same machinery keeps scanning for what is wrong and reporting it first. Left unchecked, it narrows attention, keeps stress running in the background, and slowly erodes the capacity to register anything good at all.",
             "The problem is not you. The problem is the wiring. And wiring can be trained."
           ],
-          "check": { "kind": "choice", "prompt": "Why does the one bad moment stand out among ten good ones?", "options": ["You are a negative person", "Bad events register more strongly than good events of the same size", "The bad moment mattered more"], "answer": 1, "note": "The event isn't bigger. The wiring weighs it heavier." }
+          "check": {
+            "kind": "choice",
+            "prompt": "Why does the one bad moment stand out among ten good ones?",
+            "options": [
+              "You are a negative person",
+              "Bad events register more strongly than good events of the same size",
+              "The bad moment mattered more"
+            ],
+            "answer": 1,
+            "note": "The event isn't bigger. The wiring weighs it heavier."
+          }
         },
         {
           "title": "Perception is a trainable skill",
@@ -25,7 +35,10 @@
             "Viktor Frankl lost his parents, his brother and his wife in the Nazi camps. Afterward he wrote not mainly about the horror but about meaning, and about \"the last of the human freedoms\": choosing one's attitude in any set of circumstances. He chose what to notice. So can you.",
             "Two Airmen work the same 0545 shift, the same late handoff, the same cold station. Marcus catalogs everything wrong and is hollowed out by 1100. Deon notices the director's nod, sends his wife a voice memo, laughs once. At debrief Marcus says \"Same as always.\" Deon says \"Not bad.\" Same eight hours. Not the same day."
           ],
-          "check": { "kind": "written", "prompt": "In your own words: what makes gratitude a trained skill rather than a mood?" }
+          "check": {
+            "kind": "written",
+            "prompt": "In your own words: what makes gratitude a trained skill rather than a mood?"
+          }
         },
         {
           "title": "The practice",
@@ -36,12 +49,21 @@
           "exercise": {
             "title": "The 24-Hour Gratitude Audit",
             "lead": "In the last 24 hours, what is something you are grateful for, and what went well?",
-            "steps": ["Why did it go well?", "Why is it meaningful?", "How did others contribute?", "How does this practice build resilience?", "What was challenging about it, and why?"]
+            "steps": [
+              "Why did it go well?",
+              "Why is it meaningful?",
+              "How did others contribute?",
+              "How does this practice build resilience?",
+              "What was challenging about it, and why?"
+            ]
           },
-          "check": { "kind": "sort", "prompt": "The Attention Ledger: sort six moments from your last 24 hours by where your attention went first, threat or deficit, or value. Most people place four or more on the threat side. The skill is moving one across the line each day, on purpose." }
+          "check": {
+            "kind": "sort",
+            "prompt": "The Attention Ledger: sort six moments from your last 24 hours by where your attention went first, threat or deficit, or value. Most people place four or more on the threat side. The skill is moving one across the line each day, on purpose."
+          }
         }
       ],
-      "closing_law": "[NOLAN: sign-off — write the M01 closing law]",
+      "closing_law": "Stop counting days. Start counting what's working.",
       "sources": [
         "Baumeister, R. F., Bratslavsky, E., Finkenauer, C., & Vohs, K. D. (2001). Bad is stronger than good. Review of General Psychology, 5(4), 323–370.",
         "Rozin, P., & Royzman, E. B. (2001). Negativity bias, negativity dominance, and contagion. Personality and Social Psychology Review, 5(4), 296–320.",
@@ -49,6 +71,493 @@
         "Fredrickson, B. L. (2001). The role of positive emotions in positive psychology: The broaden-and-build theory. American Psychologist, 56(3), 218–226.",
         "Lyubomirsky, S., Sheldon, K. M., & Schkade, D. (2005). Pursuing happiness: The architecture of sustainable change. Review of General Psychology, 9(2), 111–131.",
         "Frankl, V. E. (1946/1959). Man's Search for Meaning."
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Value-Based Goals",
+      "hook": "Once you can see clearly, where will you aim?",
+      "objective": "Given the Value Hierarchy Map, you will translate three core values into goals with a 24-hour, 14-week and 12-month horizon.",
+      "chapters": [
+        {
+          "title": "The drift",
+          "paragraphs": [
+            "By every measure, Reyes was doing well. Clean performance review. Fitness score of 92. Two extra projects finished. Award nomination on track. He checked the list several times a day, the way you press a bruise to see if it still hurts.",
+            "Someone asked what he would do after the promotion. He had a full answer ready: timeline, certifications, all mapped. What came out was \"I don't know.\" The last time he had felt fully alive was building a fixed-gear bike in his uncle's garage. Three weekends. He never checked the time. That was twenty-two months ago.",
+            "All the boxes, all correct, none of them his. That is the drift: achievement that is real and still feels empty, because it was aimed by someone else's values.",
+            "It helps to separate two things. Purpose is the transport: the role, the mission, the career field that carries your effort forward. Meaning is the scenery: the people, beliefs and ideals that make the trip worth taking. A goal can deliver purpose and starve meaning at the same time."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "Reyes hit every target and still felt empty. What was missing?",
+            "options": [
+              "More ambitious targets",
+              "Goals connected to values he actually holds",
+              "Better time management"
+            ],
+            "answer": 1,
+            "note": "The targets were real. They just weren't his."
+          }
+        },
+        {
+          "title": "Why aligned goals hold",
+          "paragraphs": [
+            "Psychologists Kennon Sheldon and Andrew Elliot studied why some goals get finished and others fade. People made more progress on goals they pursued because the goal expressed their own interests and values than on goals they pursued from pressure or to please others, and reaching those aligned goals did more for their well-being. A borrowed goal can still be worth chasing. It rarely survives the hard weeks.",
+            "Most people say they don't have time for what matters. Run the numbers. A week has 168 hours. Take out 40 for work, 56 for sleep, 7 for the gym, and a generous 8 for screens. That leaves 57. You are rarely short of hours. You are short of aim.",
+            "A second tool comes from research by Laura King. People who spent a few minutes on several days writing about their \"best possible self\", a future in which things had gone as well as they realistically could, reported better mood and more optimism afterward. Specific beats vague: name the domains and describe them as if you were already living there."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Write the 57-hour math for your own week. Where do your free hours actually go?"
+          }
+        },
+        {
+          "title": "The compass behind the goal",
+          "paragraphs": [
+            "In 1955 a nationwide field trial showed that Jonas Salk's polio vaccine worked. Asked on television who owned the patent, he answered that there was none, and asked whether you could patent the sun. Forbes later estimated the patent could have been worth around $7 billion. He went back to the lab.",
+            "The point is not that money is wrong. The point is that Salk's goal sat on top of a value, and the value decided what counted as winning. Test your own goals the same way: if no one was watching, would you still pursue this?",
+            "Build it as architecture, not aspiration. Values at the top. One goal under each value. Milestones under each goal, at three distances."
+          ],
+          "exercise": {
+            "title": "The Value Hierarchy Map",
+            "steps": [
+              "Name three core values: what actually shows up in the moments you felt most like yourself.",
+              "For each value, write one goal: a direction with a destination.",
+              "24-hour aim: what one action today moves you toward that goal?",
+              "14-week aim: what milestone would prove you're on the right track?",
+              "12-month aim: where do you need to be for this to still feel like yours?",
+              "Name one thing you're doing that isn't on this map, and why."
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your finished Value Hierarchy Map: three values, three goals, nine milestones."
+          }
+        }
+      ],
+      "closing_law": "Achievement outside your values creates nothing. Know the compass behind the goal.",
+      "sources": [
+        "Sheldon, K. M., & Elliot, A. J. (1999). Goal striving, need satisfaction, and longitudinal well-being: The self-concordance model. Journal of Personality and Social Psychology, 76(3), 482–497.",
+        "King, L. A. (2001). The health benefits of writing about life goals. Personality and Social Psychology Bulletin, 27(7), 798–807.",
+        "Sheldon, K. M., & Lyubomirsky, S. (2006). How to increase and sustain positive emotion: The effects of expressing gratitude and visualizing best possible selves. Journal of Positive Psychology, 1(2), 73–82.",
+        "Jonas Salk, interview with Edward R. Murrow, See It Now, CBS, 12 April 1955.",
+        "AAPEX Module 02 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Your Strengths",
+      "hook": "Few ever learn to build from what's right.",
+      "objective": "Given the Signature Strength Inventory, you will name your top strengths and map one way to use them in a current role or challenge.",
+      "chapters": [
+        {
+          "title": "The fix list",
+          "paragraphs": [
+            "Nkosi had a fix list. He never wrote it down, but it was always running: be more assertive, stop second-guessing, talk more, project confidence. It had assembled itself from feedback, and one comment from his first team lead had lodged somewhere permanent.",
+            "Eighteen months working the list. Every shift spent monitoring, adjusting, performing a version of himself that needed constant maintenance. His performance flattened, not from lack of effort but from effort aimed the wrong way.",
+            "A development assessment finally named what he had never named: strategic, analytical, deliberate. The next week his supervisor asked him to review a logistics sequence. He found two inconsistencies in forty minutes. \"I need you to do this every time.\" Maybe the fix list was the problem."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Write your own fix list. Is anything on it a strength you've been treating as a flaw?"
+          }
+        },
+        {
+          "title": "Strengths, not skills",
+          "paragraphs": [
+            "A skill is something you learned to do. A strength is part of how you're built: you feel ownership of it, it energizes you, and it shows up without being asked. Psychologists Christopher Peterson and Martin Seligman catalogued twenty-four character strengths found across cultures, from curiosity and honesty to perseverance and kindness.",
+            "Across the fifty U.S. states, the strengths people most often endorsed in themselves were kindness, fairness, honesty, gratitude and judgment. The least often: prudence, humility and self-regulation. Your profile will be your own. The ones near the top that feel most like you are your signature strengths.",
+            "Using them matters. In a randomized trial, people who spent a week using one of their top strengths in a new way each day reported more happiness, and the effect was still visible six months later."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What separates a signature strength from a skill?",
+            "options": [
+              "A strength is something you were trained to do",
+              "A strength feels like part of you and energizes you when you use it",
+              "A skill is always more valuable at work"
+            ],
+            "answer": 1,
+            "note": "You can learn a skill you dislike. A signature strength feels like you."
+          }
+        },
+        {
+          "title": "Different tools, same standard",
+          "paragraphs": [
+            "Katherine Johnson calculated orbital paths at NASA. Before John Glenn's 1962 flight, he asked that she personally check the computer's numbers before he would fly. Her strength was precision.",
+            "Ernest Shackleton's ship was crushed by Antarctic ice in 1915. He kept twenty-eight men together through a year and a half of ice, open boats and a sea crossing for help. Every one of them came home. His strength was morale.",
+            "Fred Rogers spent thirty-three years telling children on television that they were fine just as they were. In 1969 he won over a skeptical Senate subcommittee chairman in about six minutes, without raising his voice. His strength was presence.",
+            "Three profiles, no overlap in method. Each won by using what they already carried. The question isn't how to become someone else. It is how to use what you have more precisely."
+          ],
+          "exercise": {
+            "title": "The Signature Strength Inventory",
+            "steps": [
+              "List three to five signature strengths, not skills.",
+              "Attach one recent moment of use to each.",
+              "Choose one strength to use on purpose this week.",
+              "Identify one task at work where that strength is currently under-used.",
+              "Name one person you can share this strength with directly."
+            ]
+          },
+          "check": {
+            "kind": "oral",
+            "prompt": "Tell a partner about one moment this month when your top strength showed up. They name the strength back to you."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Peterson, C., & Seligman, M. E. P. (2004). Character Strengths and Virtues: A Handbook and Classification. Oxford University Press.",
+        "Park, N., Peterson, C., & Seligman, M. E. P. (2006). Character strengths in fifty-four nations and the fifty US states. Journal of Positive Psychology, 1(3), 118–129.",
+        "Seligman, M. E. P., Steen, T. A., Park, N., & Peterson, C. (2005). Positive psychology progress: Empirical validation of interventions. American Psychologist, 60(5), 410–421.",
+        "Shetterly, M. L. (2016). Hidden Figures. William Morrow.",
+        "Fred Rogers, testimony before the U.S. Senate Subcommittee on Communications, 1 May 1969.",
+        "AAPEX Module 03 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Reframe",
+      "hook": "The space between event and response is where power lives.",
+      "objective": "Given a recent event you handled poorly, you will break it into Event, Thought and Reaction and name one bias that bent your reading of it.",
+      "chapters": [
+        {
+          "title": "The rumor",
+          "paragraphs": [
+            "Someone told Pratt that Holloway had been \"asking questions about her.\" No specifics. Just that.",
+            "For three days she replayed every interaction she'd ever had with Holloway and built a complete case: she was being pushed out. Then her sponsor asked one question. \"Do you know what Holloway was actually asking?\" She didn't.",
+            "Holloway had been asking about her curriculum experience, for a slot in the leadership development program. Nothing else. A three-day story collapsed in thirty seconds. The evidence had always been thin. She had filled in the rest herself.",
+            "That is what most of us do with an incomplete event. The gap gets filled, fast, and usually with the worst available version."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What did Pratt actually react to for three days?",
+            "options": [
+              "Holloway's questions",
+              "Her own interpretation of a few words she'd heard",
+              "A threat from her chain of command"
+            ],
+            "answer": 1,
+            "note": "The event was one vague sentence. The rest was her own story."
+          }
+        },
+        {
+          "title": "Event, thought, reaction",
+          "paragraphs": [
+            "Psychologist Albert Ellis taught a simple model: it is rarely the event itself that drives how we feel and act, but what we believe about it. Something happens. A thought interprets it. The reaction follows the thought, not the event.",
+            "Pull the three apart. The event is what a camera would record. The thought is the sentence your mind added. The reaction is what your body and mouth did next. Most people only notice the reaction, and by then the interpretation has already been made for them.",
+            "The word helps: re-act. A reaction is quick and reflexive, but it is still something you do, and anything you do can be trained. The training is to lengthen the interpretation period, the few seconds between event and reaction where the thought gets chosen.",
+            "One rule of thumb shortens a lot of bad chains. Hanlon's razor: don't assume malice where carelessness or missing information explains it. The person who cut you off, the email with no greeting, the meeting you weren't invited to: most have a dull explanation."
+          ],
+          "check": {
+            "kind": "sort",
+            "prompt": "Take one recent upset and sort it into three columns: what a camera would record, the thought you added, and what you did."
+          }
+        },
+        {
+          "title": "Slow the chain",
+          "paragraphs": [
+            "Practise the pace in three speeds. Crawl: name the event out loud before you respond to anything. Walk: one slow breath, then ask what else could explain this. Run: the habit is fast enough that the better reading arrives on its own.",
+            "Then audit the reaction with three questions. Did it get in the way of the work? Did it hurt a relationship? Did it reflect what you value most? A reaction can be strong and still be the right one. The test is whether you chose it."
+          ],
+          "exercise": {
+            "title": "The Reaction Chain Breakdown",
+            "steps": [
+              "Choose one event from this week that you handled poorly.",
+              "Name the event without interpretation, as a camera would record it.",
+              "Write the thought that followed, exactly as it occurred.",
+              "Write the reaction, physical and emotional.",
+              "Rate it: helpful or harmful, and why.",
+              "Name what slowing to Walk would have changed."
+            ]
+          },
+          "check": {
+            "kind": "written",
+            "prompt": "Which bias filled the gap in your event: worst-case, mind-reading, or assuming malice? What evidence was missing?"
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Ellis, A., & Harper, R. A. (1961). A Guide to Rational Living. Prentice-Hall.",
+        "Hanlon's razor, as popularized in Bloch, A. (1980). Murphy's Law Book Two. Price/Stern/Sloan.",
+        "AAPEX Module 04 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Balance Your Thinking",
+      "hook": "The mind doesn't always tell the truth. Not out of malice, out of efficiency.",
+      "objective": "Given a situation you recently misread, you will name the bias at work and run three objection filters to rewrite the interpretation.",
+      "chapters": [
+        {
+          "title": "One sentence, four hours",
+          "paragraphs": [
+            "In a team meeting, almost offhand, Reyes said: \"We need people who are actually committed to this team.\"",
+            "Dominguez heard it as a statement about him. He spent the rest of the shift building the case against himself, and by the end of it he'd decided to request a transfer before the written warning he was sure was coming.",
+            "A coworker cleared it up in one line. Reyes was talking about Jackson, who had been skipping team workouts for six weeks and lying about it. Four hours inside a story built from one sentence that had nothing to do with him. He didn't transfer."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "Which shortcut was Dominguez's mind running?",
+            "options": [
+              "Gratitude",
+              "Mind reading: deciding what someone meant without checking",
+              "The halo effect"
+            ],
+            "answer": 1,
+            "note": "He decided what Reyes meant, then reacted to his own decision."
+          }
+        },
+        {
+          "title": "Shortcuts, not flaws",
+          "paragraphs": [
+            "Biases are not stupidity. They are shortcuts. Psychologists Amos Tversky and Daniel Kahneman showed that people rely on a few fast rules of thumb to judge uncertain situations, and that these rules work most of the time and fail in predictable ways. The mind doesn't lie out of malice. It lies out of efficiency.",
+            "A few of the common ones. All-or-nothing: one mistake means total failure. Confirmation bias: noticing only what supports what you already think. Mind reading: deciding what someone else meant without checking. Negativity bias: the bad detail outweighs the good ones. The halo effect: one good trait colors everything else about a person.",
+            "Arguments have their own traps: attacking the person instead of the point, beating a weaker version of the other side's case, and treating two things that happened together as if one caused the other."
+          ],
+          "check": {
+            "kind": "sort",
+            "prompt": "Match three of your own recent thoughts to the bias most likely behind each."
+          }
+        },
+        {
+          "title": "The three filters",
+          "paragraphs": [
+            "When a strong interpretation fires, run it through three objections before you act on it.",
+            "Examine the evidence: what do I actually know, and what did I fill in? Check for a double standard: would I judge a friend this harshly for the same thing, and do I have a stake in this reading being true? Phone a friend: what would someone with nothing riding on it see?",
+            "None of the filters asks you to think positively. They ask you to think accurately. Sometimes the rewrite is just as bad as the original. Usually it isn't."
+          ],
+          "exercise": {
+            "title": "The Balanced Thinking Rewrite",
+            "steps": [
+              "Write the original interpretation exactly as you first had it.",
+              "Name the bias most likely active in it.",
+              "Run all three filters: evidence, double standard, friend.",
+              "Write the evidence-based rewrite.",
+              "Note what changed between version one and version two."
+            ]
+          },
+          "check": {
+            "kind": "written",
+            "prompt": "Your original interpretation and your rewrite, side by side. Which filter did the most work?"
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124–1131.",
+        "Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. Review of General Psychology, 2(2), 175–220.",
+        "Burns, D. D. (1980). Feeling Good. William Morrow (the double-standard technique).",
+        "AAPEX Module 05 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Social Capital",
+      "hook": "Not absorbing good news costs as much as not handling bad.",
+      "objective": "Given a recent win, you will complete the Win Ledger and practise Active Constructive Responding with one cohort member.",
+      "chapters": [
+        {
+          "title": "Forty seconds",
+          "paragraphs": [
+            "Marsh was selected for a commendation, submitted three weeks earlier and half forgotten. She read the message twice and went back to work. At debrief she mentioned it to no one.",
+            "Her roommate found out two days later and asked why she hadn't said anything. \"It's not that big a deal.\" Her roommate disagreed: eleven months of high-tempo rotation, three failed inspections, and finally one that landed.",
+            "Eleven months of effort. Forty seconds of attention. It wasn't modesty. It was a miscalibrated ledger, and it was costing her: the people around her never got to share the win, and she never got to bank it.",
+            "Most of us are trained to push through hardship. Almost no one is trained to receive something good."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Name your last real win. How long did you spend on it before moving to the next problem?"
+          }
+        },
+        {
+          "title": "Four ways to respond",
+          "paragraphs": [
+            "Psychologist Shelly Gable and her colleagues studied what happens when people share good news. They called it capitalization: telling someone else about a good event makes the event count for more, but only if the listener responds well.",
+            "They found four response styles. Active constructive: enthusiastic, curious, asking for the story. Passive constructive: \"That's nice,\" and back to the phone. Active destructive: finding the downside (\"Won't that mean more hours?\"). Passive destructive: changing the subject to yourself.",
+            "Only the first one predicted stronger relationships. Couples and friends who responded actively and constructively reported more trust, closeness and satisfaction. The other three, including the polite \"that's nice\", did not.",
+            "This is social capital in practice. Trust is built less in the hard moments than people think, and more in how you show up for someone's good ones."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "A teammate says they passed a hard certification. Which response is active constructive?",
+            "options": [
+              "\"Nice. Hey, did you see the new schedule?\"",
+              "\"Congrats. That'll mean more duties though.\"",
+              "\"That's huge. What was the hardest part of the exam?\""
+            ],
+            "answer": 2,
+            "note": "Enthusiasm plus a real question that lets them tell the story."
+          }
+        },
+        {
+          "title": "The win ledger",
+          "paragraphs": [
+            "Receiving good news is a skill in both directions. For other people: stop what you're doing, make eye contact, ask one specific follow-up question, and let them tell the whole story before you move on.",
+            "For yourself: record the win, what it took, and which of your Module 02 values it served. Wins written down become a reservoir you can draw on in hard weeks. Wins skipped are gone."
+          ],
+          "exercise": {
+            "title": "The Win Accounting Drill",
+            "steps": [
+              "Choose a recent win: personal, professional or relational.",
+              "What happened, and why does it matter?",
+              "What did it take to get there? What did you invest?",
+              "Which value from Module 02 does it connect to?",
+              "How do you usually respond when other people share good news?",
+              "Practise one active constructive response today and log how it went."
+            ]
+          },
+          "check": {
+            "kind": "oral",
+            "prompt": "Share one win with a partner. They respond active constructive. Then switch."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Gable, S. L., Reis, H. T., Impett, E. A., & Asher, E. R. (2004). What do you do when things go right? Journal of Personality and Social Psychology, 87(2), 228–245.",
+        "Gable, S. L., Gonzaga, G. C., & Strachman, A. (2006). Will you be there for me when things go right? Journal of Personality and Social Psychology, 91(5), 904–917.",
+        "AAPEX Module 06 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Mindfulness",
+      "hook": "You can't stop the waves, but you can learn to surf.",
+      "objective": "Given a moment of stress, you will run the 90-Second Reset and log what it changed.",
+      "chapters": [
+        {
+          "title": "Twenty-three open tabs",
+          "paragraphs": [
+            "Griffith wasn't stressed. Stressed was for people in crisis. He was just tired, and always a little behind.",
+            "The facilitator asked the group to sit quietly for two minutes, phones away. Griffith lasted forty seconds before his knee started bouncing.",
+            "That week he tried the reset three times. The first time he noticed his jaw was clenched. He hadn't known. By the third he felt slightly less like a browser with twenty-three tabs open. He wasn't converted. But he'd closed one loop, and that was something."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Stop for thirty seconds right now. What tension did you find that you didn't know you were carrying?"
+          }
+        },
+        {
+          "title": "Where your mind goes",
+          "paragraphs": [
+            "Researchers at Harvard, Matthew Killingsworth and Daniel Gilbert, used a phone app to ask thousands of people what they were doing and what they were thinking about at random moments. Their minds were wandering in close to half of the samples, and people were less happy while their minds wandered, even when the daydreams were pleasant.",
+            "Presence isn't passive. It doesn't simply happen when nothing is wrong. It is attention placed on purpose, and attention can be trained like anything else.",
+            "Mindfulness, as Jon Kabat-Zinn defined it, is paying attention on purpose, in the present moment, without judging what you find. It comes in three modes. Informal: catching yourself through the day and adjusting. Formal: a set time to sit, breathe or plan. In the moment: steadying yourself when you swerve."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What did the Harvard mind-wandering study find?",
+            "options": [
+              "People rarely let their minds wander",
+              "Minds wandered close to half the time, and people were less happy when they did",
+              "Daydreaming made people happier"
+            ],
+            "answer": 1,
+            "note": "Even pleasant daydreams didn't beat being present."
+          }
+        },
+        {
+          "title": "The 90-Second Reset",
+          "paragraphs": [
+            "Under pressure the body moves before you decide anything. Heart rate climbs, breathing gets shallow, attention narrows. Most people try to think their way out. It's faster to breathe your way out.",
+            "In a 2023 Stanford study, about a hundred adults practised one of several five-minute breathing routines or mindfulness meditation every day for a month. The group doing cyclic sighing, a double inhale through the nose and a long, slow exhale through the mouth, showed the largest improvement in mood and the biggest drop in breathing rate at rest.",
+            "This is a skill, not a mood. You don't wait to feel calm before you use it. You use it so you can act well while you aren't."
+          ],
+          "exercise": {
+            "title": "The Reset, three times today",
+            "steps": [
+              "Stop and sit.",
+              "Double inhale through the nose, then one long exhale through the mouth. Repeat for about 90 seconds.",
+              "Notice what you notice, without judging it.",
+              "Log where your mind had gone, and what tension you found.",
+              "Note whether the reset closed the loop or only paused it."
+            ]
+          },
+          "check": {
+            "kind": "oral",
+            "prompt": "Teach the reset to a partner in under a minute, then run it together."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Killingsworth, M. A., & Gilbert, D. T. (2010). A wandering mind is an unhappy mind. Science, 330(6006), 932.",
+        "Balban, M. Y., et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1), 100895.",
+        "Kabat-Zinn, J. (1994). Wherever You Go, There You Are. Hyperion.",
+        "AAPEX Module 07 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Physical Resilience",
+      "hook": "Willpower is biological endurance.",
+      "objective": "Given the Biological Regulation Audit, you will set one sleep, one movement and one hydration standard and keep them for 14 days.",
+      "chapters": [
+        {
+          "title": "Energy is not a character trait",
+          "paragraphs": [
+            "Mood is personality, energy is motivation, discipline is a mindset problem. That's how most people explain a bad week. Often it's wrong.",
+            "You wouldn't call your phone broken at 5% battery. Yet people call themselves lazy while running on five hours of sleep and no water since breakfast. Brain fog, irritability and a short fuse often have physical causes before they have psychological ones. Check the body first.",
+            "This is the pillar most likely to be neglected while the others get built. It's also the one the others stand on."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Think of your last bad day. Before you blame your mindset, what were your sleep, water and movement like the day before?"
+          }
+        },
+        {
+          "title": "The levers",
+          "paragraphs": [
+            "Water. Studies by Lawrence Armstrong's lab found that even mild dehydration, around 1 to 2 percent of body weight, lowered mood, raised fatigue and made tasks feel harder in healthy young adults.",
+            "Sleep. When University of Chicago researchers held young men to five hours a night for a week, their daytime testosterone dropped by about 10 to 15 percent, roughly what a decade of aging would do. Seven to nine hours is the target for most adults.",
+            "Naps. In a NASA study of long-haul pilots, a planned cockpit rest of about 26 minutes improved performance by 34 percent and alertness by 54 percent compared with pilots who got no nap. Short naps of 10 to 20 minutes help alertness without the grogginess of a long one.",
+            "Movement. A daily walk is the minimum. It costs nothing and it pays back in sleep, mood and stress."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What did the NASA nap study find?",
+            "options": [
+              "Naps made pilots groggy and less alert",
+              "A planned nap of about 26 minutes improved alertness and performance",
+              "Naps only helped after 90 minutes"
+            ],
+            "answer": 1,
+            "note": "Short and planned. That's the whole trick."
+          }
+        },
+        {
+          "title": "Rebuilt one step at a time",
+          "paragraphs": [
+            "In February 1949 a bus hit Ben Hogan's car head-on. He threw himself across his wife to shield her, and the move likely saved his life. His pelvis, collarbone and ankle were broken, and doctors weren't sure he'd walk normally again.",
+            "He rebuilt in order: walking first, then practice, then competition. In June 1950, sixteen months after the crash, he won the U.S. Open at Merion in a playoff.",
+            "Physical resilience isn't about how you look. It's having enough capacity in the body that your character doesn't give out when conditions get hard."
+          ],
+          "exercise": {
+            "title": "The Biological Regulation Audit",
+            "steps": [
+              "Track the last seven days: average sleep, minutes of movement, water.",
+              "Name your biggest physical liability right now.",
+              "Name one energy leak that's physical, not motivational.",
+              "Set your 14-day minimum: one sleep, one movement and one hydration standard.",
+              "Define physical excellence for you: not how it looks, what it can do."
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your three 14-day standards, written where you'll see them every morning."
+          }
+        }
+      ],
+      "closing_law": "Fitness is not vanity. It is sovereignty over biology.",
+      "sources": [
+        "Armstrong, L. E., et al. (2012). Mild dehydration affects mood in healthy young women. Journal of Nutrition, 142(2), 382–388.",
+        "Ganio, M. S., et al. (2011). Mild dehydration impairs cognitive performance and mood of men. British Journal of Nutrition, 106(10), 1535–1543.",
+        "Leproult, R., & Van Cauter, E. (2011). Effect of 1 week of sleep restriction on testosterone levels in young healthy men. JAMA, 305(21), 2173–2174.",
+        "Rosekind, M. R., et al. (1994). Crew factors in flight operations IX: Effects of planned cockpit rest on crew performance and alertness in long-haul operations. NASA Technical Memorandum 108839.",
+        "Dodson, J. (2004). Ben Hogan: An American Life. Doubleday.",
+        "AAPEX Module 08 deck, The Vantage by Langford (Drive, 2026)."
       ]
     },
     {
@@ -63,11 +572,25 @@
             "Before you speak, you have already communicated. Your posture, your eye contact and the pace you walked in at have said something before your name has.",
             "People size each other up fast. Studies of \"thin slices\" found that strangers who watched a few seconds of silent video formed impressions of a person that lined up closely with judgments made after far longer exposure. In those first seconds the room answers three questions."
           ],
-          "list": ["Warmth: can I trust this person?", "Competence: can this person deliver?", "Congruence: is what I'm seeing real, or managed?"],
+          "list": [
+            "Warmth: can I trust this person?",
+            "Competence: can this person deliver?",
+            "Congruence: is what I'm seeing real, or managed?"
+          ],
           "after": [
             "Warmth and competence are about capability. Congruence decides whether the other two are believed. High performers tend to over-invest in competence and assume skill alone earns trust. It doesn't if the room reads the delivery as a performance. People can't always name what they sense, but they feel the gap."
           ],
-          "check": { "kind": "choice", "prompt": "In the 7-Second Scan, what does congruence mean?", "options": ["Whether a person is likable", "Whether what's presented is real or a managed performance", "Whether a person has the skill for the job"], "answer": 1, "note": "Warmth is trust in intent. Congruence is whether the signal is real at all." }
+          "check": {
+            "kind": "choice",
+            "prompt": "In the 7-Second Scan, what does congruence mean?",
+            "options": [
+              "Whether a person is likable",
+              "Whether what's presented is real or a managed performance",
+              "Whether a person has the skill for the job"
+            ],
+            "answer": 1,
+            "note": "Warmth is trust in intent. Congruence is whether the signal is real at all."
+          }
         },
         {
           "title": "Release",
@@ -76,20 +599,30 @@
             "The constrained person reads the room, then decides who to be. It feels safer, and it comes across as less compelling, less trustworthy and less influential. The released person already knows who they are and shows up as that person without editing for the audience.",
             "The work is subtraction, not addition. You are not trying to become someone new. You are trying to stop preventing yourself from showing up.",
             "This is not permission to be unfiltered or to drop professional standards. Authenticity without calibration is just noise.",
-            "In class, the Partner Trust Statement [NOLAN: sign-off — keep, change or cut]: facing a partner, say \"I trust that you are exactly who you're presenting to be right now.\" Your partner either accepts it or names what stops them. Then switch."
+            "In class, the Partner Trust Statement: facing a partner, say \"I trust that you are exactly who you're presenting to be right now.\" Your partner either accepts it or names what stops them. Then switch."
           ],
-          "check": { "kind": "choice", "prompt": "Why does the constraint system keep running where it's no longer needed?", "options": ["People enjoy being constrained", "It was built as protection and doesn't switch off by itself", "Organizations punish authenticity"], "answer": 1, "note": "It outlives the threat that built it." }
+          "check": {
+            "kind": "choice",
+            "prompt": "Why does the constraint system keep running where it's no longer needed?",
+            "options": [
+              "People enjoy being constrained",
+              "It was built as protection and doesn't switch off by itself",
+              "Organizations punish authenticity"
+            ],
+            "answer": 1,
+            "note": "It outlives the threat that built it."
+          }
         },
         {
           "title": "Truth as signal",
           "paragraphs": [
             "Presenting truthfully does two things at once. Outward, it lands with an impact a performed version can't copy. Inward, it builds a self-assurance that outside approval never does. Every time you edit yourself, you quietly tell yourself the real version isn't acceptable, and that message compounds.",
-            "Organizational psychologist Tasha Eurich reports that about 95% of people believe they are self-aware, while her research suggests only 10–15% actually are. Research on authenticity links consistency between inner states and outward expression with higher self-esteem and better relationships. [NOLAN: sign-off — these two sources came from the expanded teaching guide] The benefit comes from being authentic, not from being seen as authentic.",
+            "Organizational psychologist Tasha Eurich reports that about 95% of people believe they are self-aware, while her research suggests only 10–15% actually are. Research on authenticity links consistency between inner states and outward expression with higher self-esteem and better relationships. The benefit comes from being authentic, not from being seen as authentic.",
             "A correction the program holds itself to: the popular claim that a two-minute \"power pose\" changes testosterone and cortisol did not hold up when it was tested again. What does hold up is the psychological part: open, expansive posture makes people feel more confident. Use that, and drop the hormones.",
-            "On the eve of D-Day, with the outcome unknown, Dwight D. Eisenhower wrote a short note to release only if the landings failed, accepting full responsibility in advance. It was never needed. The point is not confidence; it is an honest account of responsibility, written before the outcome could tell him what story to prefer. [NOLAN: sign-off — confirm the anchor, and check any quoted wording against the original at the National Archives]"
+            "On the eve of D-Day, with the outcome unknown, Dwight D. Eisenhower wrote a short note to release only if the landings failed, accepting full responsibility in advance. It was never needed. The point is not confidence; it is an honest account of responsibility, written before the outcome could tell him what story to prefer."
           ],
           "exercise": {
-            "title": "The Identity Release Audit [NOLAN: sign-off — or Identity Calibration Audit]",
+            "title": "The Identity Release Audit",
             "steps": [
               "Name three qualities you edit or suppress at work, not because they're inappropriate but because you've decided the room won't receive them well.",
               "Where did each constraint come from?",
@@ -98,16 +631,488 @@
               "Name one place this week where you will release one constraint on purpose, and what you'll allow that you've been editing out."
             ]
           },
-          "check": { "kind": "oral", "prompt": "In 60 seconds, out loud: explain to someone who missed class why the inward effect of truthfulness compounds." }
+          "check": {
+            "kind": "oral",
+            "prompt": "In 60 seconds, out loud: explain to someone who missed class why the inward effect of truthfulness compounds."
+          }
         }
       ],
-      "closing_law": "Calibration is respect. Self-awareness is power. Authenticity without calibration is noise. Calibration without authenticity is manipulation. [NOLAN: sign-off — short source law, as used in the deck]",
+      "closing_law": "Calibration is respect. Self-awareness is power. Authenticity without calibration is noise. Calibration without authenticity is manipulation.",
       "sources": [
         "Ambady, N., & Rosenthal, R. (1993). Half a minute: Predicting teacher evaluations from thin slices of nonverbal behavior and physical attractiveness. Journal of Personality and Social Psychology, 64(3), 431–441.",
         "Eurich, T. (2018). What self-awareness really is (and how to cultivate it). Harvard Business Review.",
         "Kernis, M. H., & Goldman, B. M. (2006). A multicomponent conceptualization of authenticity. Advances in Experimental Social Psychology, 38, 283–357.",
         "Carney, D. R., Cuddy, A. J. C., & Yap, A. J. (2010). Power posing. Psychological Science, 21(10), 1363–1368; Ranehill, E., et al. (2015). Assessing the robustness of power posing. Psychological Science, 26(5), 653–656.",
         "Eisenhower's unreleased \"in case of failure\" note, June 1944, U.S. National Archives."
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Aligned Systems",
+      "hook": "Discipline is unreliable. Design is durable.",
+      "objective": "Given the System Architecture Audit, you will build a minimum viable weekly system of five non-negotiable time blocks.",
+      "chapters": [
+        {
+          "title": "The failure mode",
+          "paragraphs": [
+            "If I just had more willpower, I'd follow through. Almost everyone believes this, and almost everyone is wrong about why they don't.",
+            "Most people do not fail because they are incapable. They fail because they are relying on discipline where a system should be doing the work. Discipline rises and falls with sleep, mood and stress. A system works on the days motivation doesn't show up.",
+            "You already run a system, whether you designed it or not. Where your phone sits at night, what's on the counter when you walk in, what your calendar says at 0600: these are your real schedule. The question is only whether you built it on purpose."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "Why does willpower make a poor foundation for follow-through?",
+            "options": [
+              "Most people have very little of it",
+              "It rises and falls with sleep, mood and stress",
+              "It only works for physical goals"
+            ],
+            "answer": 1,
+            "note": "It isn't absent. It's unreliable, and a plan built on it fails on the bad days."
+          }
+        },
+        {
+          "title": "Design over discipline",
+          "paragraphs": [
+            "A large share of daily behavior runs on habit. In one diary study, Wendy Wood and colleagues found that roughly four in ten of the things people did each day were done in the same place, almost every day, often while thinking about something else. Habits answer to cues, not intentions.",
+            "That is why design works. James Clear's rules are short: make the cue obvious, make the action easy, and make the wrong action hard. BJ Fogg's research on tiny habits adds one more: start smaller than seems worth it, and anchor the new action to something you already do. \"After I pour my coffee, I write one line in my log.\"",
+            "The most tested tool of all is the if-then plan. Peter Gollwitzer and Paschal Sheeran reviewed close to a hundred studies and found that people who decided in advance when, where and how they would act (\"If it is 0530 on a weekday, then I put my shoes on at the door\") reached their goals noticeably more often than people who only intended to."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Write one if-then plan for a behavior that keeps slipping: If [time and place], then I will [specific action]."
+          }
+        },
+        {
+          "title": "Alignment, not compliance",
+          "paragraphs": [
+            "Compliance follows outside rules and lasts as long as someone is watching. Alignment is self-generated: it holds under pressure because you built it from what you value. A system you designed from Module 02's values will outlast one you copied from someone's morning routine.",
+            "Start with a minimum viable week: five blocks you protect no matter what. Not fifteen. Five you will actually keep beat fifteen you abandon by Thursday."
+          ],
+          "exercise": {
+            "title": "The System Architecture Audit",
+            "steps": [
+              "Map your current week. What share is designed, and what share is reactive?",
+              "Find your three highest-leverage time blocks: when are you most capable of deep work?",
+              "Name one recurring system failure: missed workouts, unfinished tasks, late nights.",
+              "Design one environmental change, physical or digital, that removes friction from the behavior you want.",
+              "Build your minimum viable week: the five non-negotiable blocks that anchor it."
+            ]
+          },
+          "check": {
+            "kind": "sort",
+            "prompt": "Sort last week's hours into designed and reactive. Which column is bigger, and what's one block you can move across?"
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Wood, W., Quinn, J. M., & Kashy, D. A. (2002). Habits in everyday life: Thought, emotion, and action. Journal of Personality and Social Psychology, 83(6), 1281–1297.",
+        "Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. Advances in Experimental Social Psychology, 38, 69–119.",
+        "Clear, J. (2018). Atomic Habits. Avery.",
+        "Fogg, B. J. (2019). Tiny Habits. Houghton Mifflin Harcourt.",
+        "AAPEX Module 10 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Unique Value",
+      "hook": "You get paid for value, not for effort.",
+      "objective": "Given the Unique Value Mapping exercise, you will draft a one-sentence Unique Value Statement where your aptitude, interest and what's needed meet.",
+      "chapters": [
+        {
+          "title": "Effort is not the measure",
+          "paragraphs": [
+            "Work harder than everyone else and the reward follows. It's a good starting rule and a poor finishing one.",
+            "Effort is what you put in. Value is what someone else receives. Organizations and markets mostly pay for the second. You are not promoted for hours; you are promoted for leverage: the result your work produces that would not have happened without you.",
+            "This isn't an argument against hard work. It is an argument for aiming it. Ten hours at the wrong problem lose to two hours at the right one."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What gets rewarded over time?",
+            "options": [
+              "Hours worked",
+              "The value your work creates for others",
+              "Visible busyness"
+            ],
+            "answer": 1,
+            "note": "Effort is the input. Value is what someone else receives."
+          }
+        },
+        {
+          "title": "Expertise is built",
+          "paragraphs": [
+            "In a classic study of violinists at a Berlin music academy, Anders Ericsson and colleagues found that the best performers had not simply practised more. They had spent more of their time on deliberate practice: focused work on specific weaknesses, with clear feedback, usually alone and usually not fun.",
+            "Later research showed practice explains less of the difference between people than the popular \"10,000 hours\" story claims; aptitude and the field matter too. Both findings point the same way: choose a domain where your natural strengths give you a head start, then practise it deliberately.",
+            "So your leverage point sits where three things meet: what you are naturally strong at, what holds your curiosity long enough to practise, and what your unit, organization or market actually needs."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "What makes practice deliberate rather than just repetition? Name the three parts in your own words."
+          }
+        },
+        {
+          "title": "The durable filter",
+          "paragraphs": [
+            "Before you build on a strategy, ask one question: will this still hold value in ten years, or is it a trend dressed as a strategy? Skills tied to one tool or one platform fade. Skills tied to judgment, writing, leading people and solving hard problems compound.",
+            "Then put it in one sentence. A Unique Value Statement is not a slogan. It names who you help, with what, and why you are the one to do it."
+          ],
+          "exercise": {
+            "title": "Unique Value Mapping",
+            "steps": [
+              "What are you naturally strong at, even when you're not trying?",
+              "What topics or domains make you lose track of time?",
+              "What problems in your organization, community or industry is your skill set positioned to solve?",
+              "Where do your aptitude, interest and what's needed intersect?",
+              "Write your Unique Value Statement: one sentence that captures what you bring that others don't."
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your Unique Value Statement, tested against the ten-year filter."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Ericsson, K. A., Krampe, R. T., & Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. Psychological Review, 100(3), 363–406.",
+        "Macnamara, B. N., Hambrick, D. Z., & Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: A meta-analysis. Psychological Science, 25(8), 1608–1618.",
+        "AAPEX Module 11 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Communication and Difficult Conversations",
+      "hook": "You don't need louder communication. You need cleaner communication.",
+      "objective": "Given a conversation you've been avoiding, you will build a complete Hard Conversation Template: Observation, Impact, Standard, Future.",
+      "chapters": [
+        {
+          "title": "The cost of silence",
+          "paragraphs": [
+            "If I avoid it, the problem stays small. It never does.",
+            "Avoided conversations don't disappear. They compound. The late report becomes a pattern, the pattern becomes resentment, and by the time the conversation finally happens it is about months of things instead of one. Silence breeds resentment long before it breeds peace.",
+            "Author and executive coach Susan Scott makes the case that the conversation is the relationship: what goes unsaid shapes a team as much as what gets said. Most leaders can name the conversation they've been avoiding within seconds. That speed is the tell."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What usually happens to an issue when the conversation about it is avoided?",
+            "options": [
+              "It fades on its own",
+              "It compounds until the eventual conversation is bigger than the original issue",
+              "It gets handled by someone else"
+            ],
+            "answer": 1,
+            "note": "The issue keeps growing in the silence."
+          }
+        },
+        {
+          "title": "Observation, impact, standard, future",
+          "paragraphs": [
+            "Clean communication has a structure. Four parts, in order.",
+            "Observation: what you saw or heard, stated without judgment. \"The last three reports came in after the 1600 deadline,\" not \"You don't care about deadlines.\" Impact: what it actually cost. \"Each time, the night shift started without the numbers.\" Standard: the line you're holding. \"Reports are in by 1600.\" Future: what you need from here. \"What gets in the way, and what will you do differently this week?\"",
+            "The structure does two jobs. It keeps you on facts, so the other person has something to answer instead of something to defend. And it ends with the future, so the conversation is about what happens next, not just what went wrong."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Rewrite this as an observation: \"You're always disrespectful in meetings.\""
+          }
+        },
+        {
+          "title": "Under pressure",
+          "paragraphs": [
+            "Know your default under stress. Most people fall into one of three: avoid (go quiet, change the subject), attack (raise the volume, list grievances), or overexplain (bury the point under justifications). Each feels like the safest move in the moment. None of them is clean.",
+            "Clarity under stress is a trained skill, not a personality trait. Write the template before the conversation. Say the observation first and stop talking. Let the silence work."
+          ],
+          "exercise": {
+            "title": "Hard Conversation Preparation",
+            "steps": [
+              "Name one conversation you've been avoiding, and how long you've avoided it.",
+              "Write the observable behavior or situation, without judgment.",
+              "Write the real impact on you, your team or the work.",
+              "Build your template: Observation, Impact, Standard, Future.",
+              "Name your default stress mode: avoid, attack or overexplain."
+            ]
+          },
+          "check": {
+            "kind": "oral",
+            "prompt": "Rehearse your template with a partner playing the other person. Partner flags any sentence that judges instead of observes."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Scott, S. (2002). Fierce Conversations. Viking.",
+        "Stone, D., Patton, B., & Heen, S. (1999). Difficult Conversations: How to Discuss What Matters Most. Viking.",
+        "AAPEX Module 12 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Influencing Thought",
+      "hook": "You don't argue with reality. You argue with interpretation.",
+      "objective": "Given a limiting belief, you will complete the Belief Audit and Framing Drill and write a calibrated, evidence-based version.",
+      "chapters": [
+        {
+          "title": "Same event, two realities",
+          "paragraphs": [
+            "Facts speak for themselves, we like to think. Bring the right facts and people will see it your way.",
+            "They rarely do. Two people go through the same event and walk away with two different realities, because what they argue about afterward isn't the event. It's the meaning each of them gave it. The arena is interpretation.",
+            "That works on you first. The beliefs you hold about yourself, your career and what you're capable of are interpretations too, and many of them were handed to you before you could question them."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Write one belief about yourself precisely, then list the evidence for it and the evidence against it."
+          }
+        },
+        {
+          "title": "How minds change",
+          "paragraphs": [
+            "Daniel Kahneman described two modes of thinking. System 1 is fast, automatic and always on. System 2 is slow, effortful and lazy: it mostly signs off on what System 1 already decided. Most belief change happens in System 1, through framing, stories and repetition, long before any careful argument arrives.",
+            "Robert Cialdini spent years studying what makes people say yes. His principles include reciprocity, commitment and consistency, social proof, authority, liking and scarcity. Each one works because it is usually a reasonable shortcut. Knowing them helps you persuade honestly and notice when someone is using them on you.",
+            "Framing can change everything. In 1962 Avis was the number-two rental car company and had been losing money for years. Its advertising agency put the weakness in the headline: \"We're only No. 2. We try harder.\" Within about a year the company was profitable. Same facts, different frame."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "Why did the Avis campaign work?",
+            "options": [
+              "Avis changed its prices",
+              "It reframed being second as a reason to choose them",
+              "It hid that Avis was second"
+            ],
+            "answer": 1,
+            "note": "The fact didn't change. The meaning did."
+          }
+        },
+        {
+          "title": "The steel man",
+          "paragraphs": [
+            "Before you try to change anyone's mind, understand the opposing view well enough to state it better than its own supporters can. That is steel-manning, the opposite of attacking a straw man.",
+            "John Stuart Mill put it plainly in 1859: \"He who knows only his own side of the case, knows little of that.\" The steel man protects you from being wrong, and when you are right, it makes your case land, because the other person can hear that you understood them."
+          ],
+          "exercise": {
+            "title": "The Belief Audit and Framing Drill",
+            "steps": [
+              "Name a core belief about yourself, your career or your potential. State it precisely.",
+              "List the evidence that supports it and the evidence that contradicts it.",
+              "Write a calibrated belief: accurate first, then useful.",
+              "Take a position you disagree with and argue it with full conviction.",
+              "Name one story you've accepted without ever questioning it. Question it now."
+            ]
+          },
+          "check": {
+            "kind": "oral",
+            "prompt": "Steel-man a view you disagree with for 60 seconds. Your partner judges whether a supporter of that view would sign off on it."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux.",
+        "Cialdini, R. B. (1984). Influence: The Psychology of Persuasion. William Morrow.",
+        "Mill, J. S. (1859). On Liberty, chapter 2.",
+        "Avis \"We try harder\" campaign, Doyle Dane Bernbach, 1962.",
+        "AAPEX Module 13 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 14,
+      "title": "Inner Circle",
+      "hook": "Not everyone in your life gets the same access. That isn't disloyalty. It's architecture.",
+      "objective": "Given the Inner Circle Audit, you will rate your five closest relationships and design one deliberate move.",
+      "chapters": [
+        {
+          "title": "Loyalty with discernment",
+          "paragraphs": [
+            "Loyalty means treating everyone the same, all the time. That sounds fair. In practice it means the person who drains you gets the same access as the person who makes you better.",
+            "Not everyone in your life deserves the same access. Loyalty without discernment is not a virtue; it's a vulnerability. Deciding who gets your time, your trust and your plans isn't disloyal. It's architecture.",
+            "Think in three rings. An inner circle of one to three people who know everything and hold you to your standard. Advisors: a few trusted people for specific parts of your life. And a wider network you treat well and share less with."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What is the inner circle for?",
+            "options": [
+              "Everyone you're friendly with",
+              "The one to three people who know you fully and hold you to your standard",
+              "Your professional contacts"
+            ],
+            "answer": 1,
+            "note": "Small on purpose. Access is earned."
+          }
+        },
+        {
+          "title": "You catch what's around you",
+          "paragraphs": [
+            "\"You are the average of the five people you spend the most time with\" is a saying, not a law. But there's research behind the spirit of it.",
+            "Nicholas Christakis and James Fowler followed thousands of people in a long-running health study and found that habits and moods clustered in social networks: people were more likely to gain weight, quit smoking or report happiness when their friends did. Other researchers have questioned how much of that is influence and how much is people choosing similar friends. Either way, your circle and your habits move together.",
+            "Anthropologist Robin Dunbar's research suggests people keep only about five people in their closest layer at any time. Those few slots matter more than any others. Choose them on purpose.",
+            "Don't chase people. Become someone worth being near. Recruitment chases. Gravity attracts."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "What standard does your inner circle hold you to right now? What standard should it?"
+          }
+        },
+        {
+          "title": "The audit",
+          "paragraphs": [
+            "Rate the five people you spend the most time with. Not as good or bad people, but as influences: do they raise your standard or lower it?",
+            "Then make one move. Deepen a relationship that raises you, or set a boundary with one that drains you. One deliberate move beats a dozen intentions."
+          ],
+          "exercise": {
+            "title": "The Inner Circle Audit",
+            "steps": [
+              "Name your five closest relationships.",
+              "Rate each one: does it raise or lower your standard?",
+              "Name the standard your circle holds you to now, and the one it should.",
+              "Design one move: deepen a high-value relationship or set a boundary with a draining one.",
+              "Write when you'll make the move, and the first sentence you'll say."
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your three rings drawn out, with the one move and its date."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Christakis, N. A., & Fowler, J. H. (2009). Connected. Little, Brown.",
+        "Cohen-Cole, E., & Fletcher, J. M. (2008). Detecting implausible social network effects in acne, height, and headaches. BMJ, 337, a2533.",
+        "Dunbar, R. I. M. (2010). How Many Friends Does One Person Need? Faber & Faber.",
+        "AAPEX Module 14 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 15,
+      "title": "Thinking on Paper",
+      "hook": "If you can't explain it simply, you don't understand it yet.",
+      "objective": "Given a real decision you're facing, you will write a one-page decision framework and set up a working PARA system.",
+      "chapters": [
+        {
+          "title": "Writing is thinking",
+          "paragraphs": [
+            "I understand it clearly, I just haven't written it down. Try writing it down. Most people find the clear picture breaks apart by the third sentence.",
+            "Writing isn't a record of thinking done somewhere else. It is the thinking. A sentence forces a choice that a vague feeling never has to make, and every gap in your understanding shows up as a sentence you can't finish.",
+            "The physicist Richard Feynman was known for testing his understanding by explaining an idea in plain words, as if to a student new to the subject. Where he had to reach for jargon, he went back and studied. Do the same: if you can't explain it to a twelve-year-old, you don't own it yet."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Explain one thing from your job in five plain sentences, as if to a twelve-year-old. Circle where you reached for jargon."
+          }
+        },
+        {
+          "title": "Clearing the desk",
+          "paragraphs": [
+            "Psychologist James Pennebaker found that people who wrote about what was weighing on them for fifteen to twenty minutes on a few days reported benefits that held up weeks later. Kitty Klein and Adriel Boals extended the work: students who did this kind of writing showed gains in working memory, the mental desk where you hold and handle information. Writing it down clears space.",
+            "Start with a brain dump. Five minutes, no filter, everything on your mind. Then circle what shows up more than once. Recurring items are open loops, and open loops are what fill the desk."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What did Klein and Boals find writing could improve?",
+            "options": [
+              "Typing speed",
+              "Working memory, your capacity to hold and handle information",
+              "Long-term memory of facts"
+            ],
+            "answer": 1,
+            "note": "Writing moves worries off the mental desk and frees space for work."
+          }
+        },
+        {
+          "title": "A system for what you think",
+          "paragraphs": [
+            "For decisions, use one page: Problem, Options, Criteria, Decision. Writing the criteria before you pick stops you from choosing first and justifying later.",
+            "For everything else, Tiago Forte's PARA method gives you four places to put things. Projects: work with a goal and a deadline. Areas: responsibilities you keep up with no end date, like fitness or finances. Resources: topics you're interested in. Archive: anything inactive. Organize by what you're using it for, not by what it's about.",
+            "Pick one writing practice and keep it this week: an after-action review, a daily decision log, or a place to capture ideas when they show up."
+          ],
+          "exercise": {
+            "title": "Feynman Compression and PARA Setup",
+            "steps": [
+              "Five-minute brain dump. Circle what recurs.",
+              "Pick one concept you think you understand. Explain it as if to a twelve-year-old.",
+              "Write a one-page decision for a real choice: Problem, Options, Criteria, Decision.",
+              "Set up PARA: list your Projects, Areas, Resources and what to Archive.",
+              "Commit to one writing practice this week."
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your one-page decision and your PARA list."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Pennebaker, J. W. (1997). Opening Up: The Healing Power of Expressing Emotions (rev. ed.). Guilford Press.",
+        "Klein, K., & Boals, A. (2001). Expressive writing can increase working memory capacity. Journal of Experimental Psychology: General, 130(3), 520–533.",
+        "Forte, T. (2022). Building a Second Brain. Atria Books.",
+        "AAPEX Module 15 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 16,
+      "title": "Pillars of Fitness",
+      "hook": "Energy is not motivational. It is biochemical.",
+      "objective": "Given the Physical Asset Audit, you will set a 90-day physical standard in performance terms and design a minimum training week.",
+      "chapters": [
+        {
+          "title": "The platform",
+          "paragraphs": [
+            "Push harder, want it more. Motivation helps on day one. By week six, the person who trained their biology outworks the person relying on willpower.",
+            "Everything else in this program runs on the body: the focus in Module 15, the presence in Module 09, the conversations in Module 12. Fitness here isn't a hobby. It's the platform."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Rate yourself 1 to 10 on strength, power, endurance and mobility. Which one have you been avoiding?"
+          }
+        },
+        {
+          "title": "Fitness you can measure",
+          "paragraphs": [
+            "Two markers stand out in long-term studies. Cardiorespiratory fitness: in a study of more than 120,000 adults who took treadmill tests at the Cleveland Clinic, higher fitness went with lower long-term mortality at every level, with no point where more fitness stopped helping. Strength: a study of about 140,000 adults across seventeen countries found that weaker grip strength predicted earlier death better than blood pressure did.",
+            "Both are trainable at almost any age. Physician Peter Attia's work popularized building them as the core of a long, capable life.",
+            "A complete system trains four things, not just the one you enjoy: strength, power, endurance and mobility. Then it protects the inputs: sleep, protein, water and recovery. Those aren't extras. They're where the training actually turns into capacity."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "Which two markers did the studies above link to a longer life?",
+            "options": [
+              "Body weight and flexibility",
+              "Cardiorespiratory fitness and muscular strength",
+              "Step count and resting heart rate"
+            ],
+            "answer": 1,
+            "note": "Both are trainable at almost any age."
+          }
+        },
+        {
+          "title": "The minimum training week",
+          "paragraphs": [
+            "Set your standard in performance terms, not looks: a run time, a lift, a ruck distance, a mobility test you can pass. Performance can be measured, and it improves the things you actually need the body for.",
+            "Then build the smallest week you will keep. Three sessions you finish beat six you skip."
+          ],
+          "exercise": {
+            "title": "The Physical Asset Audit",
+            "steps": [
+              "Rate each pillar 1 to 10: strength, power, endurance, mobility.",
+              "Name your biggest training liability and what it costs you outside the gym.",
+              "Design your minimum training week: how many sessions, which pillars, which non-negotiables.",
+              "Map your inputs: sleep average, protein, water, recovery.",
+              "Write your 90-day standard in performance terms."
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your 90-day standard and your minimum week, written on one card."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Mandsager, K., et al. (2018). Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing. JAMA Network Open, 1(6), e183605.",
+        "Leong, D. P., et al. (2015). Prognostic value of grip strength: findings from the Prospective Urban Rural Epidemiology (PURE) study. The Lancet, 386(9990), 266–273.",
+        "Attia, P. (2023). Outlive: The Science and Art of Longevity. Harmony.",
+        "AAPEX Module 16 deck, The Vantage by Langford (Drive, 2026)."
       ]
     },
     {
@@ -122,13 +1127,31 @@
             "Who are you? Not your rank. Not your role. Not your section. Not what you've been told you are. Who are you, authored by you, on purpose?",
             "You are not finding yourself. You are building yourself, one decision, one commitment, one repeated behavior at a time. Identity isn't a fixed essence waiting to be uncovered. It is a construction that never stops."
           ],
-          "list": ["Every choice is building material.", "Every repeated behavior is a structural element.", "Every belief you accept about yourself is a load-bearing wall."],
-          "after": ["That is why identity holds up better than goals or rules. Goals end and rules get broken, but an identity that is chosen and reinforced becomes the default you fall back to under pressure."],
-          "check": { "kind": "choice", "prompt": "Why does identity-based behavior outlast goal-based behavior?", "options": ["Identity is fixed at birth", "Goals end and rules break, while a reinforced identity becomes the default", "It takes less effort"], "answer": 1, "note": "Identity is built, not fixed." }
+          "list": [
+            "Every choice is building material.",
+            "Every repeated behavior is a structural element.",
+            "Every belief you accept about yourself is a load-bearing wall."
+          ],
+          "after": [
+            "That is why identity holds up better than goals or rules. Goals end and rules get broken, but an identity that is chosen and reinforced becomes the default you fall back to under pressure."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "Why does identity-based behavior outlast goal-based behavior?",
+            "options": [
+              "Identity is fixed at birth",
+              "Goals end and rules break, while a reinforced identity becomes the default",
+              "It takes less effort"
+            ],
+            "answer": 1,
+            "note": "Identity is built, not fixed."
+          }
         },
         {
           "title": "From awareness to authorship",
-          "paragraphs": ["A sense of self develops in stages, and most people stop before the one that holds."],
+          "paragraphs": [
+            "A sense of self develops in stages, and most people stop before the one that holds."
+          ],
           "list": [
             "Self-awareness: knowing your patterns, tendencies and reactions. Necessary, not enough.",
             "Self-definition: a stable sense of who you are that doesn't depend on approval. Where most people stop: stable, but never chosen.",
@@ -138,13 +1161,16 @@
             "Rank changes identity. A move changes identity. Separation changes identity, sometimes catastrophically, for people who never built a self underneath the job. Self-authorship is the level those changes can't take, because they never gave it to you.",
             "Psychologist James Marcia described identity by two things, exploration and commitment. Commitment without exploration he called foreclosure: an inherited identity, never examined. Exploration followed by deliberate commitment he called achievement. Dan McAdams' research on narrative identity found that people who tell their life as a coherent story, honest about difficulty and clear about meaning, tend to show greater wellbeing and act more in line with their values."
           ],
-          "check": { "kind": "sort", "prompt": "Below the Frost Line: sort the pieces of who you are. Above the line, what orders, separation, injury or loss could freeze, crack or take away. Below the line, what no pressure can move. Pressure can't move what's dug deep enough." }
+          "check": {
+            "kind": "sort",
+            "prompt": "Below the Frost Line: sort the pieces of who you are. Above the line, what orders, separation, injury or loss could freeze, crack or take away. Below the line, what no pressure can move. Pressure can't move what's dug deep enough."
+          }
         },
         {
           "title": "Sovereign character",
           "paragraphs": [
             "Character is what you do when no one is watching. Sovereign character means your private standard is higher than your public one. Every time you act differently in private than in public, you open a gap, and the gap compounds into eroded self-trust. It isn't harmless just because nobody sees it.",
-            "Frederick Douglass taught himself to read and write while enslaved, in a country where teaching enslaved people to read was widely banned precisely because literacy was a road to freedom. He then wrote his own account of his life, in his own words, in 1845. Writing that narrative wasn't incidental to his freedom: it was the act of authoring a self the world around him refused to grant. [NOLAN: sign-off — anchor adopted from the expert plan, not your source]"
+            "Frederick Douglass taught himself to read and write while enslaved, in a country where teaching enslaved people to read was widely banned precisely because literacy was a road to freedom. He then wrote his own account of his life, in his own words, in 1845. Writing that narrative wasn't incidental to his freedom: it was the act of authoring a self the world around him refused to grant."
           ],
           "exercise": {
             "title": "The Identity Declaration",
@@ -157,14 +1183,477 @@
             ],
             "note": "Steps 3 and 4 are never collected, reviewed or discussed."
           },
-          "check": { "kind": "artifact", "prompt": "Rebuild the building-materials frame as your own one-page blueprint: three materials you've laid, and one wall you're replacing." }
+          "check": {
+            "kind": "artifact",
+            "prompt": "Rebuild the building-materials frame as your own one-page blueprint: three materials you've laid, and one wall you're replacing."
+          }
         }
       ],
-      "closing_law": "You are not finding yourself. You are building yourself. Every choice is a building material. Every kept private standard is a load-bearing wall. [NOLAN: sign-off — voice; full version in the M17 deck]",
+      "closing_law": "You are not finding yourself. You are building yourself. Every choice is a building material. Every kept private standard is a load-bearing wall.",
       "sources": [
         "Marcia, J. E. (1966). Development and validation of ego-identity status. Journal of Personality and Social Psychology, 3(5), 551–558.",
         "McAdams, D. P., & McLean, K. C. (2013). Narrative identity. Current Directions in Psychological Science, 22(3), 233–238.",
         "Douglass, F. (1845). Narrative of the Life of Frederick Douglass, an American Slave, Written by Himself."
+      ]
+    },
+    {
+      "n": 18,
+      "title": "Life Path Projection",
+      "hook": "A life without architecture is not freedom. It is drift with better excuses.",
+      "objective": "Given the Life Path Architecture exercise, you will reverse-engineer a 10-year vision into one aligned step for the next 24 hours.",
+      "chapters": [
+        {
+          "title": "Freedom without architecture",
+          "paragraphs": [
+            "Keeping your options open feels like freedom. Over a few months it usually is. Over ten years it becomes drift: a series of reasonable short-term choices that add up to a life nobody chose.",
+            "Most people plan at too short a horizon to notice. They know what this week needs and maybe this year. Almost no one holds a five-year and a lifetime view at the same time, so nothing tells them when this year's choices are pulling against the life they want.",
+            "The fix is a stack: a lifetime direction, a 5-year picture, a 12-month plan, a 14-week focus and a 24-hour step, each one answering to the one above it."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "Why does a short planning horizon lead to drift?",
+            "options": [
+              "Short plans are always too ambitious",
+              "Nothing shows when near-term choices pull against long-term aims",
+              "Long plans are more motivating"
+            ],
+            "answer": 1,
+            "note": "Without the long view, every short-term choice looks reasonable on its own."
+          }
+        },
+        {
+          "title": "Wishing isn't planning",
+          "paragraphs": [
+            "Psychologist Gabriele Oettingen spent years testing positive thinking. Her finding surprised many: simply imagining a good future tended to sap the energy needed to reach it. What worked was mental contrasting, imagining the outcome and then naming the obstacle inside you that stands in the way.",
+            "She built it into a short method called WOOP: Wish, Outcome, Obstacle, Plan. Name the wish. Picture the best outcome. Find the main obstacle, usually a habit, a fear or a feeling, not a circumstance. Then make an if-then plan for the moment the obstacle shows up. In studies with students and adults, WOOP helped people follow through on goals more than positive imagery alone.",
+            "Use the vision to pick the direction. Use the obstacle to make it real."
+          ],
+          "check": {
+            "kind": "oral",
+            "prompt": "Run a WOOP out loud in under a minute for your 14-week focus. Partner listens for a real obstacle, not an excuse."
+          }
+        },
+        {
+          "title": "Begin at the destination",
+          "paragraphs": [
+            "Reverse engineering starts at the end and works backward. What has to be true in five years for the ten-year picture to be reachable at all? What has to be true in one year for the five-year one? Each step down gets more concrete, until you reach something you can do tomorrow.",
+            "The aim is not to arrive at a fixed point. Plans change; orders change. The aim is a trajectory that compounds in the right direction. Revisit the stack once a month and correct the course."
+          ],
+          "exercise": {
+            "title": "Life Path Architecture",
+            "steps": [
+              "Write your 10-year vision in each domain: career, relationships, physical, financial, spiritual.",
+              "What must be true in five years for the 10-year vision to be achievable?",
+              "What must be true in one year for the five-year trajectory to be on course?",
+              "What single 14-week focus moves the one-year goal forward most?",
+              "What is your 24-hour aligned step: the one action tomorrow that fits all of the above?"
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your finished stack, from 10 years down to tomorrow, with one obstacle and its if-then plan."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Oettingen, G. (2014). Rethinking Positive Thinking: Inside the New Science of Motivation. Current.",
+        "Oettingen, G. (2012). Future thought and behaviour change. European Review of Social Psychology, 23(1), 1–63.",
+        "Duckworth, A. L., Grant, H., Loew, B., Oettingen, G., & Gollwitzer, P. M. (2011). Self-regulation strategies improve self-discipline in adolescents. Educational Psychology, 31(1), 17–26.",
+        "AAPEX Module 18 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 19,
+      "title": "Cross-Domain Integration",
+      "hook": "The specialist survives. The polymath thrives.",
+      "objective": "Given the Polymath Inventory, you will map your main field against five outside fields and name one cross-domain opportunity.",
+      "chapters": [
+        {
+          "title": "Depth and breadth",
+          "paragraphs": [
+            "Going deep in one lane is the only path to mastery, the saying goes, and breadth is a distraction. Depth matters. But many of history's most consequential minds worked across fields. Benjamin Franklin printed, wrote, ran a postal system, studied electricity and negotiated treaties. Leonardo da Vinci painted, dissected and designed machines.",
+            "The working model is T-shaped: one deep vertical bar of real expertise, and a broad horizontal bar of working knowledge across many fields. The vertical gives you credibility. The horizontal gives you ideas nobody else in your field has."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "In a T-shaped profile, what does the horizontal bar give you?",
+            "options": [
+              "Credibility in your field",
+              "Ideas from other fields that your peers don't have",
+              "A reason to avoid going deep"
+            ],
+            "answer": 1,
+            "note": "Depth earns trust. Breadth brings what's new."
+          }
+        },
+        {
+          "title": "Brokers win",
+          "paragraphs": [
+            "Sociologist Ronald Burt studied managers in a large electronics company. Those whose networks bridged groups that didn't otherwise talk to each other were more likely to have their ideas judged valuable by senior leaders. He called the gaps between groups structural holes. People who span them see combinations others can't.",
+            "A related finding comes from scientists. Robert Root-Bernstein and colleagues found that Nobel laureates in science were far more likely than typical scientists to have serious arts or crafts hobbies. Breadth didn't distract them; it fed the work.",
+            "Breadth doesn't happen by accident. It needs a standing habit of curiosity: what you read, listen to and study on a regular basis, chosen on purpose."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Name one idea from outside your field that once helped you solve a problem inside it."
+          }
+        },
+        {
+          "title": "Synthesis",
+          "paragraphs": [
+            "Integration is the step most people skip. They collect interests and never let them meet. The skill is asking, on purpose: what would someone from that other field do with this problem?",
+            "Start small. One problem, one outside field, one experiment this month."
+          ],
+          "exercise": {
+            "title": "The Polymath Inventory",
+            "steps": [
+              "What is your main field of deep expertise, your vertical bar?",
+              "Name five fields outside it that genuinely interest you.",
+              "Where have you already seen an idea from one field solve a problem in another?",
+              "Design your learning plan: what you read, listen to and study on a recurring basis.",
+              "Identify one cross-domain opportunity: a problem in your life or work that another field could solve."
+            ]
+          },
+          "check": {
+            "kind": "oral",
+            "prompt": "Pitch your cross-domain idea to a partner in 60 seconds: the problem, the outside field, the first experiment."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Burt, R. S. (2004). Structural holes and good ideas. American Journal of Sociology, 110(2), 349–399.",
+        "Root-Bernstein, R., et al. (2008). Arts foster scientific success: Avocations of Nobel, National Academy, Royal Society, and Sigma Xi members. Journal of Psychology of Science and Technology, 1(2), 51–63.",
+        "Isaacson, W. (2003). Benjamin Franklin: An American Life. Simon & Schuster.",
+        "AAPEX Module 19 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 20,
+      "title": "Leading Conversation",
+      "hook": "Leadership is not a title. It is demonstrated in conversation.",
+      "objective": "Given the Leadership Conversation Design exercise, you will name one standard that isn't being held and design your own leadership conversation protocol.",
+      "chapters": [
+        {
+          "title": "Would they follow if they didn't have to?",
+          "paragraphs": [
+            "Leadership is usually described as a position: the title, the rank on the chart, the signature block. Position gets compliance. It doesn't get much more.",
+            "The real test is voluntary followership. Would the people around you follow you if they didn't have to? That kind of following is earned in conversations: how you speak to people when they've failed, how you speak about them when they aren't there, and what you expect of them before they've proven anything."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Name one person who would follow you if they didn't have to. What did you do to earn that?"
+          }
+        },
+        {
+          "title": "Expectation shapes outcome",
+          "paragraphs": [
+            "In the 1960s Robert Rosenthal and Lenore Jacobson told teachers that certain students were about to bloom. The students had been picked at random. By the end of the year, many of the named students had gained more than their classmates. The teachers' expectations had leaked into how they taught.",
+            "The effect has a military chapter. Dov Eden and colleagues ran field studies in Israel Defense Forces training: when instructors were told certain trainees had high potential, those trainees performed better on tests and skills, even though they'd been chosen at random.",
+            "The honest caveat: later reviews found these effects are real but usually modest, and strongest where the leader knows the person least. That is the practical lesson. The people you have quietly written off are the ones your expectations affect most."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "Where do a leader's expectations tend to have the strongest effect?",
+            "options": [
+              "On people the leader knows best",
+              "On people the leader knows least or has written off",
+              "Only on new recruits"
+            ],
+            "answer": 1,
+            "note": "Where there's little else to go on, expectation fills the gap."
+          }
+        },
+        {
+          "title": "Standards, held",
+          "paragraphs": [
+            "A standard that is stated but not enforced is worse than no standard at all. It teaches everyone that the words don't mean anything, including your next ones.",
+            "Holding a standard is a conversation, not a memo. Use the template from Module 12: observation, impact, standard, future. Belief and standards aren't opposites. Holding someone to a high standard is one of the clearest ways to tell them you believe they can reach it."
+          ],
+          "exercise": {
+            "title": "Leadership Conversation Design",
+            "steps": [
+              "Think of someone you lead or influence. Have you quietly lowered your expectation of them?",
+              "Write what you would say if you committed to expressing real belief in what they can do.",
+              "Name one standard in your environment that's stated but not held. What would holding it look like?",
+              "Design your protocol: how you open a leadership conversation and how you close it.",
+              "Describe what voluntary followership looks like for you."
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your leadership conversation protocol: opening line, the standard you'll hold, closing line."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Rosenthal, R., & Jacobson, L. (1968). Pygmalion in the Classroom. Holt, Rinehart & Winston.",
+        "Eden, D., & Shani, A. B. (1982). Pygmalion goes to boot camp: Expectancy, leadership, and trainee performance. Journal of Applied Psychology, 67(2), 194–199.",
+        "Jussim, L., & Harber, K. D. (2005). Teacher expectations and self-fulfilling prophecies. Personality and Social Psychology Review, 9(2), 131–155.",
+        "AAPEX Module 20 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 21,
+      "title": "Original Thinking",
+      "hook": "Most people consume ideas. The polymath produces them.",
+      "objective": "Given the Framework Builder, you will build one original framework: Definition, Mechanism, Example, Application, Failure Mode.",
+      "chapters": [
+        {
+          "title": "Consumer or producer",
+          "paragraphs": [
+            "I understand plenty of ideas, I just haven't written them up. Most people say something like this, and most of them would find, if they tried, that they can't.",
+            "If you can't build the framework, you don't own the concept. You've borrowed it. Consuming ideas piles up information. Producing them turns knowledge into something you and others can use again.",
+            "Thought leadership isn't posting opinions. It is building structured, reusable ways of thinking about a problem that other people can pick up and apply without you in the room."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What shows you actually own a concept?",
+            "options": [
+              "You can recognize it when you see it",
+              "You can build it into a framework someone else can use",
+              "You've read several books about it"
+            ],
+            "answer": 1,
+            "note": "Recognition is consumption. Construction is ownership."
+          }
+        },
+        {
+          "title": "Creativity is a process",
+          "paragraphs": [
+            "Teresa Amabile at Harvard Business School studied creativity at work for decades. Her model has three parts: expertise in the field, creative-thinking skills, and motivation that comes from the work itself. All three can be developed. Originality is not a gift handed to a few; it is a practice.",
+            "Her research also found that outside pressure and surveillance tend to dampen original work, while interest and a sense of progress feed it. Protect a little time where you're working on an idea because it interests you, not because it's due."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Which of Amabile's three parts is your weakest right now, and what would build it?"
+          }
+        },
+        {
+          "title": "Building a framework",
+          "paragraphs": [
+            "A usable framework has five parts. Definition: what it is, in one sentence. Mechanism: why it works. Example: one real case. Application: how someone else uses it. Failure mode: where it breaks.",
+            "Most first drafts collapse at the mechanism or the failure mode. That is the point of the exercise. Where your explanation breaks is exactly where your understanding is thin.",
+            "Then make it last. Advice given once is gone. A framework written down, a short course, an article: these are assets built once and used again."
+          ],
+          "exercise": {
+            "title": "The Framework Builder",
+            "steps": [
+              "Choose one idea you've developed during AAPEX. Name it.",
+              "Build it out: Definition, Mechanism, Example, Application, Failure Mode.",
+              "Mark where your explanation breaks down.",
+              "Name one insight from this program you haven't heard anyone else say.",
+              "Design one asset you'll create in the next 30 days: a framework, a short course or a written piece."
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your framework, all five parts, ready for someone else to use."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Amabile, T. M. (1983). The social psychology of creativity: A componential conceptualization. Journal of Personality and Social Psychology, 45(2), 357–376.",
+        "Amabile, T. M. (1998). How to kill creativity. Harvard Business Review, 76(5), 76–87.",
+        "AAPEX Module 21 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 22,
+      "title": "Community Cultivation",
+      "hook": "You are not the summit. You are the environment.",
+      "objective": "Given the Community Architecture Design, you will build a 90-day plan for what you'll contribute to a community.",
+      "chapters": [
+        {
+          "title": "Beyond the individual",
+          "paragraphs": [
+            "Phase one built the individual. Phase two built the system. Phase three asks what you build for other people.",
+            "Personal excellence is not the whole game. The most capable people end up shaping the environment others live in: a section, a gym, a church, a town. You are not the summit. You are the environment."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Which community you belong to holds the highest standard and has the best influence on you? What makes it that way?"
+          }
+        },
+        {
+          "title": "Social capital compounds",
+          "paragraphs": [
+            "Political scientist Robert Putnam spent years measuring the decline of American civic life: bowling leagues, clubs, congregations and neighborhood groups that thinned out over decades. He called what was lost social capital, the trust and give-and-take between people that lets a community get things done.",
+            "His research and the work it inspired found that places with more of it tended to do better on many measures, from schools to safety to how people say their lives are going. Trust is infrastructure.",
+            "Strong communities aren't built on proximity or shared interests alone. They're built on shared standards that someone deliberately keeps up. That someone could be you."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "In Putnam's sense, what is social capital?",
+            "options": [
+              "The money a community has",
+              "The trust and reciprocal ties that let people act together",
+              "The number of people in a group"
+            ],
+            "answer": 1,
+            "note": "It's the connections, not the bank balance."
+          }
+        },
+        {
+          "title": "Contribute before you extract",
+          "paragraphs": [
+            "The fastest way to ruin a community is to join it to take something. The way to build one is consistent, visible contribution, long before you ask for anything back.",
+            "Decide what you'll give, how often, and to whom. Small and steady beats big and rare. A weekly run that always happens builds more than an event that happens once."
+          ],
+          "exercise": {
+            "title": "Community Architecture Design",
+            "steps": [
+              "What community do you belong to with the highest standards and the best influence on you?",
+              "What community should exist in your team, town or field that doesn't yet?",
+              "What shared language, standards and mission would define it?",
+              "What could you contribute consistently before taking anything from it?",
+              "Design your 90-day contribution plan: what you give, and how often."
+            ]
+          },
+          "check": {
+            "kind": "artifact",
+            "prompt": "Your 90-day plan, with the first contribution on the calendar this week."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Putnam, R. D. (2000). Bowling Alone: The Collapse and Revival of American Community. Simon & Schuster.",
+        "AAPEX Module 22 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 23,
+      "title": "Intentional Authoring",
+      "hook": "Every life is a story. Most people are characters in stories written by others.",
+      "objective": "Given the Life Philosophy Builder, you will draft your personal philosophy in five sentences or fewer.",
+      "chapters": [
+        {
+          "title": "Who's writing yours?",
+          "paragraphs": [
+            "My philosophy is whatever feels right in the moment. That's a common answer, and it means someone else is writing the story: parents, culture, the algorithm, the last strong voice in the room.",
+            "Every life is a story. The question is whether you're the author or a character. Authoring doesn't mean controlling what happens. It means deciding what it means and what you'll do next."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Write your definition of a successful life in your own words, not your culture's."
+          }
+        },
+        {
+          "title": "The stories we tell",
+          "paragraphs": [
+            "Psychologist Dan McAdams has studied life stories for decades. His research treats identity partly as a narrative: the story you build to explain how you became who you are. It shapes what you notice, what you attempt and what you're willing to endure.",
+            "One pattern stood out in his work. People who told their hardest experiences as redemption stories, a bad event that led to something good, learning or growth, tended to report more meaning and more satisfaction with their lives than people whose stories ran the other way, from good to ruined.",
+            "The event doesn't change. The meaning you make of it does, and the meaning is yours to write."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "In McAdams' research, what kind of story went with greater well-being?",
+            "options": [
+              "Stories with no hardship in them",
+              "Redemption stories: hardship that leads to growth or something good",
+              "Stories told by people who had the most success"
+            ],
+            "answer": 1,
+            "note": "It's not the absence of hardship. It's what the story does with it."
+          }
+        },
+        {
+          "title": "Five sentences",
+          "paragraphs": [
+            "A life philosophy is not a motivational quote. It's a short set of principles precise enough to guide a real decision under pressure. If it can't tell you what to do when two good things conflict, it isn't done.",
+            "Keep it short. Five sentences or fewer forces you to choose what actually matters. Legacy isn't an accident; it's thousands of authored choices compounding over decades. The philosophy is where those choices start."
+          ],
+          "exercise": {
+            "title": "The Life Philosophy Builder",
+            "steps": [
+              "Define a successful life in your own words.",
+              "Name your non-negotiables: the principles you won't break, whatever the pressure.",
+              "What hardship are you willing to endure for your vision? What won't you endure?",
+              "Write your personal philosophy in five sentences or fewer.",
+              "What do you want to be remembered for: not what you did, but who you were?"
+            ]
+          },
+          "check": {
+            "kind": "oral",
+            "prompt": "Read your five sentences aloud to a partner. They name one real decision it would settle."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "McAdams, D. P. (2006). The Redemptive Self: Stories Americans Live By. Oxford University Press.",
+        "McAdams, D. P., Reynolds, J., Lewis, M., Patten, A. H., & Bowman, P. J. (2001). When bad things turn good and good things turn bad. Personality and Social Psychology Bulletin, 27(4), 474–485.",
+        "AAPEX Module 23 deck, The Vantage by Langford (Drive, 2026)."
+      ]
+    },
+    {
+      "n": 24,
+      "title": "Physical Asset",
+      "hook": "Your body is a statement. Make it a true one.",
+      "objective": "Given the Physical Asset Declaration, you will set your physical standard in performance terms and a 90-day training priority, closing the program.",
+      "chapters": [
+        {
+          "title": "Not just the vehicle",
+          "paragraphs": [
+            "The body is just the vehicle; the real work happens in the mind. Twenty-three modules in, you know better. Gratitude, reframing, hard conversations and authorship all ran on a body that slept, moved and recovered, or didn't.",
+            "Posture, build, movement and presence are read before you say a word. They're also read by you. The way you carry yourself is a message to yourself first about the standard you actually hold."
+          ],
+          "check": {
+            "kind": "written",
+            "prompt": "Does your physical condition right now match the identity you declared in Module 17? Where does it, and where doesn't it?"
+          }
+        },
+        {
+          "title": "Posture talks back",
+          "paragraphs": [
+            "In a study at the University of Auckland, people were asked to sit either upright or slumped while they prepared and gave a stressful speech. Those sitting upright reported higher self-esteem, better mood and less fear, and used more positive words in their speeches.",
+            "Keep the claim honest. As Module 09 noted, the idea that a two-minute pose changes your hormones didn't hold up. What holds up is smaller and still useful: how you hold your body shifts how you feel and how you handle pressure.",
+            "Structure matters too. Muscle and functional strength aren't vanity. They're the physical base the rest depends on, and they decline without training."
+          ],
+          "check": {
+            "kind": "choice",
+            "prompt": "What did the upright-posture study find?",
+            "options": [
+              "Posture changed participants' hormone levels",
+              "Sitting upright went with better mood and less fear under stress",
+              "Posture made no difference"
+            ],
+            "answer": 1,
+            "note": "A modest, useful effect, and no hormone claim."
+          }
+        },
+        {
+          "title": "The declaration",
+          "paragraphs": [
+            "This is the last module. Close it the way the program started: by deciding, in writing, what you'll do next.",
+            "Write a Physical Asset Declaration. Not a goal weight. A statement of what your body will be able to do and what it will say about your discipline, with a 90-day training priority that makes it real. Then look back across all twenty-four modules. Name what changed most, and what still needs work. Carry both forward."
+          ],
+          "exercise": {
+            "title": "The Physical Asset Declaration",
+            "steps": [
+              "Rate your current physical presence 1 to 10.",
+              "What does your physical standard need to be to match the identity you declared in Module 17?",
+              "Design your 90-day training priority: which pillars, which non-negotiables.",
+              "Name one visible discipline you'll begin this week.",
+              "Write your Physical Asset Declaration.",
+              "Across all 24 modules: what changed most, and what still needs work?"
+            ]
+          },
+          "check": {
+            "kind": "oral",
+            "prompt": "Read your declaration to the cohort. Then say the one thing from the program you'll carry into the next 30 days."
+          }
+        }
+      ],
+      "closing_law": "[NOLAN: closing law]",
+      "sources": [
+        "Nair, S., Sagar, M., Sollers, J., Consedine, N., & Broadbent, E. (2015). Do slumped and upright postures affect stress responses? A randomized trial. Health Psychology, 34(6), 632–641.",
+        "Ranehill, E., et al. (2015). Assessing the robustness of power posing. Psychological Science, 26(5), 653–656.",
+        "AAPEX Module 24 deck, The Vantage by Langford (Drive, 2026)."
       ]
     }
   ]
