@@ -1,169 +1,189 @@
 import Link from "next/link";
-import { Nocturnes } from "@/components/Nocturnes";
-import { ArtOfTheProgram } from "@/components/survey/ArtOfTheProgram";
-import { ClaimsLadder } from "@/components/survey/ClaimsLadder";
-import { Independents } from "@/components/survey/Independents";
+import lineupsJson from "@/content/aapex/lineups.json";
+import { currentCohort } from "@/lib/content";
+import { Mark } from "@/components/Nav";
+
+export const dynamic = "force-dynamic";
 
 const P = "/images/paintings/";
+const C = "/images/covers/";
+const COVERS = ["IDENTITY", "VALUES", "CHARACTER", "EVOLUTION", "CRAFT"];
+const LINEUPS = (lineupsJson as { lineups: { n: number; name: string }[] }).lineups.slice(0, 3);
+const mono = "mono text-[13px] tracking-[.12em] m-0";
+const fmt = (d: string | null | undefined) => (d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" }).toUpperCase() : null);
 
-export default function Home() {
+export default async function Home() {
+  const cohort = await currentCohort();
+  const starts = fmt(cohort?.starts_on);
   return (
-    <>
-      <section className="relative flex flex-col overflow-hidden h-[100svh] min-h-[560px] md:h-auto md:min-h-[920px]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="hero-img absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: "center 40%" }}
-          src={P + "ridge-first-light.jpg"}
-          alt="Oil painting of a lone figure seated on a ridge, watching first light break over the valley"
-          fetchPriority="high"
-        />
-        <div className="scrim" />
-        <div className="hero-copy wrap relative mt-auto pb-14 md:pb-28">
-          <p className="eyebrow">The Vantage by Langford</p>
-          <h1 className="display mt-5 md:mt-7">Author the life you were built for.</h1>
-          <p className="body mt-5 md:mt-7 max-w-[34rem] text-[16px] md:text-[18px]" style={{ color: "var(--color-text)" }}>
-            Programs for people in transition who intend to build.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-5 mt-8 md:mt-12">
-            <Link className="btn-gold" href="/begin?next=/programs/aapex/1">
-              Begin with the free module
-            </Link>
-            <a href="#art" className="text-[15px] tracking-[.04em] underline-offset-[6px]" style={{ color: "var(--color-text)" }}>
-              How a program works
-            </a>
-            <Link href="/cohort/join" className="text-[15px] tracking-[.04em] underline-offset-[6px]" style={{ color: "var(--color-text)" }}>
-              Join your cohort
-            </Link>
+    <div style={{ color: "#1F2A3A" }}>
+      {/* Sheet 01: hero */}
+      <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-14 md:pt-[88px] pb-24">
+        <div className="grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-16 items-center">
+          <div className="flex flex-col gap-7">
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 01 · GREAT FALLS, MT</p>
+            <h1 className="m-0 font-medium text-[clamp(52px,7vw,88px)] leading-[.98] tracking-[-.01em]">Capable Without Certainty.</h1>
+            <p className="m-0 text-[22px] md:text-[24px] leading-[1.45] max-w-[34ch]" style={{ color: "#3A3A38" }}>
+              Rewrite the defaults you were handed. Programs built as the modern book: read it, practise it, record it, prove it.
+            </p>
+            <div className="flex gap-4 flex-wrap pt-2">
+              <Link className="btn-gold" href="/begin?next=/programs/aapex/1">Begin with the free module</Link>
+              <Link className="btn-line" href="#cohort">Join your cohort</Link>
+            </div>
+          </div>
+          <div className="plate">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={P + "mountain-path-golden-peaks.jpg"} alt="Oil painting: a mountain path winding toward golden peaks" style={{ aspectRatio: "13 / 10" }} fetchPriority="high" />
+            <div className="plate-caption" style={{ borderTop: "1px solid #1F2A3A", paddingTop: 10 }}><span>WHERE YOU STAND</span><span>WHERE YOU&apos;RE GOING</span></div>
           </div>
         </div>
       </section>
 
-      <section className="section wrap max-w-[980px] text-center">
-        <p className="quote m-0 text-[clamp(30px,4vw,52px)] leading-[1.25]">Turbulence takes away structure. Structure gives back direction.</p>
-        <p className="body mx-auto mt-10 max-w-[34rem]">
-          Programs for people in transition who intend to build. Each one is measured, personal, and leaves you a record that&apos;s yours to keep.
-        </p>
-      </section>
-
-      <ArtOfTheProgram />
-
-      <section aria-labelledby="library-h" className="section wrap">
-        <Link href="/programs" className="no-underline block rule-top border-b border-[var(--color-rule)] py-12 md:py-16" style={{ color: "var(--color-text)" }}>
-          <p className="eyebrow">The Program Library</p>
-          <span id="library-h" className="display block mt-5 text-[clamp(40px,6vw,84px)]">Enter the Program Library →</span>
-          <span className="body block mt-5 max-w-[34rem] text-[16px]">AAPEX is the keystone. More programs are on the shelf, and more are coming.</span>
+      {/* Program Library entry */}
+      <section aria-label="Program library" className="mx-auto max-w-[1280px] px-5 md:px-10">
+        <Link href="/programs" className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-8 items-center no-underline p-7 md:p-9" style={{ background: "#1F2A3A", color: "#F2EEE3", border: "1.5px solid #1F2A3A", boxShadow: "8px 8px 0 #C8A97E" }}>
+          <span className="flex flex-col gap-3.5 min-w-0">
+            <span className={mono} style={{ color: "#C8A97E" }}>THE PROGRAM LIBRARY</span>
+            <span className="label font-bold text-[clamp(36px,5vw,56px)] leading-none tracking-[.05em]">Enter the Program Library</span>
+            <span className="text-[21px] leading-[1.45]" style={{ color: "#D9D3C2" }}>Start with AAPEX, the keystone. Then keep going: Identity, Values, Character and the rest of the circuit.</span>
+            <span className="flex gap-2 flex-wrap">
+              {COVERS.map((c) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={c} src={`${C}${c}.png`} alt="" className="w-[120px] object-cover" style={{ aspectRatio: "16 / 9", outline: "1px solid #A8842C", outlineOffset: -3 }} />
+              ))}
+              <span className="w-[120px] flex items-center justify-center mono text-[12px]" style={{ aspectRatio: "16 / 9", border: "1px dashed #6A7A90", color: "#C8A97E" }}>+ MORE</span>
+            </span>
+          </span>
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" className="hidden md:block"><circle cx="32" cy="32" r="30" fill="none" stroke="#C8A97E" strokeWidth="1.5" /><path d="M20 32 H44 M35 23 L44 32 L35 41" fill="none" stroke="#F2EEE3" strokeWidth="2.4" /></svg>
         </Link>
       </section>
 
-      <section aria-labelledby="aapex-h" className="wrap pb-[var(--section)] grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-        <div className="frame aspect-[4/5]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={P + "mountain-path-golden-peaks.jpg"} alt="Oil painting of a mountain path climbing toward golden peaks" loading="lazy" />
-        </div>
-        <div>
-          <p className="eyebrow">The keystone program</p>
-          <h2 id="aapex-h" className="display mt-5">AAPEX</h2>
-          <p className="quote mt-6 mb-0 text-[clamp(22px,2.4vw,30px)] leading-snug">Pressure can&apos;t move what&apos;s dug deep enough.</p>
-          <p className="body mt-6 max-w-[32rem]">Twenty-four modules in three phases: Reflect, Reveal, Resolve. Every module teaches one principle, tests it in a scenario, and leaves an entry in your Almanac.</p>
-          <dl className="mt-8 m-0">
-            {[
-              ["Free", "Module one, whole, for anyone."],
-              ["Free in full", "For serving members and veterans, verified."],
-              ["In a cohort", "Live, with Launchpad in the room."],
-            ].map(([t, d]) => (
-              <div key={t} className="rule-top py-4 flex flex-wrap justify-between gap-4">
-                <dt className="title text-[22px] m-0">{t}</dt>
-                <dd className="body m-0 text-[16px]">{d}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-5 mt-10">
-            <Link className="btn-gold" href="/programs/aapex">See AAPEX</Link>
-            <Link href="/military">Serving or a veteran? It&apos;s free.</Link>
+      {/* Sheet 02: the keystone */}
+      <section id="keystone" aria-labelledby="aapex-h" className="mx-auto max-w-[1280px] px-5 md:px-10 pt-[72px] pb-24 md:pb-[104px]">
+        <div className="grid md:grid-cols-[1fr_1.1fr] gap-12 md:gap-16 items-center">
+          <div className="plate">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={P + "figure-doorway-golden-light.jpg"} alt="Oil painting: a figure in a doorway of golden light" style={{ aspectRatio: "4 / 3" }} loading="lazy" />
+            <div className="plate-caption"><span>THE DOORWAY</span><span>24 MODULES · 3 PHASES</span></div>
           </div>
-        </div>
-      </section>
-
-      <ClaimsLadder />
-
-      <section aria-labelledby="ways" className="section wrap">
-        <h2 id="ways" className="h2 text-center">Three ways in</h2>
-        <div className="grid mt-14 md:mt-[88px] rule-top" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))" }}>
-          {[
-            { href: "/begin?next=/programs/aapex/1", eyebrow: "Begin", price: "Free", unit: "", line: "The first module, whole.", gold: false },
-            { href: "/join", eyebrow: "The Library", price: "$29", unit: "a month", line: "Every program, your guide, your Almanac.", gold: true },
-            { href: "/cohort", eyebrow: "The Cohort", price: "$1,200", unit: "", line: "Ten weeks, live, twenty seats.", gold: false },
-          ].map((w, i) => (
-            <Link
-              key={w.eyebrow}
-              href={w.href}
-              className={`no-underline px-6 md:px-10 py-12 border-b border-[var(--color-rule)] ${i > 0 ? "md:border-l" : ""}`}
-              style={{ color: "var(--color-text)" }}
-            >
-              <p className={`eyebrow ${w.gold ? "" : "eyebrow-dim"}`}>{w.eyebrow}</p>
-              <p className="title mt-5 mb-0 text-[40px] font-light">
-                {w.price} {w.unit && <span className="text-[20px]" style={{ color: "var(--color-muted)" }}>{w.unit}</span>}
-              </p>
-              <p className="body mt-3 mb-0 text-[16px]">{w.line}</p>
-            </Link>
-          ))}
-        </div>
-        <p className="mt-12 text-center text-[15px]" style={{ color: "var(--color-dim)" }}>
-          The inner circle is by invitation. Organizations, <Link href="/organizations">see licensing</Link>.
-        </p>
-      </section>
-
-      <section aria-labelledby="cohort-h" className="wrap pb-[var(--section)]">
-        <div className="rule-top pt-10 grid md:grid-cols-[1fr_minmax(0,420px)] gap-10 items-end">
-          <div>
-            <p className="eyebrow">Already in a cohort</p>
-            <h2 id="cohort-h" className="h2-sm mt-4">Join your cohort.</h2>
-            <p className="body mt-4 mb-0 max-w-[30rem] text-[16px]">Enter the code your facilitator gave you. It opens your cohort with everything you&apos;ve saved.</p>
-          </div>
-          <form method="get" action="/cohort/join" className="flex flex-wrap items-end gap-5">
-            <div className="field flex-[1_1_200px]">
-              <label htmlFor="cohort-code">Cohort code</label>
-              <input id="cohort-code" name="code" autoCapitalize="characters" autoComplete="off" spellCheck={false} required style={{ letterSpacing: ".2em" }} />
-            </div>
-            <button className="btn-line" type="submit">Go</button>
-          </form>
-        </div>
-      </section>
-
-      <Nocturnes />
-
-      <section aria-label="From the founder" className="relative min-h-[640px] md:min-h-[760px] flex items-center overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={P + "crag-misted-valley-aqueduct.jpg"} alt="A figure resting on a crag above a misted valley crossed by an aqueduct" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(13,11,8,.35) 0%, rgba(13,11,8,.88) 70%)" }} />
-        <div className="wrap relative py-28 flex justify-end">
-          <figure className="m-0 max-w-[520px]">
-            <blockquote className="quote m-0 text-[clamp(28px,3.2vw,38px)] leading-[1.3]">
-              Twice, turbulence took my structure and I drifted. Twice, structure gave me back my direction. Every program here is the system I needed and didn&apos;t have.
-            </blockquote>
-            <figcaption className="eyebrow mt-8">Nolan Langford · Founder</figcaption>
-            <p className="mt-4 mb-0 text-[13px] tracking-[.04em]" style={{ color: "var(--color-muted)" }}>
-              Master Resilience Trainer · Resiliency instructor · Builder of 27 programs.
+          <div className="flex flex-col gap-5">
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 02 · THE KEYSTONE</p>
+            <h2 id="aapex-h" className="m-0 font-medium text-[clamp(44px,5.5vw,64px)] leading-[1.02]">AAPEX. The keystone program.</h2>
+            <p className="m-0 text-[22px] leading-[1.5]" style={{ color: "#3A3A38" }}>
+              Every Vantage program rests on it. The full program runs self-paced in the app: 24 modules across three phases (Reflect, Reveal, Resolve), GENE reading the reasoning behind your answers, and the Almanac keeping your record.
             </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2" style={{ border: "1px solid #1F2A3A" }}>
+              <div className="p-5 flex flex-col gap-1.5" style={{ background: "#0B2E1F", color: "#F2EEE3" }}>
+                <span className="label text-[20px]">Service members &amp; veterans</span>
+                <span className="text-[30px] leading-[1.1]">Free. The full program.</span>
+                <span className="mono text-[12px]" style={{ color: "#C8A97E" }}>SERVICE VERIFIED AT SIGN-UP</span>
+              </div>
+              <div className="p-5 flex flex-col gap-1.5">
+                <span className="label text-[20px]">Everyone else</span>
+                <span className="text-[30px] leading-[1.1] bracket">[NOLAN: price]</span>
+                <span className="mono text-[12px]" style={{ color: "#3A3A38" }}>SAME PROGRAM, SAME RECORD</span>
+              </div>
+            </div>
+            <div className="flex gap-4 flex-wrap">
+              <Link className="btn-gold" href="/programs/aapex">Start AAPEX</Link>
+              <Link className="btn-line" href="/military">Serving or a veteran? Verify</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sheet 03: the Independents */}
+      <section className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px]">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-[72px] items-start">
+          <div className="flex flex-col gap-4">
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 03 · WHO THIS IS FOR</p>
+            <h2 className="m-0 font-medium text-[clamp(44px,5vw,60px)] leading-[1.04]">The Independents.</h2>
+            <p className="m-0 italic text-[30px] leading-[1.2]" style={{ color: "#6B1E2A" }}>For the independent souls.</p>
+            <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#3A3A38" }}>You think for yourself, you&apos;ve read widely, and you don&apos;t quite fit anywhere. The Vantage gives you the fundamentals, then trains you to find your own variables.</p>
+          </div>
+          <figure className="m-0 pt-6 flex flex-col gap-3.5" style={{ borderTop: "2px solid #6B1E2A" }}>
+            <blockquote className="m-0 italic text-[26px] md:text-[28px] leading-[1.4]">&ldquo;If I am not for myself, who will be for me? If I am only for myself, what am I? And if not now, when?&rdquo;</blockquote>
+            <figcaption className="mono text-[13px]" style={{ color: "#3A3A38" }}>HILLEL THE ELDER · PIRKEI AVOT 1:14</figcaption>
           </figure>
         </div>
       </section>
 
-      <section aria-labelledby="proof" className="section wrap">
-        <h2 id="proof" className="eyebrow eyebrow-dim">From the people in it</h2>
-        <ul className="grid gap-8 mt-10 p-0 list-none" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))" }}>
-          {[1, 2, 3].map((n) => (
-            <li key={n} className="rule-top pt-8">
-              <p className="quote m-0 text-[24px] leading-snug">
-                <span className="bracket">[TESTIMONIAL — PENDING MARCH 2027 COHORT]</span>
-              </p>
-            </li>
-          ))}
-        </ul>
+      {/* Sheet 04: cohorts */}
+      <section id="cohort" className="band-tan" aria-labelledby="cohort-h" style={{ background: "#C8A97E" }}>
+        <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 flex flex-col gap-8">
+          <div className="flex flex-col gap-2.5 max-w-[760px]">
+            <p className={mono}>SHEET 04 · COHORTS · MILITARY AND CIVILIAN</p>
+            <h2 id="cohort-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Join your cohort.</h2>
+            <p className="m-0 text-[21px] leading-[1.5]">Two ways in. Either way, your seat opens Launchpad, the cohort&apos;s own page for all eight lineups.</p>
+          </div>
+          <div className="grid md:grid-cols-[1fr_1.3fr] gap-6 items-stretch">
+            <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #1F2A3A" }}>
+              <span className="label text-[26px] tracking-[.06em]">01 · I have a code</span>
+              <p className="m-0 text-[19px] leading-[1.5]">Your facilitator gave you one. Enter it to start Launchpad onboarding: profile, seat and calendar, saved.</p>
+              <form method="get" action="/cohort/join" className="flex gap-3 flex-wrap items-end">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="cohort-code" className="mono text-[12px] tracking-[.1em]">COHORT CODE</label>
+                  <input id="cohort-code" name="code" required autoCapitalize="characters" autoComplete="off" spellCheck={false} className="mono text-[18px] w-[220px] min-h-[48px] box-border px-3.5 py-3 uppercase" style={{ border: "1.5px solid #1F2A3A", background: "#F2EEE3" }} />
+                </div>
+                <button type="submit" className="btn-gold">Join</button>
+              </form>
+            </div>
+            <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #1F2A3A" }}>
+              <span className="label text-[26px] tracking-[.06em]">02 · No code yet? Pick a date</span>
+              <p className="m-0 text-[19px] leading-[1.5]">Choose a lineup, then enroll in full AAPEX. The seat comes with the program; it isn&apos;t sold on its own.</p>
+              <ol className="list-none m-0 p-0" style={{ borderTop: "1px solid #1F2A3A" }}>
+                {LINEUPS.map((l) => (
+                  <li key={l.n} className="grid grid-cols-[44px_minmax(0,1fr)_auto] gap-2.5 items-center py-2.5" style={{ borderBottom: "1px solid #CFC7B3" }}>
+                    <span className="mono text-[12px]">L{String(l.n).padStart(2, "0")}</span>
+                    <span className="text-[18px] leading-[1.25]">{l.name}</span>
+                    <Link href="/cohort#apply" className="mono text-[12px] no-underline px-2.5 min-h-[44px] inline-flex items-center" style={{ border: "1px solid #1F2A3A" }}>
+                      {l.n === 1 && starts ? starts : "[DATE]"}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+              <div className="flex justify-between items-center gap-3 flex-wrap">
+                <Link href="/cohort" className="label text-[17px]">See all 8 lineups in the calendar</Link>
+                <span className="mono text-[12px]">AAPEX FREE FOR SERVICE MEMBERS AND VETERANS</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <Independents />
-    </>
+      {/* Nocturnes */}
+      <section aria-labelledby="nocturnes-h" className="overflow-hidden" style={{ background: "#111111", color: "#EDEDED" }}>
+        <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 grid md:grid-cols-2 gap-16 items-center">
+          <div className="relative w-[min(420px,72vw)] justify-self-center">
+            <span aria-hidden="true" className="absolute inset-0 flex p-[18px] box-border" style={{ background: "#161616", border: "1px solid #3A3A3A", transform: "translateX(-46px) rotate(-7deg)", boxShadow: "0 24px 40px -20px #000" }}><span className="text-[15px] tracking-[.3em]" style={{ color: "#5A5A5A" }}>VOLUME TWO</span></span>
+            <span aria-hidden="true" className="absolute inset-0 flex justify-end p-[18px] box-border" style={{ background: "#1C1C1C", border: "1px solid #3A3A3A", transform: "translateX(46px) rotate(6deg)", boxShadow: "0 24px 40px -20px #000" }}><span className="text-[15px] tracking-[.3em]" style={{ color: "#5A5A5A" }}>VOLUME THREE</span></span>
+            <Link href="/nocturnes" aria-label="Nocturnes, Volume One" className="relative z-[2] w-full flex flex-col gap-[18px] p-6 box-border no-underline" style={{ aspectRatio: "2 / 3", background: "#0D0D0D", border: "1px solid #3A3A3A", color: "#EDEDED", boxShadow: "0 30px 50px -30px #000" }}>
+              <span className="flex-1 min-h-0 p-1.5 flex" style={{ border: "1px solid #6A6A6A" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={P + "stone-steps-lit-doorway.jpg"} alt="Cover plate: stone steps rising to a lit doorway, in black and white" className="w-full h-full object-cover block" style={{ filter: "grayscale(1)" }} loading="lazy" />
+              </span>
+              <span className="flex flex-col items-center gap-1.5 text-center">
+                <span className="text-[clamp(32px,4vw,44px)] tracking-[.16em] leading-none">NOCTURNES</span>
+                <span className="text-[15px] tracking-[.3em]" style={{ color: "#BDBDBD" }}>VOLUME ONE</span>
+                <span className="text-[16px] tracking-[.12em]">NOLAN LANGFORD</span>
+              </span>
+            </Link>
+          </div>
+          <div className="flex flex-col gap-5">
+            <p className={mono} style={{ color: "#A8A8A8" }}>FROM THE VANTAGE IMPRINT</p>
+            <h2 id="nocturnes-h" className="m-0 font-medium text-[clamp(52px,6vw,72px)] leading-none">The Nocturnes</h2>
+            <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Short stories drawn from dreams. Prose first, with black-and-white plates of the places and artifacts in them.</p>
+            <p className="m-0 mono text-[13px]" style={{ color: "#A8A8A8" }}>VOLUME ONE · NINE STORIES · [NOLAN: release date]</p>
+            <Link href="/nocturnes" className="self-start no-underline label text-[19px] px-[26px] min-h-[48px] inline-flex items-center" style={{ color: "#EDEDED", border: "1.5px solid #EDEDED" }}>See Volume One</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px] flex flex-col items-center gap-5 text-center">
+        <h2 className="m-0 label font-bold text-[clamp(40px,6vw,64px)] tracking-[.06em]">Builders, not spectators.</h2>
+        <Mark size={40} />
+        <Link href="/programs" className="no-underline label text-[19px] px-7 min-h-[48px] inline-flex items-center" style={{ background: "#6B1E2A", color: "#F2EEE3" }}>See the programs</Link>
+      </section>
+    </div>
   );
 }

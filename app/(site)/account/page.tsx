@@ -72,7 +72,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
       </aside>
 
       <div className="flex-[999_1_640px] min-w-0">
-        <section id="today" aria-labelledby="today-h" className="relative min-h-[420px] md:min-h-[560px] flex items-end overflow-hidden">
+        <section id="today" aria-labelledby="today-h" className="on-image relative min-h-[420px] md:min-h-[560px] flex items-end overflow-hidden" style={{ background: "#0d0b08" }}>
           {current?.cover_url && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={current.cover_url} alt={current.cover_alt ?? ""} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />

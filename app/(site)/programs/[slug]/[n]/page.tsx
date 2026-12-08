@@ -63,7 +63,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
 
   return (
     <>
-      <section className="relative min-h-[70svh] md:min-h-[560px] flex items-end overflow-hidden">
+      <section className="on-image relative min-h-[70svh] md:min-h-[560px] flex items-end overflow-hidden" style={{ background: "#0d0b08" }}>
         {mod.cover_url && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={mod.cover_url} alt={mod.cover_alt ?? ""} className="hero-img absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />

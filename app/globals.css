@@ -1,22 +1,27 @@
 @import "tailwindcss";
 
-/* Approved tokens: .github/instructions/design.instructions.md (supersede the starting tokens). */
+/* Survey system (approved by Nolan, 8 Dec 2026, from the App Refresh Preview canvas): paper ground, navy ink,
+   burgundy accent, EB Garamond text, Barlow Condensed labels and buttons, IBM Plex Mono sheet labels.
+   Token names are kept from the old dark set so every page follows; "gold" is now the accent. */
 @theme {
-  --color-ground: #0d0b08;
-  --color-surface: #16130e;
-  --color-gold: #c8a45d;
-  --color-text: #ede5d3;
-  --color-muted: #b3a993;
-  --color-dim: #8c8371;
-  --color-rule: #3a3222;
-  --color-rule-faint: #2a2418;
-  --color-error: #e2a58f;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Jost", system-ui, sans-serif;
+  --color-ground: #f2eee3;
+  --color-surface: #f7f4ec;
+  --color-gold: #6b1e2a;
+  --color-text: #1f2a3a;
+  --color-muted: #3a3a38;
+  --color-dim: #55534d;
+  --color-rule: #1f2a3a;
+  --color-rule-faint: #cfc7b3;
+  --color-error: #8a2d1c;
+  --color-brass: #a8842c;
+  --color-tan: #c8a97e;
+  --font-display: "EB Garamond", Georgia, serif;
+  --font-body: "EB Garamond", Georgia, serif;
+  --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 
 :root {
-  --pad-x: 48px;
+  --pad-x: 40px;
   --section: 200px;
 }
 @media (max-width: 768px) {
@@ -49,36 +54,41 @@ img { max-width: 100%; }
 }
 
 @layer components {
-.wrap { max-width: 1360px; margin: 0 auto; padding-left: var(--pad-x); padding-right: var(--pad-x); box-sizing: border-box; width: 100%; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: var(--pad-x); padding-right: var(--pad-x); box-sizing: border-box; width: 100%; }
 .section { padding-top: var(--section); padding-bottom: var(--section); }
-.eyebrow { margin: 0; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--color-gold); }
+.eyebrow { margin: 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
 .eyebrow-dim { color: var(--color-dim); }
-.display { font-family: var(--font-display); font-weight: 300; font-size: clamp(48px, 8vw, 116px); line-height: .95; letter-spacing: -.01em; max-width: 11ch; margin: 0; }
-.h2 { font-family: var(--font-display); font-weight: 300; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05; margin: 0; }
-.h2-sm { font-family: var(--font-display); font-weight: 300; font-size: clamp(32px, 4vw, 44px); margin: 0; }
+.display { font-family: var(--font-display); font-weight: 500; font-size: clamp(48px, 8vw, 116px); line-height: .95; letter-spacing: -.01em; max-width: 11ch; margin: 0; }
+.h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05; margin: 0; }
+.h2-sm { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 4vw, 44px); margin: 0; }
 .title { font-family: var(--font-display); font-weight: 400; }
-.quote { font-family: var(--font-display); font-style: italic; font-weight: 300; }
-.body { color: var(--color-muted); font-size: 17px; line-height: 1.8; }
+.quote { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+.body { color: var(--color-muted); font-size: 20px; line-height: 1.55; }
+.label { font-family: var(--font-label); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.mono { font-family: var(--font-mono); }
+.plate { border: 1px solid var(--color-text); background: var(--color-surface); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.plate img { display: block; width: 100%; object-fit: cover; outline: 1px solid var(--color-brass); outline-offset: -6px; }
+.plate-caption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); }
 .rule-top { border-top: 1px solid var(--color-rule); }
 
 .btn-gold {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box;
-  background: var(--color-gold); color: var(--color-ground); text-decoration: none; border: none; cursor: pointer;
-  padding: 18px 32px; font: 500 15px/1 var(--font-body); letter-spacing: .04em;
+  background: var(--color-text); color: var(--color-ground) !important; text-decoration: none; border: 1.5px solid var(--color-text); cursor: pointer;
+  padding: 14px 26px; min-height: 48px; font: 600 19px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase;
 }
-.btn-gold:hover { background: var(--color-text); color: var(--color-ground); }
+.btn-gold:hover { background: #0b2e1f; border-color: #0b2e1f; }
 .btn-gold:disabled { opacity: .5; cursor: not-allowed; }
 .btn-line {
   display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box;
-  color: var(--color-gold); text-decoration: none; border: 1px solid rgba(200,164,93,.55); background: transparent;
-  padding: 12px 22px; font: 400 14px/1 var(--font-body); letter-spacing: .04em; cursor: pointer;
+  color: var(--color-text) !important; text-decoration: none; border: 1.5px solid var(--color-text); background: transparent;
+  padding: 12px 22px; min-height: 48px; white-space: nowrap; font: 600 17px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
 }
-.btn-line:hover { border-color: var(--color-gold); color: var(--color-text); }
+.btn-line:hover { background: rgba(31,42,58,.08); }
 
-.field label { display: block; font-size: 13px; color: var(--color-dim); letter-spacing: .04em; }
+.field label { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); letter-spacing: .1em; text-transform: uppercase; }
 .field input, .field select, .field textarea {
   display: block; width: 100%; box-sizing: border-box; margin-top: 10px; background: transparent; color: var(--color-text);
-  border: none; border-bottom: 1px solid var(--color-rule); padding: 10px 0; font: 400 18px/1.5 var(--font-body);
+  border: 1.5px solid var(--color-rule); padding: 12px 14px; font: 400 19px/1.4 var(--font-body);
 }
 .field select option { background: var(--color-surface); }
 .error { color: var(--color-error); font-size: 14px; margin: 12px 0 0; }
@@ -88,6 +98,11 @@ img { max-width: 100%; }
 .frame img { transition: transform 250ms ease-out; display: block; width: 100%; height: 100%; object-fit: cover; }
 .frame:hover img, a:hover > .frame img { transform: scale(1.03); }
 .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,11,8,.55) 0%, rgba(13,11,8,0) 22%, rgba(13,11,8,0) 50%, rgba(13,11,8,.92) 100%); }
+/* Text set over a painting keeps light ink: the tokens flip inside any section that holds a scrim. */
+section:has(> .scrim), .on-image { color: #f2eee3; --color-text: #f2eee3; --color-muted: #d9d3c2; --color-dim: #c8c0ad; --color-gold: #c8a97e; --color-rule: #f2eee3; }
+section:has(> .scrim) .btn-gold, .on-image .btn-gold { background: #f2eee3; color: #1f2a3a !important; border-color: #f2eee3; }
+.band-tan { background: var(--color-tan); }
+.band-ink { background: var(--color-text); color: var(--color-ground); --color-text: #f2eee3; --color-muted: #d9d3c2; --color-gold: #c8a97e; }
 
 }
 
@@ -100,7 +115,7 @@ img { max-width: 100%; }
 
 details summary { cursor: pointer; list-style: none; }
 details summary::-webkit-details-marker { display: none; }
-.prose-v p { color: var(--color-muted); line-height: 1.8; font-size: 17px; }
+.prose-v p { color: var(--color-muted); line-height: 1.6; font-size: 20px; }
 .prose-v h2, .prose-v h3 { font-family: var(--font-display); font-weight: 400; color: var(--color-text); }
 .prose-v blockquote { border-left: 1px solid var(--color-gold); margin: 32px 0; padding-left: 24px; font-family: var(--font-display); font-style: italic; font-size: 24px; }
 
@@ -120,7 +135,7 @@ details summary::-webkit-details-marker { display: none; }
 .circuit-card { position: absolute; top: 0; left: 50%; width: var(--circuit-w); transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .45s ease; will-change: transform; }
 .circuit-face { display: grid; width: 100%; padding: 0; border: 1px solid var(--color-rule); background: var(--color-surface); color: var(--color-text); cursor: pointer; text-align: left; font: inherit; }
 .circuit-card:nth-child(n) .circuit-face:hover { border-color: var(--color-gold); }
-.circuit-art { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-ground); }
+.circuit-art { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-surface); }
 .circuit-art img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
 .circuit-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px 18px; }
 @media (prefers-reduced-motion: reduce) { .circuit-card { transition: none; } }
@@ -129,8 +144,8 @@ details summary::-webkit-details-marker { display: none; }
    The ground stays dark with oil paintings; working surfaces (method, order forms, the Almanac binder) are survey paper:
    warm paper, navy ink, kraft tabs, a faint survey grid and IBM Plex Mono sheet labels. Gold stays the accent on dark; ink on paper. */
 :root {
-  --color-paper: #d3c6a8;
-  --color-paper-2: #c6b796; /* inset: write-in fields and the reading pad, a shade deeper than the sheet */
+  --color-paper: #ebe4d3;
+  --color-paper-2: #e0d8c4; /* inset: write-in fields and the reading pad, a shade deeper than the sheet */
   --color-ink: #1f2a3a;
   --color-ink-muted: #45453f;
   --color-ink-rule: #b0a07e;
@@ -139,6 +154,9 @@ details summary::-webkit-details-marker { display: none; }
   --color-field: #0b2e1f;
   --color-field-2: #1a4630;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --color-brass: #a8842c;
+  --color-tan: #c8a97e;
 }
 @layer components {
 .sheet {
@@ -161,14 +179,14 @@ details summary::-webkit-details-marker { display: none; }
 .btn-ink {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box;
   background: var(--color-ink); color: var(--color-paper) !important; text-decoration: none; border: none; cursor: pointer;
-  padding: 16px 28px; font: 500 15px/1 var(--font-body); letter-spacing: .04em;
+  padding: 14px 26px; font: 600 19px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase;
 }
 .btn-ink:hover { background: var(--color-field); }
 .btn-ink:disabled { opacity: .5; cursor: not-allowed; }
 .btn-ink-line {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box;
   background: transparent; color: var(--color-ink) !important; text-decoration: none; border: 1px solid var(--color-ink); cursor: pointer;
-  padding: 14px 24px; font: 400 15px/1 var(--font-body); letter-spacing: .04em;
+  padding: 14px 24px; font: 600 17px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase;
 }
 .btn-ink-line:hover { background: rgba(31,42,58,.08); }
 /* Workbook inputs on a sheet: write-in boxes inset a shade deeper than the page, ink underline, no white. */
