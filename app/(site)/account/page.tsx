@@ -3,11 +3,12 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { currentMember } from "@/lib/auth";
 import { hasPaidAccess, moduleGate } from "@/lib/access";
-import { programBySlug, publishedPrograms, tracklist, purchasesOf, currentCohort, seatsTaken } from "@/lib/content";
+import { programBySlug, tracklist, purchasesOf, currentCohort, seatsTaken } from "@/lib/content";
 import { store } from "@/lib/store";
 import { phaseFor } from "@/lib/seed";
-import type { AlmanacEntry, DomeRow } from "@/lib/types";
-import { DomeEditor } from "@/components/DomeEditor";
+import type { AlmanacEntry, DomeRow, Module, Program } from "@/lib/types";
+import { DomeCitadel } from "@/components/dome/DomeCitadel";
+import { AlmanacSeals, type SealProgram } from "@/components/almanac/AlmanacSeals";
 import { PostButton } from "@/components/PostButton";
 import { memberFrameworkEntries } from "@/lib/frameworks/entries";
 import { frameworkById } from "@/lib/frameworks/registry";
@@ -17,8 +18,7 @@ export const dynamic = "force-dynamic";
 
 const TIER_LABEL = { free: "Begin (free)", library: "The Vantage Library", cohort: "The Vantage Cohort", military: "Military and veteran access" } as const;
 
-export default async function Account({ searchParams }: { searchParams: Promise<{ binder?: string }> }) {
-  const { binder } = await searchParams;
+export default async function Account() {
   const member = await currentMember();
   if (!member) redirect("/begin?next=/account");
   const db = store();
@@ -34,22 +34,21 @@ export default async function Account({ searchParams }: { searchParams: Promise<
     currentCohort(),
     memberFrameworkEntries(member.id),
   ]);
-  // The Almanac grows with what Studiolo publishes: one shelf per published program, sized by its published module count.
-  // A program appears once the member can open one of its modules or has sealed one; AAPEX (the flagship) always appears.
-  const programs = await publishedPrograms();
-  const shelves = (
-    await Promise.all(
-      programs.map(async (pr) => {
-        const mods = pr.slug === "aapex" ? tracks : await tracklist(pr.id);
-        const done = new Set(sealed.filter((s) => s.program_slug === pr.slug).map((s) => s.module_number));
-        const next = mods.find((t) => !done.has(t.number) && moduleGate(member, pr, t).open) ?? null;
-        const show = mods.length > 0 && (pr.slug === "aapex" || done.size > 0 || next !== null);
-        return show ? { program: pr, mods, done, next } : null;
-      }),
-    )
-  ).filter((x) => x !== null).sort((a, b) => (a.program.slug === "aapex" ? -1 : b.program.slug === "aapex" ? 1 : 0));
-    const totalModules = shelves.reduce((n, s) => n + s.mods.length, 0);
-  const totalSealed = shelves.reduce((n, s) => n + s.done.size, 0);
+  // The seal wall: every program in the catalogue (published or in preorder), each with its full module list.
+  const [everyProgram, everyModule] = await Promise.all([db.list<Program>("programs", undefined, { column: "word" }), db.list<Module>("modules", undefined, { column: "number" })]);
+  const sealPrograms: SealProgram[] = everyProgram
+    .filter((pr) => pr.status === "published" || pr.preorder_open)
+    .map((pr) => ({
+      slug: pr.slug,
+      word: pr.word,
+      family: pr.family,
+      state: pr.status === "published" ? ("out" as const) : ("preorder" as const),
+      modules: everyModule.filter((m) => m.program_id === pr.id).map((m) => ({ number: m.number, title: m.title, open: pr.status === "published" && m.status === "published" && moduleGate(member, pr, m).open })),
+      entries: sealed.filter((e) => e.program_slug === pr.slug).map((e) => ({ module_number: e.module_number, question: e.question, answer: e.answer, gene_reply: e.gene_reply, sealed_at: e.sealed_at })),
+    }))
+    .sort((a, b) => (a.slug === "aapex" ? -1 : b.slug === "aapex" ? 1 : b.entries.length - a.entries.length || a.word.localeCompare(b.word)));
+  const totalModules = sealPrograms.reduce((n, p) => n + p.modules.length, 0);
+  const totalSealed = sealPrograms.reduce((n, p) => n + new Set(p.entries.map((e) => e.module_number)).size, 0);
   // Every sealed module asks once for its after-check, measured against the baseline.
   const sent = await db.list<{ program_slug: string; module_number: number }>("feedback", { member_id: member.id });
   const feedbackDue = sealed.filter((e) => !sent.some((f) => f.program_slug === e.program_slug && f.module_number === e.module_number));
@@ -114,77 +113,9 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         <section id="almanac" aria-labelledby="alm-h" className="px-5 md:px-[72px] py-20 md:py-[120px]">
           <div className="rule-top pt-7 flex flex-wrap items-baseline justify-between gap-4">
             <h2 id="alm-h" className="h2-sm">My Almanac</h2>
-            <p className="m-0 text-[14px]" style={{ color: "var(--color-muted)" }}>{totalSealed} of {totalModules} entries sealed{shelves.length > 1 ? ` across ${shelves.length} programs` : ""}</p>
+            <p className="m-0 text-[14px]" style={{ color: "var(--color-muted)" }}>{totalSealed} of {totalModules} modules sealed across {sealPrograms.length} programs</p>
           </div>
-          {(() => {
-            // The binder: one kraft tab per program shelf; the open tab shows its entries and its reading.
-            const open = shelves.find((x) => x.program.slug === binder) ?? shelves[0];
-            if (!open) return null;
-            const { program: pr, mods, done, next } = open;
-            const entryFor = (n: number) => sealed.find((e) => e.program_slug === pr.slug && e.module_number === n);
-            const finished = mods.length > 0 && done.size === mods.length;
-            return (
-              <div className="mt-10">
-                <nav aria-label="Almanac programs" className="flex gap-1.5 overflow-x-auto pl-4 md:pl-6">
-                  {shelves.map((x) => (
-                    <Link key={x.program.id} href={`/account?binder=${x.program.slug}#almanac`} className="binder-tab" aria-current={x.program.slug === pr.slug ? "page" : undefined}>
-                      {x.program.word} · {x.done.size}/{x.mods.length}
-                    </Link>
-                  ))}
-                </nav>
-                <div className="p-3 md:p-6 border border-[var(--color-ink)]" style={{ background: "var(--color-kraft)" }}>
-                  <div className="sheet grid lg:grid-cols-[1.35fr_1fr] border border-[var(--color-ink)]">
-                    <div className="p-6 md:p-8 lg:border-r border-[var(--color-ink)]">
-                      <p className="sheet-label">{pr.word} · Entries</p>
-                      <ol className="mt-5 p-0 list-none">
-                        {mods.map((t) => {
-                          const e = entryFor(t.number);
-                          const now = !e && next?.number === t.number;
-                          const row = (
-                            <span className="grid grid-cols-[40px_1fr_auto] gap-3 items-center py-3.5">
-                              <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-ink-muted)" }}>{String(t.number).padStart(2, "0")}</span>
-                              <span className="title text-[20px]" style={{ color: e || now ? "var(--color-ink)" : "var(--color-ink-muted)" }}>{t.title}</span>
-                              {e ? <span className="stamp" style={{ color: "var(--color-field)" }}>Sealed</span>
-                                : now ? <span className="stamp" style={{ color: "var(--color-ink)" }}>Now</span>
-                                : <span className="stamp" style={{ color: "var(--color-ink-muted)", borderColor: "transparent" }}>Not yet</span>}
-                            </span>
-                          );
-                          return (
-                            <li key={t.id} className="sheet-rule-faint">
-                              {e ? (
-                                <details>
-                                  <summary>{row}</summary>
-                                  <div className="inset mb-5 ml-[52px]">
-                                    <p className="sheet-label">Sealed {new Date(e.sealed_at).toLocaleDateString()}</p>
-                                    <p className="title text-[20px] mt-2 mb-0">{e.question}</p>
-                                    <p className="body mt-2 mb-0 text-[15px]">{e.answer}</p>
-                                    <p className="mt-3 mb-0 pl-4 border-l border-[var(--color-ink)] text-[15px]">{e.gene_reply}</p>
-                                  </div>
-                                </details>
-                              ) : now ? (
-                                <Link href={`/programs/${pr.slug}/${t.number}`} className="block no-underline">{row}</Link>
-                              ) : (
-                                row
-                              )}
-                            </li>
-                          );
-                        })}
-                      </ol>
-                    </div>
-                    <div className="p-6 md:p-8 flex flex-col gap-5 lg:sticky lg:top-6 self-start w-full box-border">
-                      <p className="sheet-label">Your reading</p>
-                      <div className="min-h-[320px] border border-[var(--color-ink)] flex flex-col items-center justify-center gap-3 p-8 text-center" style={{ background: "repeating-linear-gradient(0deg, var(--color-paper-2) 0 31px, var(--color-ink-rule) 31px 32px)", boxShadow: "inset 0 1px 0 rgba(31,42,58,.12)" }}>
-                        <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="20" width="24" height="18" fill="none" stroke="currentColor" strokeWidth="2" /><path d={finished ? "M15 20 V14 a7 7 0 0 1 14 0" : "M15 20 V14 a7 7 0 0 1 14 0 V20"} fill="none" stroke="currentColor" strokeWidth="2" /></svg>
-                        <p className="title text-[22px] m-0">{finished ? `Every ${pr.word} entry is sealed.` : `Sealed until you finish ${pr.word}.`}</p>
-                        <p className="m-0 text-[15px]" style={{ color: "var(--color-ink-muted)" }}>{done.size} of {mods.length} entries written.</p>
-                      </div>
-                      <p className="m-0 text-[14px]" style={{ color: "var(--color-ink-muted)" }}>No points, streaks or scores. The binder fills as you do the work.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
+          <AlmanacSeals programs={sealPrograms} />
           {frameworks.length > 0 && (
             <div className="mt-14">
               <p className="eyebrow">Catalyst studies you&apos;ve worked</p>
@@ -209,10 +140,10 @@ export default async function Account({ searchParams }: { searchParams: Promise<
 
         <section id="dome" aria-labelledby="dome-h" className="px-5 md:px-[72px] pb-20 md:pb-[120px]">
           <div className="sheet p-6 md:p-10 border border-[var(--color-ink)]">
-            <p className="sheet-label">Profile exercise</p>
+            <p className="sheet-label">Your citadel</p>
             <h2 id="dome-h" className="h2-sm mt-3">The Dome</h2>
-            <p className="mt-3 mb-0 max-w-[40rem]">Two lists that frame everything else: the circumstances you were handed, and the vision you chose. Your programs read against them, and you can come back and redraw either side.</p>
-            <DomeEditor given={domeRow?.given ?? []} chosen={domeRow?.chosen ?? []} />
+            <p className="mt-3 mb-0 max-w-[44rem]">Square below, circle above. The Dome is what you were given; the garden inside it is what you chose to grow. Four cornerstones are laid first, the keystone holds the arch, and the capstone is set last. Select any part to see what it means and what you&apos;ve laid there.</p>
+            <DomeCitadel initial={{ given: domeRow?.given ?? [], chosen: domeRow?.chosen ?? [], cornerstones: domeRow?.cornerstones ?? [], keystone: domeRow?.keystone ?? null, capstone: domeRow?.capstone ?? null }} />
             <p className="mt-8 mb-0 text-[14px]" style={{ color: "var(--color-ink-muted)" }}>{intake ? <>Your baseline profile is saved. <Link href="/onboarding?next=/account%23dome">Update your profile</Link></> : <>Next: <Link href="/onboarding?next=/account%23dome">set your baseline</Link>, five minutes, so every module can show what moved.</>}</p>
           </div>
         </section>
