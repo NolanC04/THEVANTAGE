@@ -23,6 +23,7 @@ export type TableName =
   | "cohorts"
   | "cohort_applications"
   | "org_inquiries"
+  | "one_on_one_applications"
   | "subscribers"
   | "import_drafts"
   | "publish_log";

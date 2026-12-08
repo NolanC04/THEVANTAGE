@@ -4,9 +4,10 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const LINKS = [
-  { href: "/programs", label: "Programs" },
+  { href: "/programs", label: "Program Library" },
   { href: "/library", label: "Library" },
-  { href: "/cohort", label: "Cohorts" },
+  { href: "/cohort/join", label: "Join a Cohort" },
+  { href: "/one-on-one", label: "Schedule a 1-on-1" },
   { href: "/organizations", label: "Organizations" },
 ];
 

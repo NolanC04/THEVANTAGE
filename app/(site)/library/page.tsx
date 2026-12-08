@@ -34,15 +34,15 @@ export default async function Library({ searchParams }: { searchParams: Promise<
   // Yours: preordered journeys first, then favorites newest first.
   const owned = preorders.filter((x) => x.status !== "cancelled").map((x) => everyProgram.find((p) => p.id === x.program_id)).filter(Boolean);
   const allMods = showModules ? moduleShelves : await Promise.all(programs.map(async (p) => ({ p, mods: await tracklist(p.id) })));
-  const yours = [
-    ...owned.map((p) => ({ key: `o-${p!.id}`, href: p!.status === "published" ? `/programs/${p!.slug}` : `/programs/${p!.slug}/preorder`, label: p!.status === "published" ? "Yours" : "Preordered", title: p!.word, sub: p!.tagline })),
-    ...[...favs].sort((a, b) => b.at.localeCompare(a.at)).map((f) => {
+  type Shelf = { key: string; href: string; label: string; title: string; sub: string | null };
+  // Yours populates only from what was bought. Kept (favorites) is its own row and never counts as owned.
+  const yours: Shelf[] = owned.map((p) => ({ key: `o-${p!.id}`, href: p!.status === "published" ? `/programs/${p!.slug}` : `/programs/${p!.slug}/preorder`, label: p!.status === "published" ? "Yours" : "Preordered", title: p!.word, sub: p!.tagline }));
+  const kept = [...favs].sort((a, b) => b.at.localeCompare(a.at)).map((f) => {
       if (f.kind === "item") { const i = allItems.find((x) => x.id === f.ref); return i && { key: `f-${f.ref}`, href: `/library/${i.slug}`, label: `Favorite · ${LIBRARY_KINDS.find((k) => k.kind === i.kind)?.label ?? ""}`, title: i.title, sub: i.summary }; }
       if (f.kind === "module") { const [slug, n] = f.ref.split("#"); const sh = allMods.find((s) => s.p.slug === slug); const m = sh?.mods.find((x) => x.number === Number(n)); return m && { key: `f-${f.ref}`, href: `/programs/${slug}/${n}`, label: `Favorite · ${sh!.p.word} module ${String(m.number).padStart(2, "0")}`, title: m.title, sub: null }; }
       if (f.kind === "program") { const p = everyProgram.find((x) => x.slug === f.ref); return p && { key: `f-${f.ref}`, href: `/programs/${p.slug}`, label: "Favorite · Narrative journey", title: p.word, sub: p.tagline }; }
       return null;
-    }).filter(Boolean),
-  ] as { key: string; href: string; label: string; title: string; sub: string | null }[];
+    }).filter(Boolean) as Shelf[];
 
   const tab = (href: string, label: string, on: boolean) => (
     <Link key={href} href={href} aria-current={on ? "page" : undefined} style={{ color: on ? "var(--color-gold)" : "var(--color-muted)" }}>{label}</Link>
@@ -71,10 +71,10 @@ export default async function Library({ searchParams }: { searchParams: Promise<
       {member && (
         <section className="sheet mt-20" aria-labelledby="yours-h">
           <div className="wrap py-14 md:py-16">
-            <p className="sheet-label">Yours · Bought and kept</p>
+            <p className="sheet-label">Yours · Bought</p>
             <h2 id="yours-h" className="h2-sm mt-4">Your shelf</h2>
             {yours.length === 0 ? (
-              <p className="mt-6 mb-0">Nothing here yet. Tap the star on any module or piece below to keep it here; preordered journeys appear here too.</p>
+              <p className="mt-6 mb-0">Nothing bought yet. What you buy or preorder lands here, ready to open. {kept.length === 0 && "Tap the star on any piece below to keep it for later."}</p>
             ) : (
               <ul className="grid mt-8 p-0 list-none sheet-rule" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))" }}>
                 {yours.map((y) => (
@@ -87,6 +87,22 @@ export default async function Library({ searchParams }: { searchParams: Promise<
                   </li>
                 ))}
               </ul>
+            )}
+            {kept.length > 0 && (
+              <>
+                <p className="sheet-label mt-12">Kept · Starred for later</p>
+                <ul className="grid mt-4 p-0 list-none sheet-rule" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))" }}>
+                  {kept.map((y) => (
+                    <li key={y.key} className="sheet-rule-faint">
+                      <Link href={y.href} className="block no-underline py-5 pr-6">
+                        <span className="sheet-label">{y.label}</span>
+                        <span className="title block text-[24px] mt-2">{y.title}</span>
+                        {y.sub && <span className="block mt-1 text-[15px]" style={{ color: "var(--color-ink-muted)" }}>{y.sub}</span>}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </div>
         </section>
