@@ -1,12 +1,12 @@
 // Phase 0 check page: every approved token rendered, for a 390px no-horizontal-scroll test.
 export const metadata = { title: "Tokens", robots: { index: false } };
 const TOKENS = [
-  ["ground", "#0D0B08"], ["surface", "#16130E"], ["gold", "#C8A45D"], ["text", "#EDE5D3"], ["body-muted", "#B3A993"],
-  ["dim", "#8C8371"], ["rule", "#3A3222"], ["rule-faint", "#2A2418"], ["error", "#E2A58F"],
+  ["ground (paper)", "#F2EEE3"], ["surface", "#F7F4EC"], ["accent (burgundy)", "#6B1E2A"], ["text (navy)", "#1F2A3A"], ["body-muted", "#3A3A38"],
+  ["dim", "#55534D"], ["rule", "#1F2A3A"], ["rule-faint", "#CFC7B3"], ["tan", "#C8A97E"], ["brass", "#A8842C"], ["field", "#0B2E1F"], ["error", "#8A2D1C"],
 ];
 export default function Tokens() {
   return (
-    <section className="wrap pt-[150px] pb-24">
+    <section className="wrap pt-14 md:pt-20 pb-24">
       <p className="eyebrow">Theme tokens</p>
       <h1 className="display mt-6">Author the life you were built for.</h1>
       <h2 className="h2 mt-10">Section heading</h2>

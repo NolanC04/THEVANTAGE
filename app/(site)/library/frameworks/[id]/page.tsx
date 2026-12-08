@@ -26,7 +26,7 @@ export default async function FrameworkPage({ params }: { params: Promise<{ id: 
   const prev = live[i - 1], next = live[i + 1];
 
   return (
-    <div className="wrap pt-[150px] pb-[var(--section)] max-w-[1080px]">
+    <div className="wrap pt-14 md:pt-20 pb-[var(--section)] max-w-[1080px]">
       <p className="eyebrow"><Link href="/library/frameworks" className="no-underline">Catalyst Catalogue</Link></p>
       {open ? (
         <div className="mt-8"><FrameworkCard fw={f} admin={admin} heading="h1" saved={saved} save={member ? { endpoint: "/api/frameworks/save" } : undefined} /></div>

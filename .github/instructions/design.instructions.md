@@ -2,6 +2,8 @@
 applyTo: "**"
 ---
 
+> **Superseded 8 Dec 2026 (Nolan):** the site follows the Survey system from the App Refresh Preview canvas (artifact 07b6a831): paper #F2EEE3, navy ink #1F2A3A, burgundy accent #6B1E2A, tan band #C8A97E, brass frame #A8842C, field green #0B2E1F; EB Garamond for text, Barlow Condensed for labels and buttons, IBM Plex Mono for sheet labels. Tokens live in `app/globals.css`; the canvas is the reference for layout and copy. The dark/gold tokens below are kept for history only.
+
 # The Vantage — Approved Design Reference
 
 Source of truth for look and copy. These exact tokens SUPERSEDE the "starting tokens" in `.github/copilot-instructions.md`. Approved canvas (five pages): https://claude.ai/artifact/9LP6spVPisSLQKFgNpNzBU. If exported HTML or images are added under `docs/design/`, match them exactly.

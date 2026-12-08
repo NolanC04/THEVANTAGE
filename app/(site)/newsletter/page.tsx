@@ -10,7 +10,7 @@ export default async function Newsletter({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   const issues = (await publishedLibrary()).filter((i) => i.kind === "newsletter");
   return (
-    <section className="wrap pt-[150px] pb-[var(--section)] grid md:grid-cols-2 gap-16">
+    <section className="wrap pt-14 md:pt-20 pb-[var(--section)] grid md:grid-cols-2 gap-16">
       <div>
         <p className="eyebrow">The newsletter</p>
         <h1 className="h2 mt-6">Letters from the studio.</h1>

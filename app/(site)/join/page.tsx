@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function Join() {
   const m = await currentMember();
   return (
-    <section className="wrap pt-[150px] pb-[var(--section)] max-w-[880px]">
+    <section className="wrap pt-14 md:pt-20 pb-[var(--section)] max-w-[880px]">
       <p className="eyebrow">The Library · $29 a month</p>
       <h1 className="h2 mt-6">Every program, your guide, your Almanac.</h1>
       <ul className="body mt-10 pl-5">

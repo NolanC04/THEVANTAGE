@@ -17,7 +17,7 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
   const prev = await store().get<Intake>("intake", { member_id: member.id });
   const init = prev ? { age: prev.age, city: prev.city, state: prev.state, supervisor_name: prev.supervisor_name, supervisor_email: prev.supervisor_email, motivations: prev.motivations, goals: prev.goals, skills: prev.skills, passions: prev.passions, experiences: prev.experiences, personality: prev.personality } : undefined;
   return (
-    <div className="pt-[110px] md:pt-[130px]">
+    <div className="pt-14 md:pt-20">
       <section className="sheet" aria-labelledby="ob-h" style={{ ["--fb-on" as string]: "var(--color-paper)", ["--fb-inset" as string]: "var(--color-paper-2)" }}>
         <div className="wrap max-w-[860px] py-16 md:py-20">
           <p className="sheet-label">Start here · Your baseline</p>

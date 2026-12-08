@@ -20,7 +20,7 @@ export default async function DraftPage({ params }: { params: Promise<{ id: stri
   const p = draft.payload as StudioloPackage;
   const { findings, target } = await previewChecks(draft);
   return (
-    <section className="wrap pt-[150px] pb-[var(--section)] max-w-[960px]">
+    <section className="wrap pt-14 md:pt-20 pb-[var(--section)] max-w-[960px]">
       <Link href="/admin" className="text-[14px]">← All drafts</Link>
       <p className="eyebrow mt-8">{p.format} · v{draft.version} · lands as {target}</p>
       <h1 className="h2 mt-4">{p.piece.title}</h1>
