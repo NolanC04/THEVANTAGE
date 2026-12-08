@@ -1,0 +1,171 @@
+{
+  "status": "DRAFT for Nolan's review (written 7 Dec 2026). Drafted from the Drive module decks (17 Nov 2026), the Lineup 1 flyers and the 5 Dec content files. Every [NOLAN: …] is an open sign-off. Mirrors the Claude Doc 'Lineup 1 Booklet'.",
+  "booklets": [
+    {
+      "n": 1,
+      "title": "Gratitude",
+      "hook": "Stop counting days. Start counting what's working.",
+      "objective": "Given the 24-Hour Gratitude Audit, you will shift your default perception from threat-scanning to recognizing what is working.",
+      "chapters": [
+        {
+          "title": "The wiring",
+          "paragraphs": [
+            "Ten things went right today. You can name the one that didn't without thinking twice. That isn't a character flaw. It is wiring.",
+            "The brain detects threats before opportunities. Researchers who compared hundreds of studies found that bad events register more strongly than good events of the same size, across almost every area of life they looked at. A harsh comment outweighs a compliment. A lost twenty hurts more than a found twenty pleases. For most of human history this kept people alive: the one who noticed the rustle in the grass lived to notice the next one.",
+            "The reflex outlives its use. On a quiet shift, in a safe house, at a dinner with friends, the same machinery keeps scanning for what is wrong and reporting it first. Left unchecked, it narrows attention, keeps stress running in the background, and slowly erodes the capacity to register anything good at all.",
+            "The problem is not you. The problem is the wiring. And wiring can be trained."
+          ],
+          "check": { "kind": "choice", "prompt": "Why does the one bad moment stand out among ten good ones?", "options": ["You are a negative person", "Bad events register more strongly than good events of the same size", "The bad moment mattered more"], "answer": 1, "note": "The event isn't bigger. The wiring weighs it heavier." }
+        },
+        {
+          "title": "Perception is a trainable skill",
+          "paragraphs": [
+            "Perception is what your attention selects before you decide what it means. It is trained every day, on purpose or by default. Gratitude is the training.",
+            "In one of the best-known experiments on the subject, people who spent a few minutes each week writing down things they were grateful for reported feeling better about their lives and more optimistic than people who wrote about hassles or neutral events. A related line of research explains why it compounds: positive emotion widens attention and builds resources that last, and each instance makes the next more likely.",
+            "Viktor Frankl lost his parents, his brother and his wife in the Nazi camps. Afterward he wrote not mainly about the horror but about meaning, and about \"the last of the human freedoms\": choosing one's attitude in any set of circumstances. He chose what to notice. So can you.",
+            "Two Airmen work the same 0545 shift, the same late handoff, the same cold station. Marcus catalogs everything wrong and is hollowed out by 1100. Deon notices the director's nod, sends his wife a voice memo, laughs once. At debrief Marcus says \"Same as always.\" Deon says \"Not bad.\" Same eight hours. Not the same day."
+          ],
+          "check": { "kind": "written", "prompt": "In your own words: what makes gratitude a trained skill rather than a mood?" }
+        },
+        {
+          "title": "The practice",
+          "paragraphs": [
+            "The practice is regular, not routine. Research on happiness habits found that counting blessings once a week helped more than doing it three times a week, probably because it stayed fresh instead of becoming a chore. Pick one to three modes that fit you: a journal, prayer, self-talk, a gratitude text, a shift in the words you use, a small gift of appreciation.",
+            "Then make it specific. \"My team\" does little. \"He covered my post at 0300 without being asked\" does a lot, because specificity is what retrains attention to find the next one."
+          ],
+          "exercise": {
+            "title": "The 24-Hour Gratitude Audit",
+            "lead": "In the last 24 hours, what is something you are grateful for, and what went well?",
+            "steps": ["Why did it go well?", "Why is it meaningful?", "How did others contribute?", "How does this practice build resilience?", "What was challenging about it, and why?"]
+          },
+          "check": { "kind": "sort", "prompt": "The Attention Ledger: sort six moments from your last 24 hours by where your attention went first, threat or deficit, or value. Most people place four or more on the threat side. The skill is moving one across the line each day, on purpose." }
+        }
+      ],
+      "closing_law": "[NOLAN: sign-off — write the M01 closing law]",
+      "sources": [
+        "Baumeister, R. F., Bratslavsky, E., Finkenauer, C., & Vohs, K. D. (2001). Bad is stronger than good. Review of General Psychology, 5(4), 323–370.",
+        "Rozin, P., & Royzman, E. B. (2001). Negativity bias, negativity dominance, and contagion. Personality and Social Psychology Review, 5(4), 296–320.",
+        "Emmons, R. A., & McCullough, M. E. (2003). Counting blessings versus burdens. Journal of Personality and Social Psychology, 84(2), 377–389.",
+        "Fredrickson, B. L. (2001). The role of positive emotions in positive psychology: The broaden-and-build theory. American Psychologist, 56(3), 218–226.",
+        "Lyubomirsky, S., Sheldon, K. M., & Schkade, D. (2005). Pursuing happiness: The architecture of sustainable change. Review of General Psychology, 9(2), 111–131.",
+        "Frankl, V. E. (1946/1959). Man's Search for Meaning."
+      ]
+    },
+    {
+      "n": 9,
+      "title": "Authenticity Impact",
+      "hook": "Be the same person in and out of uniform.",
+      "objective": "Given the Identity Release Audit and the 7-Second Scan, you will project a consistent, unperformed identity, earning trust and credibility through congruence between your values and how you show up.",
+      "chapters": [
+        {
+          "title": "The 7-Second Scan",
+          "paragraphs": [
+            "Before you speak, you have already communicated. Your posture, your eye contact and the pace you walked in at have said something before your name has.",
+            "People size each other up fast. Studies of \"thin slices\" found that strangers who watched a few seconds of silent video formed impressions of a person that lined up closely with judgments made after far longer exposure. In those first seconds the room answers three questions."
+          ],
+          "list": ["Warmth: can I trust this person?", "Competence: can this person deliver?", "Congruence: is what I'm seeing real, or managed?"],
+          "after": [
+            "Warmth and competence are about capability. Congruence decides whether the other two are believed. High performers tend to over-invest in competence and assume skill alone earns trust. It doesn't if the room reads the delivery as a performance. People can't always name what they sense, but they feel the gap."
+          ],
+          "check": { "kind": "choice", "prompt": "In the 7-Second Scan, what does congruence mean?", "options": ["Whether a person is likable", "Whether what's presented is real or a managed performance", "Whether a person has the skill for the job"], "answer": 1, "note": "Warmth is trust in intent. Congruence is whether the signal is real at all." }
+        },
+        {
+          "title": "Release",
+          "paragraphs": [
+            "Most people live inside a constraint system built over years, for good reasons, in places where being fully yourself carried a real cost. The problem is that it doesn't switch off once the place is safe.",
+            "The constrained person reads the room, then decides who to be. It feels safer, and it comes across as less compelling, less trustworthy and less influential. The released person already knows who they are and shows up as that person without editing for the audience.",
+            "The work is subtraction, not addition. You are not trying to become someone new. You are trying to stop preventing yourself from showing up.",
+            "This is not permission to be unfiltered or to drop professional standards. Authenticity without calibration is just noise.",
+            "In class, the Partner Trust Statement [NOLAN: sign-off — keep, change or cut]: facing a partner, say \"I trust that you are exactly who you're presenting to be right now.\" Your partner either accepts it or names what stops them. Then switch."
+          ],
+          "check": { "kind": "choice", "prompt": "Why does the constraint system keep running where it's no longer needed?", "options": ["People enjoy being constrained", "It was built as protection and doesn't switch off by itself", "Organizations punish authenticity"], "answer": 1, "note": "It outlives the threat that built it." }
+        },
+        {
+          "title": "Truth as signal",
+          "paragraphs": [
+            "Presenting truthfully does two things at once. Outward, it lands with an impact a performed version can't copy. Inward, it builds a self-assurance that outside approval never does. Every time you edit yourself, you quietly tell yourself the real version isn't acceptable, and that message compounds.",
+            "Organizational psychologist Tasha Eurich reports that about 95% of people believe they are self-aware, while her research suggests only 10–15% actually are. Research on authenticity links consistency between inner states and outward expression with higher self-esteem and better relationships. [NOLAN: sign-off — these two sources came from the expanded teaching guide] The benefit comes from being authentic, not from being seen as authentic.",
+            "A correction the program holds itself to: the popular claim that a two-minute \"power pose\" changes testosterone and cortisol did not hold up when it was tested again. What does hold up is the psychological part: open, expansive posture makes people feel more confident. Use that, and drop the hormones.",
+            "On the eve of D-Day, with the outcome unknown, Dwight D. Eisenhower wrote a short note to release only if the landings failed, accepting full responsibility in advance. It was never needed. The point is not confidence; it is an honest account of responsibility, written before the outcome could tell him what story to prefer. [NOLAN: sign-off — confirm the anchor, and check any quoted wording against the original at the National Archives]"
+          ],
+          "exercise": {
+            "title": "The Identity Release Audit [NOLAN: sign-off — or Identity Calibration Audit]",
+            "steps": [
+              "Name three qualities you edit or suppress at work, not because they're inappropriate but because you've decided the room won't receive them well.",
+              "Where did each constraint come from?",
+              "What has suppressing it cost you, in relationships, leadership and self-assurance?",
+              "Describe the released version of you in a high-stakes setting: not ideal, actual.",
+              "Name one place this week where you will release one constraint on purpose, and what you'll allow that you've been editing out."
+            ]
+          },
+          "check": { "kind": "oral", "prompt": "In 60 seconds, out loud: explain to someone who missed class why the inward effect of truthfulness compounds." }
+        }
+      ],
+      "closing_law": "Calibration is respect. Self-awareness is power. Authenticity without calibration is noise. Calibration without authenticity is manipulation. [NOLAN: sign-off — short source law, as used in the deck]",
+      "sources": [
+        "Ambady, N., & Rosenthal, R. (1993). Half a minute: Predicting teacher evaluations from thin slices of nonverbal behavior and physical attractiveness. Journal of Personality and Social Psychology, 64(3), 431–441.",
+        "Eurich, T. (2018). What self-awareness really is (and how to cultivate it). Harvard Business Review.",
+        "Kernis, M. H., & Goldman, B. M. (2006). A multicomponent conceptualization of authenticity. Advances in Experimental Social Psychology, 38, 283–357.",
+        "Carney, D. R., Cuddy, A. J. C., & Yap, A. J. (2010). Power posing. Psychological Science, 21(10), 1363–1368; Ranehill, E., et al. (2015). Assessing the robustness of power posing. Psychological Science, 26(5), 653–656.",
+        "Eisenhower's unreleased \"in case of failure\" note, June 1944, U.S. National Archives."
+      ]
+    },
+    {
+      "n": 17,
+      "title": "Identity Development",
+      "hook": "You're more than your AFSC.",
+      "objective": "Given the Identity Declaration, you will author a defined, stable identity narrative, and build the capacity to examine and rebuild your sense of self from within as circumstances change.",
+      "chapters": [
+        {
+          "title": "Built, not discovered",
+          "paragraphs": [
+            "Who are you? Not your rank. Not your role. Not your section. Not what you've been told you are. Who are you, authored by you, on purpose?",
+            "You are not finding yourself. You are building yourself, one decision, one commitment, one repeated behavior at a time. Identity isn't a fixed essence waiting to be uncovered. It is a construction that never stops."
+          ],
+          "list": ["Every choice is building material.", "Every repeated behavior is a structural element.", "Every belief you accept about yourself is a load-bearing wall."],
+          "after": ["That is why identity holds up better than goals or rules. Goals end and rules get broken, but an identity that is chosen and reinforced becomes the default you fall back to under pressure."],
+          "check": { "kind": "choice", "prompt": "Why does identity-based behavior outlast goal-based behavior?", "options": ["Identity is fixed at birth", "Goals end and rules break, while a reinforced identity becomes the default", "It takes less effort"], "answer": 1, "note": "Identity is built, not fixed." }
+        },
+        {
+          "title": "From awareness to authorship",
+          "paragraphs": ["A sense of self develops in stages, and most people stop before the one that holds."],
+          "list": [
+            "Self-awareness: knowing your patterns, tendencies and reactions. Necessary, not enough.",
+            "Self-definition: a stable sense of who you are that doesn't depend on approval. Where most people stop: stable, but never chosen.",
+            "Self-authorship: examining yourself from within, sorting what is truly yours from what you absorbed, and rebuilding on purpose."
+          ],
+          "after": [
+            "Rank changes identity. A move changes identity. Separation changes identity, sometimes catastrophically, for people who never built a self underneath the job. Self-authorship is the level those changes can't take, because they never gave it to you.",
+            "Psychologist James Marcia described identity by two things, exploration and commitment. Commitment without exploration he called foreclosure: an inherited identity, never examined. Exploration followed by deliberate commitment he called achievement. Dan McAdams' research on narrative identity found that people who tell their life as a coherent story, honest about difficulty and clear about meaning, tend to show greater wellbeing and act more in line with their values."
+          ],
+          "check": { "kind": "sort", "prompt": "Below the Frost Line: sort the pieces of who you are. Above the line, what orders, separation, injury or loss could freeze, crack or take away. Below the line, what no pressure can move. Pressure can't move what's dug deep enough." }
+        },
+        {
+          "title": "Sovereign character",
+          "paragraphs": [
+            "Character is what you do when no one is watching. Sovereign character means your private standard is higher than your public one. Every time you act differently in private than in public, you open a gap, and the gap compounds into eroded self-trust. It isn't harmless just because nobody sees it.",
+            "Frederick Douglass taught himself to read and write while enslaved, in a country where teaching enslaved people to read was widely banned precisely because literacy was a road to freedom. He then wrote his own account of his life, in his own words, in 1845. Writing that narrative wasn't incidental to his freedom: it was the act of authoring a self the world around him refused to grant. [NOLAN: sign-off — anchor adopted from the expert plan, not your source]"
+          ],
+          "exercise": {
+            "title": "The Identity Declaration",
+            "steps": [
+              "What identity did you inherit, from family, rank, peers, environment or culture, that you've been running on without choosing it? Name three elements.",
+              "Who have you been becoming? Give the behavioral evidence, not what you intended.",
+              "(Private) Write five completions of \"I am a person who…\". Each must be a standard you hold regardless of audience or outcome.",
+              "(Private) Where is the biggest gap between your declaration and your private behavior? Name one behavior.",
+              "Describe the fully realized you in ten years, across every major part of life, in present tense: who you are, not what you have."
+            ],
+            "note": "Steps 3 and 4 are never collected, reviewed or discussed."
+          },
+          "check": { "kind": "artifact", "prompt": "Rebuild the building-materials frame as your own one-page blueprint: three materials you've laid, and one wall you're replacing." }
+        }
+      ],
+      "closing_law": "You are not finding yourself. You are building yourself. Every choice is a building material. Every kept private standard is a load-bearing wall. [NOLAN: sign-off — voice; full version in the M17 deck]",
+      "sources": [
+        "Marcia, J. E. (1966). Development and validation of ego-identity status. Journal of Personality and Social Psychology, 3(5), 551–558.",
+        "McAdams, D. P., & McLean, K. C. (2013). Narrative identity. Current Directions in Psychological Science, 22(3), 233–238.",
+        "Douglass, F. (1845). Narrative of the Life of Frederick Douglass, an American Slave, Written by Himself."
+      ]
+    }
+  ]
+}

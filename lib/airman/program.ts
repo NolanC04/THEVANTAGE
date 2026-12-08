@@ -1,8 +1,8 @@
 // AAPEX structure: 24 modules, 3 phases of 8, 8 pilot sessions (session k = modules k, k+8, k+16).
 export const PHASES = [
-  { key: "shield", n: 1, name: "Resilient Foundations", emblem: "Shield", light: "dawn" },
-  { key: "sword", n: 2, name: "Efficacy Impacts", emblem: "Sword", light: "midday" },
-  { key: "star", n: 3, name: "Polymathy Application", emblem: "Star", light: "dusk" },
+  { key: "shield", n: 1, name: "Resilient Foundations", emblem: "Reflect", light: "dawn" },
+  { key: "sword", n: 2, name: "Efficacy Impacts", emblem: "Reveal", light: "midday" },
+  { key: "star", n: 3, name: "Polymathy Application", emblem: "Resolve", light: "dusk" },
 ] as const;
 export type PhaseKey = (typeof PHASES)[number]["key"];
 export const phaseOf = (n: number) => PHASES[Math.floor((n - 1) / 8)];
@@ -66,6 +66,7 @@ export interface ModuleContent {
   check?: string[]; // three written questions, answered from memory
   recall_prompt?: string; // this module's recall rep (day 2, 7 or 21 by phase)
   lineup?: LineupContent; // carried on the lineup's Phase 1 module only
+  booklet?: Booklet; // the written source behind the videos (content/aapex/booklets.json)
 }
 
 export interface Dilemma { scenario: string; options: string[]; tension: string }
@@ -82,6 +83,17 @@ export interface Framework {
   items_prompt?: string;
   reveal: string;
 }
+export type BookletCheckKind = "choice" | "written" | "oral" | "sort" | "artifact";
+export interface BookletCheck { kind: BookletCheckKind; prompt: string; options?: string[]; answer?: number; note?: string }
+export interface BookletChapter {
+  title: string;
+  paragraphs: string[];
+  list?: string[];
+  after?: string[];
+  exercise?: { title: string; lead?: string; steps: string[]; note?: string };
+  check?: BookletCheck;
+}
+export interface Booklet { objective?: string; chapters: BookletChapter[]; closing_law?: string; sources: string[] }
 export interface LineupContent {
   name: string;
   hook: string;
@@ -103,5 +115,5 @@ export interface ModuleRow {
 }
 
 /** Fields learners may receive. Facilitator opener and the closing draft never leave the server for learners. */
-export const LEARNER_FIELDS: (keyof ModuleContent)[] = ["title", "arc", "dlo", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "summary", "quote", "scene", "reads", "quick_check", "roleplay", "daily_rep", "focus_skill", "dilemmas", "framework", "check", "recall_prompt", "lineup"];
+export const LEARNER_FIELDS: (keyof ModuleContent)[] = ["title", "arc", "dlo", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "summary", "quote", "scene", "reads", "quick_check", "roleplay", "daily_rep", "focus_skill", "dilemmas", "framework", "check", "recall_prompt", "lineup", "booklet"];
 export const gap = (what: string) => `[NOLAN: ${what}]`;

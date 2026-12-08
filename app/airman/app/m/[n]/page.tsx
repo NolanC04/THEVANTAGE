@@ -10,6 +10,7 @@ import { FrameworkShelf } from "@/components/frameworks/FrameworkCard";
 import { frameworksForModule } from "@/lib/frameworks/registry";
 import { airmanSaved } from "@/lib/frameworks/entries";
 import { ShiftForm } from "@/components/feedback/ShiftForm";
+import { Booklet } from "@/components/airman/Booklet";
 
 export default async function ModulePage({ params }: { params: Promise<{ n: string }> }) {
   const n = Number((await params).n);
@@ -51,10 +52,12 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
       practice={<FrameworkShelf frameworks={practiceFw} admin={isAdmin(p)} eyebrowClass="k" title="PRACTICE · ON YOUR OWN" saved={savedFw} save={{ endpoint: "/api/airman/frameworks/save", moduleNumber: n }} />}
     />
   );
-  if (!finished) return player;
+  const booklet = learner.booklet ? <Booklet code={code(n)} title={learner.title ?? m.content.title ?? code(n)} booklet={learner.booklet} /> : null;
+  if (!finished) return (<>{player}{booklet}</>);
   return (
     <>
       {player}
+      {booklet}
       <section id="feedback" className="page" aria-labelledby="fb-h" style={{ ["--fb-on" as string]: "var(--color-bg, #f4efe4)", ["--fb-inset" as string]: "rgba(31,58,44,.07)" }}>
         <div className="card" style={{ display: "grid", gap: 10 }}>
           <span className="k">AFTER {code(n)} · TWO MINUTES</span>

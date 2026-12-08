@@ -26,7 +26,7 @@ test("content: 8 lineups, trio k/k+8/k+16, recall on day 2/7/21 by phase, no cli
     assert.deepEqual(l.modules, trio(l.n));
     assert.deepEqual(l.recall.map((r) => [r.day, r.module]), trio(l.n).map((n) => [recallDayOf(n), n]));
   }
-  assert.equal(lineups[0].name, "Be a better you, before they are too");
+  assert.equal(lineups[0].name, "Be a better you, the first thing to do");
   const all = JSON.stringify([mods, lineups]);
   assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment/i.test(all), false);
 });
@@ -90,4 +90,19 @@ test("huddles of about five, stable", () => {
   assert.ok(g.every((x) => x.length === 5));
   assert.deepEqual(huddles([...m].reverse()), g);
   assert.equal(week0Done({ signedIn: true, cohort: true, agreement: true, t0: false }), false);
+});
+
+test("booklets: Lineup 1 modules, three chapters each, choice checks answerable, sources, no clinical words", () => {
+  const b = read("booklets.json").booklets as { n: number; hook: string; chapters: { title: string; paragraphs: string[]; check?: { kind: string; options?: string[]; answer?: number } }[]; sources: string[] }[];
+  assert.deepEqual(b.map((x) => x.n), trio(1));
+  for (const m of b) {
+    assert.ok(m.hook, `M${m.n} hook`);
+    assert.equal(m.chapters.length, 3, `M${m.n} chapters`);
+    for (const ch of m.chapters) {
+      assert.ok(ch.title && ch.paragraphs.length, `M${m.n} chapter text`);
+      if (ch.check?.kind === "choice") assert.ok(ch.check.options && ch.check.answer! >= 0 && ch.check.answer! < ch.check.options.length, `M${m.n} answer`);
+    }
+    assert.ok(m.sources.length > 0, `M${m.n} sources`);
+  }
+  assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment/i.test(JSON.stringify(b)), false);
 });

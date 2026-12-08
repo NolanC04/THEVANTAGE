@@ -52,7 +52,7 @@ export default async function ClassRoom() {
           </tbody></table>
         )}
         <Form endpoint="/api/airman/cohorts" reload submit="Create cohort" fields={[
-          { name: "name", label: "Cohort name", required: true, help: "e.g. Lineup 1 · Be a better you, before they are too · Group A" },
+          { name: "name", label: "Cohort name", required: true, help: "e.g. Lineup 1 · Be a better you, the first thing to do · Group A" },
           { name: "code", label: "Cohort code", required: true, help: "4 to 12 letters, numbers or dashes, e.g. FROST-A. Members type this." },
         ]} />
       </section>
