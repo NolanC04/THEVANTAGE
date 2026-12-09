@@ -120,6 +120,9 @@ export async function POST(req: Request) {
         throw new HttpError(400, "Unknown action.");
     }
   } catch (e) {
+    // Loud and specific until the draft migration is applied.
+    if (/removed_at|facilitator_id|lineups/.test((e as Error).message ?? ""))
+      return fail(new HttpError(503, "This needs database migration 20261209000000 (remove, facilitator, material set). Nothing was changed."));
     return fail(e);
   }
 }
