@@ -3,9 +3,11 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchWithRetry, LoudFailure } from "@/lib/airman/fetchWithRetry";
 import { LoudError } from "@/components/airman/LoudError";
+import { LaunchpadPage } from "@/components/airman/LaunchpadPage";
+import type { Page } from "@/lib/airman/launchpad";
 
 type Current = { i: number; t: string; part: string; module: number | null; label: string; learner: string };
-type Live = { code: string; step: number; total: number; current: Current; next: string | null } | null;
+type Live = { code: string; step: number; total: number; current: Current; next: string | null; page: Page | null } | null;
 
 /** Phone-first in-class view. Follows the step the facilitator pushes; checks every 5 seconds. */
 export function LiveView() {
@@ -43,12 +45,13 @@ export function LiveView() {
         <span className="k">CLASS {live.code}</span>
       </div>
       <div aria-hidden="true" style={{ height: 4, background: "var(--color-border)" }}><div style={{ width: `${pct}%`, height: 4, background: "var(--color-primary)" }} /></div>
-      <span className="k">{c.label.toUpperCase()}</span>
-      <h1 style={{ fontSize: 26, margin: 0 }}>{c.learner}</h1>
-      {c.module && (
-        <div style={{ display: "grid", gap: 8 }}>
-          <Link className="btn" href={`/airman/app/m/${c.module}${c.part === "booklet" ? "#booklet" : ""}`}>{c.part === "booklet" ? "Open the booklet" : "Open the module"}</Link>
-        </div>
+      {live.page ? (
+        <LaunchpadPage key={live.step} page={live.page} live />
+      ) : (
+        <>
+          <span className="k">{c.label.toUpperCase()}</span>
+          <h1 style={{ fontSize: 26, margin: 0 }}>{c.learner}</h1>
+        </>
       )}
       {live.next && <p className="help" style={{ margin: 0 }}>Next: {live.next}. Your facilitator moves the room.</p>}
     </div>

@@ -1,0 +1,373 @@
+{
+ "lineups": {
+  "1": {
+   "n": 1,
+   "source": "Launchpad Lineup 1 decks (Drive, 9 Dec 2026)",
+   "modules": {
+    "1": {
+     "phase": "Reflect",
+     "hook": "Stop counting days. Start counting what's working.",
+     "plate": "/images/paintings/ridge-first-light.jpg",
+     "plate_name": "First light",
+     "lesson": {
+      "plate": "/images/paintings/brass-scales-candlelight.jpg",
+      "plate_name": "The scales",
+      "cards": [
+       {
+        "kicker": "The wiring",
+        "title": "Bad weighs heavier than good",
+        "body": "Across hundreds of studies, bad events registered more strongly than good events of the same size. A harsh comment outweighs a compliment. A lost twenty hurts more than a found twenty pleases.",
+        "cite": "Baumeister et al., 2001 · Rozin & Royzman, 2001"
+       },
+       {
+        "kicker": "The wiring",
+        "title": "The reflex outlives its use",
+        "body": "For most of history, the one who noticed the rustle in the grass lived to notice the next one. Left unchecked, the same machinery narrows attention, keeps stress running in the background, and wears down the capacity to register anything good."
+       },
+       {
+        "kicker": "The turn",
+        "title": "The problem is not you.",
+        "body": "The problem is the wiring. And wiring can be trained."
+       },
+       {
+        "kicker": "A working definition",
+        "title": "perception",
+        "body": "What your attention selects, before you decide what it means. Trained every day, on purpose or by default. Gratitude is the training.",
+        "cite": "Emmons & McCullough, 2003 · Fredrickson, 2001"
+       },
+       {
+        "kicker": "The practice",
+        "title": "Regular, not routine",
+        "body": "Once a week helped more than three times a week. It stayed fresh instead of becoming a chore. Pick one to three modes: a journal, prayer, self-talk, a gratitude text, a change in the words you use, a small gift of thanks.",
+        "cite": "Lyubomirsky, Sheldon & Schkade, 2005"
+       },
+       {
+        "kicker": "The practice",
+        "title": "Then make it specific",
+        "body": "“My team” does little. “He covered my post at 0300 without being asked” does a lot. Specificity is what retrains attention to find the next one."
+       }
+      ]
+     },
+     "check": {
+      "primer": "Is a bad day something that happens to you, or something you notice?",
+      "prompt": "Why does the one bad moment stand out among ten good ones?",
+      "options": [
+       "You are a negative person",
+       "Bad events register more strongly than good events of the same size",
+       "The bad moment mattered more"
+      ],
+      "answer": 1,
+      "note": "The event isn't bigger. The wiring weighs it heavier."
+     },
+     "booklet": {
+      "primer": "A line you'd push back on is a line you actually read.",
+      "chapters": [
+       "The wiring",
+       "Perception is a trainable skill, with Frankl as witness",
+       "The practice, and the 24-Hour Gratitude Audit"
+      ]
+     },
+     "scenarios": [
+      {
+       "primer": "Every report is a choice of order. What you say first is what the listener keeps, and what you rehearse.",
+       "title": "Shift change",
+       "plate": "/images/paintings/figure-lit-from-one-side.jpg",
+       "text": "Your flight just finished a 12-hour shift that went smoothly. The incoming lead asks how it went. The honest answer is “fine”, but your mind keeps replaying the one radio call you fumbled.",
+       "options": [
+        "Mention the fumbled call first, then the rest",
+        "Report what worked, then the call as one item to fix",
+        "Say “fine” and move on"
+       ]
+      },
+      {
+       "primer": "Can something forced still be true?",
+       "title": "Roll call",
+       "plate": "/images/paintings/circle-planting-seedling.jpg",
+       "text": "Your supervisor asks the flight to each name one good thing from the week. Half the flight groans. You think it's forced, but you also noticed your wingman covered a post for you without being asked.",
+       "options": [
+        "Name your wingman's cover, specifically",
+        "Give a safe, general answer",
+        "Pass, since forced gratitude is fake"
+       ]
+      }
+     ],
+     "almanac": {
+      "primer": "You can't move what you haven't put on paper.",
+      "title": "The 24-Hour Gratitude Audit",
+      "lead": "In the last 24 hours, what is something you are grateful for, and what went well?",
+      "steps": [
+       "Why did it go well?",
+       "Why is it meaningful?",
+       "How did others contribute?",
+       "How does this practice build resilience?",
+       "What was challenging about it, and why?"
+      ],
+      "private": null,
+      "closing": [
+       "Stop counting days.",
+       "Start counting what's working."
+      ]
+     },
+     "between": [
+      [
+       "Try one mode",
+       "Note which one and how it felt."
+      ],
+      [
+       "Move one across the line",
+       "Once a day, notice value first, on purpose. No streak to keep."
+      ]
+     ]
+    },
+    "9": {
+     "phase": "Reveal",
+     "hook": "Be the same person in and out of uniform.",
+     "plate": "/images/paintings/figure-doorway-golden-light.jpg",
+     "plate_name": "The doorway",
+     "lesson": {
+      "plate": "/images/paintings/leader-before-company.jpg",
+      "plate_name": "Before the company",
+      "cards": [
+       {
+        "kicker": "The 7-second scan",
+        "title": "Before you speak, you have already communicated",
+        "body": "Your posture. Your eye contact. The pace you walked in at. Within seconds the room has decided."
+       },
+       {
+        "kicker": "The 7-second scan",
+        "title": "Three questions the room answers first",
+        "body": "Warmth: can I trust this person? Competence: can this person deliver? Congruence: is what I'm seeing real, or managed? Congruence decides whether the other two are believed.",
+        "cite": "Ambady & Rosenthal, 1993"
+       },
+       {
+        "kicker": "Release",
+        "title": "Constrained or released",
+        "body": "Constrained reads the room, then decides who to be: it feels safer and comes across as less trustworthy. Released already knows who they are and shows up as that person. The constraint was built for good reasons. It just doesn't switch off once the place is safe."
+       },
+       {
+        "kicker": "The turn",
+        "title": "The work is subtraction, not addition.",
+        "body": "Stop preventing yourself from showing up."
+       },
+       {
+        "kicker": "A working definition",
+        "title": "congruence",
+        "body": "When what you show matches what you hold. Style can change by room. What you stand for can't."
+       },
+       {
+        "kicker": "Truth as signal",
+        "title": "Truth works in two directions",
+        "body": "Outward, it lands with an impact a performed version can't copy. Inward, every edit tells you the real version isn't acceptable, and that message compounds. A correction we hold ourselves to: open posture helps you feel confident, but the claim that it changes your hormones didn't hold up.",
+        "cite": "Kernis & Goldman 2006 · Carney 2010 · Ranehill 2015"
+       }
+      ]
+     },
+     "check": {
+      "primer": "What did you decide about the last new face in your section, and how fast?",
+      "prompt": "In the 7-Second Scan, what does congruence mean?",
+      "options": [
+       "Whether a person is likable",
+       "Whether what's presented is real or a managed performance",
+       "Whether a person has the skill for the job"
+      ],
+      "answer": 1,
+      "note": "Warmth is trust in intent. Congruence is whether the signal is real at all."
+     },
+     "booklet": {
+      "primer": "You can adapt to a room without performing for it.",
+      "chapters": [
+       "The 7-Second Scan",
+       "Release, and the Partner Trust Statement",
+       "Truth as signal, and the Identity Release Audit"
+      ]
+     },
+     "scenarios": [
+      {
+       "primer": "Boards hear the safe answer all day. They remember the true one.",
+       "title": "The board",
+       "plate": "/images/paintings/ruined-aqueducts.jpg",
+       "text": "In a board interview, you're asked about a weakness. The rehearsed answer is “I work too hard.” The true answer is that you avoid conflict.",
+       "options": [
+        "Give the rehearsed answer",
+        "Give the true answer and what you're doing about it",
+        "Pick a smaller, safer weakness"
+       ]
+      },
+      {
+       "primer": "Is changing how you talk the same as changing who you are?",
+       "title": "Two rooms",
+       "plate": "/images/paintings/velvet-chaise-stone-room.jpg",
+       "text": "You act one way with your flight and another way with leadership. A friend calls it two-faced. You call it professional.",
+       "options": [
+        "Your friend is right, change it",
+        "You're right, it's context",
+        "Keep the context, keep the values the same"
+       ]
+      }
+     ],
+     "almanac": {
+      "primer": "Every edit tells you the real version isn't acceptable.",
+      "title": "The Identity Release Audit",
+      "lead": null,
+      "steps": [
+       "Name three qualities you edit at work because you've decided the room won't receive them.",
+       "Where did each constraint come from?",
+       "What has suppressing it cost you?",
+       "Describe the released you in a high-stakes setting: not ideal, actual.",
+       "Name one place this week you'll release one constraint on purpose."
+      ],
+      "private": null,
+      "closing": [
+       "Calibration is respect. Self-awareness is power.",
+       "Authenticity without calibration is noise.",
+       "Calibration without authenticity is manipulation."
+      ]
+     },
+     "between": [
+      [
+       "Release one constraint",
+       "One place, on purpose, this week."
+      ],
+      [
+       "Same in both rooms",
+       "Notice one value you kept, and one you didn't."
+      ]
+     ]
+    },
+    "17": {
+     "phase": "Resolve",
+     "hook": "You're more than your AFSC.",
+     "plate": "/images/paintings/smith-forging-golden-figure.jpg",
+     "plate_name": "The forge",
+     "lesson": {
+      "plate": "/images/paintings/hand-gripping-stone-hammer.jpg",
+      "plate_name": "The hammer",
+      "cards": [
+       {
+        "kicker": "Built, not discovered",
+        "title": "Who are you? Authored by you, on purpose?",
+        "body": "Not your rank. Not your role. Not your section. Not what you've been told you are."
+       },
+       {
+        "kicker": "Built, not discovered",
+        "title": "You are building yourself",
+        "body": "Every choice is building material. Every repeated behavior is a structural element. Every belief you accept about yourself is a load-bearing wall. Goals end. Rules get broken. A chosen, reinforced identity becomes the default you fall back to under pressure."
+       },
+       {
+        "kicker": "From awareness to authorship",
+        "title": "Three stages. Most people stop at two.",
+        "body": "Self-awareness: knowing your patterns. Necessary, not enough. Self-definition: a stable sense of self that doesn't need approval. Stable, but never chosen. Self-authorship: sorting what's yours from what you absorbed, and rebuilding on purpose. What change can't take."
+       },
+       {
+        "kicker": "The turn",
+        "title": "Orders change. Rank changes. Separation comes.",
+        "body": "Self-authorship is what those changes can't take."
+       },
+       {
+        "kicker": "Exploration and commitment",
+        "title": "Inherited or authored",
+        "body": "Foreclosure: commitment without exploration, received and never examined. Achievement: exploration, then deliberate commitment, examined and then chosen. People who tell their life as a coherent, honest story tend to act more in line with their values.",
+        "cite": "Marcia, 1966 · McAdams & McLean, 2013"
+       },
+       {
+        "kicker": "The lineup's image",
+        "title": "Below the frost line",
+        "body": "Above it: my rank, my job, my unit, my fitness, my reputation. Below it: my values, how I treat people, my word. Pressure can't move what's dug deep enough."
+       }
+      ]
+     },
+     "check": {
+      "primer": "If your job ended tomorrow, what would be left to say about you?",
+      "prompt": "Why does identity-based behavior outlast goal-based behavior?",
+      "options": [
+       "Identity is fixed at birth",
+       "Goals end and rules break, while a reinforced identity becomes the default",
+       "It takes less effort"
+      ],
+      "answer": 1,
+      "note": "Identity is built, not fixed."
+     },
+     "booklet": {
+      "primer": "A belief you've examined is stronger than one you've only received, even if it's the same belief.",
+      "chapters": [
+       "Built, not discovered",
+       "From awareness to authorship",
+       "Sovereign character, and the Identity Declaration"
+      ]
+     },
+     "scenarios": [
+      {
+       "primer": "Every Airman separates. Some leave with a self underneath the job.",
+       "title": "Six months out",
+       "plate": "/images/paintings/crag-misted-valley-aqueduct.jpg",
+       "text": "You're six months from separation. People keep asking what you'll be after. You don't know.",
+       "options": [
+        "Pick something now to have an answer",
+        "Say you're still exploring",
+        "Say what stays the same about you whatever you do next"
+       ]
+      },
+      {
+       "primer": "Who is watching when no one is watching?",
+       "title": "The corner",
+       "plate": "/images/paintings/hands-cupped-warm-glow.jpg",
+       "text": "No one would ever know if you cut a corner on a solo task tonight. It would save an hour.",
+       "options": [
+        "Cut it, no one checks",
+        "Do it right because you would know",
+        "Do it right because someone might check"
+       ]
+      }
+     ],
+     "almanac": {
+      "primer": "Character is what you do when the only witness is you.",
+      "title": "The Identity Declaration",
+      "lead": null,
+      "steps": [
+       "Name three elements of an identity you inherited and run on without choosing.",
+       "Who have you been becoming? Behavioral evidence, not intentions.",
+       "Private: write five “I am a person who…” standards you hold regardless of audience.",
+       "Private: where is the biggest gap between that and your private behavior?",
+       "Describe the realized you in ten years, present tense: who you are, not what you have."
+      ],
+      "private": "Steps 3 and 4 are never collected or discussed.",
+      "closing": [
+       "You are not finding yourself.",
+       "You are building yourself.",
+       "Every choice is a building material.",
+       "Every kept private standard is a load-bearing wall."
+      ]
+     },
+     "between": []
+    }
+   },
+   "close": {
+    "line": "Pressure can't move what's dug deep enough.",
+    "field_set_lead": "Pick one moment when pressure arrives: a hard shift, bad news, a conflict. In that moment:",
+    "field_set": [
+     [
+      "M01",
+      "Name one thing of value still present."
+     ],
+     [
+      "M09",
+      "Act the same way you would in front of anyone."
+     ],
+     [
+      "M17",
+      "Decide from something below the frost line."
+     ]
+    ],
+    "report": "Report back on Launchpad: what you did when the pressure came, in one to three sentences."
+   },
+   "next": {
+    "lineup": 2,
+    "dates": [
+     "Group A · Tue 20 Apr 2027",
+     "Group B · Thu 29 Apr 2027"
+    ],
+    "detail": "1700–2100 · Food on the table · 15 seats per group"
+   }
+  }
+ }
+}

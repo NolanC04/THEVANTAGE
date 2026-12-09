@@ -3,6 +3,7 @@ import { canFacilitate } from "@/lib/airman/auth";
 import { store } from "@/lib/airman/store";
 import type { ClassSession } from "@/lib/airman/access";
 import { runOfShow, lineupOfSession } from "@/lib/airman/runofshow";
+import { launchpadPage } from "@/lib/airman/launchpad";
 import { ok, fail } from "@/lib/airman/api";
 
 type Live = ClassSession & { step?: number; step_at?: string | null };
@@ -28,7 +29,9 @@ export async function GET(req: Request) {
       const joins = await db.list("class_joins", { class_session_id: s.id });
       return ok({ live: { id: s.id, code: s.code, step: i, steps, joined: joins.length } });
     }
-    return ok({ live: { code: s.code, step: i, total: steps.length, current: strip(steps[i]), next: i < steps.length - 1 ? steps[i + 1].label : null } });
+    if (p.role === "comparison") return ok({ live: null });
+    const k = lineupOfSession(s.module_numbers)!;
+    return ok({ live: { code: s.code, step: i, total: steps.length, current: strip(steps[i]), next: i < steps.length - 1 ? steps[i + 1].label : null, page: launchpadPage(k, i) } });
   } catch (e) {
     return fail(e);
   }

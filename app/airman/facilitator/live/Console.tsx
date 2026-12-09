@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { fetchWithRetry, postJSON, LoudFailure } from "@/lib/airman/fetchWithRetry";
 import { LoudError } from "@/components/airman/LoudError";
 
-type Step = { i: number; t: string; label: string; learner: string; cue: string };
+type Step = { i: number; t: string; min: number; label: string; learner: string; cue: string };
 type Live = { id: string; code: string; step: number; steps: Step[]; joined: number } | null;
 
 /** Facilitator console: pushes one step at a time to every joined phone. */
@@ -49,7 +49,7 @@ export function Console({ id }: { id?: string }) {
         <span className="k">{live.joined} JOINED</span>
       </div>
       <section className="card" style={{ display: "grid", gap: 10 }}>
-        <span className="k">ON EVERY PHONE NOW · {cur.t}</span>
+        <span className="k">ON EVERY PHONE NOW · {cur.t} · {cur.min} MIN</span>
         <h1 style={{ fontSize: 26, margin: 0 }}>{cur.label}</h1>
         <p style={{ margin: 0 }}>Phones show: {cur.learner}</p>
         <p className="help" style={{ margin: 0, fontStyle: "italic" }}>Cue: {cur.cue}</p>
@@ -62,7 +62,7 @@ export function Console({ id }: { id?: string }) {
         {live.steps.map((s) => (
           <li key={s.i} aria-current={s.i === live.step ? "step" : undefined} style={{ fontWeight: s.i === live.step ? 700 : 400, opacity: s.i < live.step ? 0.6 : 1 }}>
             <button type="button" onClick={() => void push(s.i)} disabled={busy} style={{ background: "none", border: 0, padding: 0, font: "inherit", color: "inherit", cursor: "pointer", textAlign: "left" }}>
-              {s.t} · {s.label}
+              {s.t} · {s.label} · {s.min} min
             </button>
           </li>
         ))}
