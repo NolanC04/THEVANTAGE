@@ -119,3 +119,18 @@ test("run of show: 19 steps per lineup, times ascending, learner text never carr
   assert.equal(lineupOfSession([1, 9, 17]), 1);
   assert.equal(lineupOfSession([4]), null);
 });
+
+test("launchpad: Lineup 1 pages from the 9 Dec decks, answerable checks, no facilitator text or banned words", () => {
+  const lp = read("launchpad.json").lineups["1"];
+  assert.deepEqual(Object.keys(lp.modules).map(Number).sort((a, b) => a - b), trio(1));
+  for (const m of Object.values(lp.modules) as { check: { options: string[]; answer: number }; scenarios: { options: string[] }[]; almanac: { steps: string[] }; lesson: { cards: unknown[] } }[]) {
+    assert.ok(m.check.answer >= 0 && m.check.answer < m.check.options.length);
+    assert.equal(m.scenarios.length, 2);
+    for (const s of m.scenarios) { assert.equal(s.options.length, 3); assert.equal("answer" in s, false); }
+    assert.equal(m.almanac.steps.length, 5);
+    assert.ok(m.lesson.cards.length >= 4);
+  }
+  const text = JSON.stringify(lp);
+  assert.equal(/\bCUE\b|ANSWER:|SAY:|BOOK DEVICE/.test(text), false);
+  assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment|streak/i.test(text.replace(/No streak to keep/g, "")), false);
+});
