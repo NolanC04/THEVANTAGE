@@ -86,7 +86,7 @@ function ScenarioCard({ s, i, total }: { s: Scenario; i: number; total: number }
 export function LaunchpadPage({ page, live }: { page: Page; live?: boolean }) {
   const m = page.mod;
   const mn = page.module;
-  const head = `${pad(page.i)} · ${page.t} · ${PART[page.part]}${mn ? ` · M${pad(mn)}` : ""}`;
+  const head = `${pad(page.i)} · ${page.t} · ${PART[page.part]}${mn ? ` · M${pad(mn)}` : ""} · ${page.min} min`;
   return (
     <article style={{ display: "grid", gap: 14 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>

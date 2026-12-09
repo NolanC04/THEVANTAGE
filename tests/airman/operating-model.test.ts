@@ -107,6 +107,17 @@ test("booklets: all 24 modules, three chapters each, choice checks answerable, s
   assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment|streak/i.test(JSON.stringify(b)), false);
 });
 
+test("run of show: four-hour evening, each module's play-by-play is 30% of it", async () => {
+  const { runOfShow, EVENING_MIN, MODULE_MIN } = await import("../../lib/airman/runofshow.ts");
+  for (let k = 1; k <= 8; k++) {
+    const s = runOfShow(k);
+    assert.equal(s.reduce((n, x) => n + x.min, 0), EVENING_MIN);
+    for (const n of trio(k)) assert.equal(s.filter((x) => x.module === n).reduce((a, x) => a + x.min, 0), MODULE_MIN);
+    assert.equal(MODULE_MIN / EVENING_MIN, 0.3);
+    assert.equal(s[0].t, "1700");
+  }
+});
+
 test("run of show: 19 steps per lineup, times ascending, learner text never carries the facilitator cue", async () => {
   const { runOfShow, lineupOfSession } = await import("../../lib/airman/runofshow.ts");
   for (let k = 1; k <= 8; k++) {
