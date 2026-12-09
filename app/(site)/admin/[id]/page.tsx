@@ -19,12 +19,27 @@ export default async function DraftPage({ params }: { params: Promise<{ id: stri
   if (!draft) notFound();
   const p = draft.payload as StudioloPackage;
   const { findings, target } = await previewChecks(draft);
+  const forge = (draft.payload as { forge?: { operation: string; summary: string; rationale: string; evidence_used: string[]; gaps: string[]; prompt: string; base_body_md: string } }).forge;
   return (
     <section className="wrap pt-14 md:pt-20 pb-[var(--section)] max-w-[960px]">
       <Link href="/admin" className="text-[14px]">← All drafts</Link>
       <p className="eyebrow mt-8">{p.format} · v{draft.version} · lands as {target}</p>
       <h1 className="h2 mt-4">{p.piece.title}</h1>
-      <p className="mt-4 text-[14px]" style={{ color: "var(--color-dim)" }}>Author of record (from Studiolo): {p.author_of_record} · {p.approved_at ? `approved in Studiolo ${new Date(p.approved_at).toLocaleString()}` : "first draft, not yet approved: read it, write the Closing Law, then publish"}</p>
+      <p className="mt-4 text-[14px]" style={{ color: "var(--color-dim)" }}>Author of record{forge ? "" : " (from Studiolo)"}: {p.author_of_record} · {p.approved_at ? `approved in Studiolo ${new Date(p.approved_at).toLocaleString()}` : "first draft, not yet approved: read it, write the Closing Law, then publish"}</p>
+      {forge && (
+        <div className="sheet mt-10 p-6 md:p-8 border border-[var(--color-ink)]">
+          <p className="sheet-label">FORGE · {forge.operation}{forge.prompt === "draft" ? " · draft prompt" : ""}</p>
+          <p className="title text-[24px] mt-3 mb-0">{forge.summary}</p>
+          <p className="mt-3 mb-0">{forge.rationale}</p>
+          {forge.evidence_used?.length > 0 && <ul className="mt-3 pl-5 text-[15px]">{forge.evidence_used.map((e, i) => <li key={i}>{e}</li>)}</ul>}
+          {forge.gaps?.length > 0 && <p className="mt-3 mb-0 text-[15px]">Gaps left for you: {forge.gaps.join(" · ")}</p>}
+          {forge.base_body_md && (
+            <details className="mt-4"><summary className="sheet-label cursor-pointer">The text before FORGE&apos;s change</summary>
+              <article className="mt-4 text-[15px]" dangerouslySetInnerHTML={{ __html: renderMarkdown(forge.base_body_md) }} />
+            </details>
+          )}
+        </div>
+      )}
       <div className="mt-10 rule-top pt-8">
         <h2 className="eyebrow">Public rules</h2>
         {findings.length === 0 ? (

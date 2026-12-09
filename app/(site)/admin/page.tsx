@@ -25,7 +25,7 @@ export default async function Admin() {
   const byProgram = (word: string) => drafts.filter((d) => (d.payload as StudioloPackage).piece.program?.toUpperCase() === word);
   return (
     <section className="wrap pt-14 md:pt-20 pb-[var(--section)]">
-      <p className="eyebrow">Admin · <Link href="/admin/insights">Insights: who&apos;s here and what moved →</Link></p>
+      <p className="eyebrow">Admin · <Link href="/admin/forge">FORGE: develop the material →</Link> · <Link href="/admin/insights">Insights: who&apos;s here and what moved →</Link> · <Link href="/airman/admin">Military and veterans console →</Link></p>
       <h1 className="h2 mt-6">Programs</h1>
       <div className="mt-6"><PostButton endpoint="/api/admin/programs" body={{ action: "preorder_open_all" }} label="Open every ready narrative journey for preorder" variant="line" /></div>
       <p className="body mt-4">Each narrative journey publishes on its own. Its modules appear as you publish their lesson drafts below; an unpublished module never shows publicly.</p>

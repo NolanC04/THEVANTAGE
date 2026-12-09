@@ -20,6 +20,10 @@ export default async function Admin() {
   const k = (x: number | null) => (x == null ? "—" : x.toFixed(2));
   return (
     <main className="page-wide" style={{ display: "grid", gap: 18 }}>
+      <a href="/airman/admin/forge" className="card" style={{ display: "grid", gap: 4, textDecoration: "none", color: "var(--color-ink)", borderColor: "var(--color-primary)" }}>
+        <span className="k">FORGE · DEVELOP THE MATERIAL</span>
+        <span style={{ fontWeight: 600 }}>Revise a module from feedback, progress, version notes and new information. Every run files a proposal below for your approval.</span>
+      </a>
       <section className="card" style={{ display: "grid", gap: 10 }}>
         <span className="k">MATERIAL · M01–M24</span>
         <table className="table"><thead><tr><th>Module</th><th>Title</th><th>Status</th><th>Closing Law</th></tr></thead><tbody>
@@ -35,7 +39,7 @@ export default async function Admin() {
         <BundleUpload />
       </section>
       {proposals.length > 0 && (
-        <section style={{ display: "grid", gap: 12 }}>
+        <section id="proposals" style={{ display: "grid", gap: 12 }}>
           <h2 style={{ fontSize: 18, margin: 0 }}>Pending proposals ({proposals.length})</h2>
           {proposals.map((p) => (
             <article key={p.id} className="card" style={{ display: "grid", gap: 8 }}>
