@@ -22,7 +22,7 @@ export default async function Home() {
         <div className="grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-16 items-center">
           <div className="flex flex-col gap-7">
             <p className={mono} style={{ color: "#3A3A38" }}>SHEET 01 · GREAT FALLS, MT</p>
-            <h1 className="m-0 font-medium text-[clamp(52px,7vw,88px)] leading-[.98] tracking-[-.01em]">Capable Without Certainty.</h1>
+            <h1 className="m-0 font-medium text-[clamp(44px,5.6vw,76px)] leading-[1.02] tracking-[-.01em]">The Vantage point of practical purpose.</h1>
             <p className="m-0 text-[22px] md:text-[24px] leading-[1.45] max-w-[34ch]" style={{ color: "#3A3A38" }}>
               Rewrite the defaults you were handed. Programs built as the modern book: read it, practise it, record it, prove it.
             </p>
