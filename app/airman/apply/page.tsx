@@ -17,7 +17,8 @@ export default function Apply() {
           <Form endpoint="/api/airman/apply" submit="Send application" success="Application received. Nolan answers within a week." fields={[
             { name: "name", label: "Full name", required: true },
             { name: "email", label: "Email (not .mil if you can)", type: "email", required: true },
-            { name: "unit", label: "Unit" },
+            { name: "service", label: "Service status", type: "select", required: true, options: [["", "Choose one"], ["active_duty", "Active duty"], ["guard_reserve", "Guard / Reserve"], ["civilian", "Civilian"]] },
+            { name: "unit", label: "Unit (if serving)" },
             { name: "shift", label: "Shift pattern" },
             { name: "group_pref", label: "Group preference", type: "select", options: [["", "Either"], ["A", "Group A (Tuesday)"], ["B", "Group B (Thursday)"]] },
             { name: "goal", label: "One goal for the year", type: "textarea", rows: 2 },

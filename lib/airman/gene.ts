@@ -57,3 +57,28 @@ Respond with JSON only: {"reasoning_grade": 1-5, "thinking_pattern": "short", "f
     meta: { model: env.anthropicModel, prompt_ref: genePromptRef(), prompt_sha256: prompt.sha, rubric_version: env.geneRubricVersion, input_tokens: body.usage?.input_tokens ?? null, output_tokens: body.usage?.output_tokens ?? null, latency_ms: Date.now() - started },
   };
 }
+
+/**
+ * Admin data desk. GENE answers Nolan's question from the segment snapshot only (counts and averages, no names,
+ * no entry text). Same locked prompt, same door; it states what the numbers cannot show rather than guessing.
+ */
+export async function geneAsk(question: string, snapshot: unknown): Promise<string> {
+  if (!env.anthropicKey) throw new ConfigError("ANTHROPIC_API_KEY");
+  const prompt = await genePrompt();
+  const system = `${prompt.text}
+
+---
+Context: you are on the admin data desk for the AAPEX military segment (training, not counseling; never clinical or diagnostic language).
+Answer the admin's question from the JSON snapshot only. Quote the numbers you use. If the snapshot can't answer it, say exactly what data is missing.
+Never guess a person's identity; there are no names in the data. Never plan actions ("That's SILAS's desk") or write course material ("That's FORGE's line").
+Plain prose, under 220 words.`;
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": env.anthropicKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model: env.anthropicModel, max_tokens: 700, system, messages: [{ role: "user", content: `Snapshot:\n${JSON.stringify(snapshot)}\n\nQuestion: ${question}` }] }),
+  });
+  if (!res.ok) throw new Error(`GENE call failed (${res.status}).`);
+  const body = (await res.json()) as { content: { type: string; text?: string }[]; usage?: { input_tokens: number; output_tokens: number } };
+  console.info(JSON.stringify({ at: "model-door", desk: "admin", model: env.anthropicModel, in: body.usage?.input_tokens, out: body.usage?.output_tokens }));
+  return body.content.map((c) => c.text ?? "").join("").trim();
+}

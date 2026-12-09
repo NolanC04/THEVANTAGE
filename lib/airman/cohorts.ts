@@ -23,7 +23,13 @@ export async function cohortForCode(raw: string | undefined | null): Promise<{ c
 export async function addToCohort(userId: string, classId: string) {
   const db = store();
   if (await db.get("class_members", { class_id: classId, user_id: userId })) return false;
-  await db.insert("class_members", { class_id: classId, user_id: userId, role: "cohort" });
+  try {
+    await db.insert("class_members", { class_id: classId, user_id: userId, role: "cohort" });
+  } catch (e) {
+    // A concurrent request already added them (unique index on class_id, user_id).
+    if (/duplicate|unique/i.test((e as Error).message)) return false;
+    throw e;
+  }
   return true;
 }
 

@@ -18,6 +18,7 @@ export interface Profile {
   display_name: string | null;
   consented_at: string | null;
   created_at: string;
+  removed_at?: string | null; // set when an admin cuts someone from the program; they lose access
 }
 
 const DEV_COOKIE = "apex_dev_session";
@@ -65,6 +66,7 @@ export async function currentProfile(): Promise<Profile | null> {
   const jar = await cookies();
   const code = (jar.get("apex_invite")?.value ?? ("invite" in who ? who.invite : null) ?? undefined)?.toUpperCase();
   if (existing) {
+    if (existing.removed_at && !(env.adminEmail && existing.email === env.adminEmail)) return null;
     // A returning member who entered a cohort code joins that cohort with the profile they already have.
     if (code && existing.role !== "comparison") {
       const cohort = await cohortForCode(code);

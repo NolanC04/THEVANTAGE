@@ -7,6 +7,8 @@ import { ApproveProposal, BundleUpload } from "./Material";
 import { validationSummary, rubricWritten } from "@/lib/airman/validation";
 import { env } from "@/lib/airman/env";
 
+const EDITABLE = ["title", "hook", "learn_md", "reflect_prompt", "summary", "focus_skill", "unit_outcome", "daily_rep", "facilitator_opener", "debrief", "quote", "scene", "fieldwork", "prompts", "quick_check", "dilemmas", "check", "recall_prompt"];
+
 export default async function Admin() {
   const db = store();
   const [mods, proposals, laws, s, v] = await Promise.all([
@@ -32,6 +34,15 @@ export default async function Admin() {
             return <tr key={m.id}><td>{code(m.number)}</td><td>{m.content.title ?? <span className="gap">{gap("title")}</span>}</td><td>{m.status === "published" ? `Published v${m.version}` : "Draft"}</td><td>{law?.approved ? "Authored" : "Not yet authored"}</td></tr>;
           })}
         </tbody></table>
+      </section>
+      <section className="card" style={{ display: "grid", gap: 10 }}>
+        <span className="k">EDIT MATERIAL</span>
+        <p className="help" style={{ margin: 0 }}>Change one field of one module. It files a proposal with a diff in the queue below; nothing changes until you approve it there. Lists and objects take JSON. Closing Laws have their own box.</p>
+        <Form endpoint="/api/airman/admin" extra={{ action: "material.edit" }} reload submit="Propose this edit" fields={[
+          { name: "n", label: "Module", type: "select", options: mods.map((m) => [String(m.number), `${code(m.number)} · ${m.content.title ?? "[NOLAN: title]"}`] as [string, string]) },
+          { name: "field", label: "Field", type: "select", options: EDITABLE.map((f) => [f, f.replace(/_/g, " ")] as [string, string]) },
+          { name: "value", label: "New value", type: "textarea", rows: 6, required: true },
+        ]} />
       </section>
       <section className="card" style={{ display: "grid", gap: 10 }}>
         <span className="k">IMPORT CONTENT</span>
