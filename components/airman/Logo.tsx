@@ -6,10 +6,11 @@ export function Logo({ size = 56 }: { size?: number }) {
     </svg>
   );
 }
-export function Wordmark({ small = false }: { small?: boolean }) {
+export function Wordmark({ small = false, heading = false }: { small?: boolean; heading?: boolean }) {
+  const Tag = heading ? "h1" : "div";
   return (
     <div>
-      <div className="wordmark" style={{ fontSize: small ? 18 : 34 }}>AAPEX</div>
+      <Tag className="wordmark" style={{ fontSize: small ? 18 : 34, margin: 0, fontWeight: "inherit" }}>AAPEX</Tag>
     </div>
   );
 }

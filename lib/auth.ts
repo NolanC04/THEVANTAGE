@@ -1,3 +1,4 @@
+import { cache } from "react";
 import "server-only";
 import { cookies } from "next/headers";
 import { createHmac, timingSafeEqual } from "crypto";
@@ -49,13 +50,13 @@ async function sessionIdentity(): Promise<{ id: string; email: string } | null> 
 }
 
 /** Current member, creating the members row on first sight. Null when signed out. */
-export async function currentMember(): Promise<Member | null> {
+export const currentMember = cache(async (): Promise<Member | null> => {
   const who = await sessionIdentity();
   if (!who) return null;
   const db = store();
   const existing = await db.get<Member>("members", { id: who.id });
   if (existing) return existing;
-  return db.insert<Member>("members", {
+  const row = {
     id: who.id,
     email: who.email,
     tier: "free",
@@ -65,7 +66,16 @@ export async function currentMember(): Promise<Member | null> {
     spouse_discount: false,
     stripe_customer_id: null,
     subscription_status: null,
-  });
-}
+  };
+  try {
+    return await db.insert<Member>("members", row);
+  } catch (e) {
+    // A layout and a page can both see a brand-new member in the same request; the second insert loses the race.
+    if (!/duplicate|unique/i.test((e as Error).message)) throw e;
+    const again = await db.get<Member>("members", { id: who.id });
+    if (again) return again;
+    throw e;
+  }
+});
 
 export const isAdmin = (m: Member | null) => Boolean(m && env.adminEmail && m.email === env.adminEmail);
