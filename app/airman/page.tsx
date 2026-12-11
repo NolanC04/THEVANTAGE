@@ -21,7 +21,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       <main className="page" style={{ paddingTop: 56 }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, textAlign: "center" }}>
           <Logo size={72} />
-          <Wordmark />
+          <Wordmark heading />
         </div>
         <div className="card" style={{ marginTop: 32 }}>
           {error === "invite" && <p role="alert" className="err" style={{ marginTop: 0 }}>That account isn&apos;t set up yet. Ask your facilitator for an invite code.</p>}
