@@ -19,7 +19,7 @@ export default async function ForgeMilitary() {
       <p className="help" style={{ margin: 0 }}>
         Develops the AAPEX material from what this segment learns: after-check feedback (group numbers only), progress through each module, your version notes, your direction, and any new information you paste in. FORGE proposes; you decide. Every run with a change lands in Admin as a proposal with a diff. Closing Laws stay yours.
       </p>
-      <section className="card"><ForgeDesk endpoint="/api/airman/forge" targets={targets} targetKey="module" queueHref="/airman/admin#proposals" queueLabel="Review it in Admin" /></section>
+      <section className="card"><ForgeDesk endpoint="/api/airman/forge" targets={targets} targetKey="module" queueHref="/airman/admin/material#proposals" queueLabel="Review it in Admin" /></section>
       <section className="card" style={{ display: "grid", gap: 8 }}>
         <span className="k">RECENT FORGE PROPOSALS</span>
         {runs.length === 0 ? <p style={{ margin: 0 }}>None yet.</p> : (

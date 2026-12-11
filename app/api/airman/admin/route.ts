@@ -6,6 +6,7 @@ import { env } from "@/lib/airman/env";
 import { propose } from "@/lib/airman/imports";
 import { addToCohort } from "@/lib/airman/cohorts";
 import { ok, fail, str } from "@/lib/airman/api";
+import { PASSPHRASE, PASSPHRASE_ROLES, normalizePassphrase, parseLineups, type PassphraseRole } from "@/lib/airman/cohort-rules";
 
 const ROLES: Role[] = ["learner", "assistant", "comparison", "facilitator", "rater"];
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -23,6 +24,17 @@ export async function POST(req: Request) {
       const t = await db.get<Profile>("profiles", { id: str(b.profile_id ?? b.id, 64) });
       if (!t) throw new HttpError(404, "Person not found.");
       return t;
+    };
+    const cohort = async (key = "class_id") => {
+      const c = await db.get<{ id: string; name: string }>("classes", { id: str(b[key], 64) });
+      if (!c) throw new HttpError(404, "Cohort not found.");
+      return c;
+    };
+    const passphrase = async (raw: unknown) => {
+      const code = normalizePassphrase(raw);
+      if (!PASSPHRASE.test(code)) throw new HttpError(400, "Passphrases use 4 to 12 letters, numbers or dashes, e.g. FROST-A.");
+      if (await db.get("invites", { code })) throw new HttpError(409, `${code} is already in use (or was used before). Pick another.`);
+      return code;
     };
 
     switch (b.action) {
@@ -78,12 +90,78 @@ export async function POST(req: Request) {
         return ok();
       }
       case "cohort.lineups": {
-        const class_id = str(b.class_id, 64);
-        const raw: unknown[] = Array.isArray(b.lineups) ? b.lineups : String(b.lineups ?? "").split(/[\s,]+/);
-        const lineups = [...new Set(raw.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 8))].sort((a, c) => a - c);
+        const class_id = (await cohort()).id;
+        const lineups = parseLineups(b.lineups);
         await db.update("classes", { id: class_id }, { lineups });
         await audit(p, "cohort.material_set", class_id, { lineups });
         return ok({ lineups });
+      }
+      case "cohort.create": {
+        // One step: cohort, its passphrase, and optionally its lead and material set.
+        const name = str(b.name, 80).trim();
+        if (!name) throw new HttpError(400, "Name the cohort.");
+        const code = await passphrase(b.code);
+        const fid = str(b.facilitator_id, 64) || null;
+        if (fid) {
+          const f = await db.get<Profile>("profiles", { id: fid });
+          if (!f || (f.role !== "facilitator" && f.role !== "admin")) throw new HttpError(400, "Only a facilitator or admin can lead a cohort.");
+        }
+        const lineups = parseLineups(b.lineups);
+        const c = await db.insert<{ id: string }>("classes", { name, ...(fid ? { facilitator_id: fid } : {}), ...(lineups.length ? { lineups } : {}) });
+        await db.insert("invites", { code, role: "learner", unit: null, flight: null, class_id: c.id, created_by: p.id, active: true });
+        await audit(p, "cohort.created", c.id, { code, facilitator: fid, lineups });
+        return ok({ id: c.id, code, message: `${name} created. Members join with ${code}.` });
+      }
+      case "cohort.rename": {
+        const c = await cohort();
+        const name = str(b.name, 80).trim();
+        if (!name) throw new HttpError(400, "Give it a name.");
+        await db.update("classes", { id: c.id }, { name });
+        await audit(p, "cohort.renamed", c.id, { from: c.name, to: name });
+        return ok();
+      }
+      case "cohort.code.add": {
+        // A passphrase of your choosing, or a generated one if left blank. Valid until retired.
+        const c = await cohort();
+        const role = (String(b.role || "learner")) as PassphraseRole;
+        if (!PASSPHRASE_ROLES.includes(role)) throw new HttpError(400, "Choose learner, assistant, comparison or facilitator.");
+        let code: string;
+        if (str(b.code, 20).trim()) code = await passphrase(b.code);
+        else {
+          code = newCode(role === "facilitator" ? "FAC" : "JOIN");
+          while (await db.get("invites", { code })) code = newCode("JOIN");
+        }
+        await db.insert("invites", { code, role, unit: null, flight: null, class_id: c.id, created_by: p.id, active: true });
+        await audit(p, "cohort.code_added", c.id, { code, role });
+        return ok({ code, message: `${code} now joins ${c.name} as ${role}. It stays valid until you retire it.` });
+      }
+      case "cohort.code.retire": {
+        const inv = await db.get<{ id: string; code: string; class_id: string | null }>("invites", { id });
+        if (!inv) throw new HttpError(404, "Passphrase not found.");
+        await db.update("invites", { id }, { active: false });
+        await audit(p, "cohort.code_retired", inv.class_id ?? id, { code: inv.code });
+        return ok();
+      }
+      case "cohort.close": {
+        // Closing stops new joins (every passphrase retired). Members, sessions and entries stay: pilot data is research data.
+        const c = await cohort();
+        const live = await db.list<{ id: string }>("invites", { class_id: c.id, active: true });
+        for (const i of live) await db.update("invites", { id: i.id }, { active: false });
+        await audit(p, "cohort.closed", c.id, { retired: live.length });
+        return ok({ message: `${c.name} closed to new members: ${live.length} passphrase${live.length === 1 ? "" : "s"} retired. Add a passphrase to reopen it.` });
+      }
+      case "cohort.member.move": {
+        const m = await db.get<{ id: string; user_id: string; class_id: string }>("class_members", { id });
+        if (!m) throw new HttpError(404, "Membership not found.");
+        const to = await cohort("to_class_id");
+        if (to.id === m.class_id) throw new HttpError(400, "They're already in that cohort.");
+        const t = await db.get<Profile>("profiles", { id: m.user_id });
+        if (t?.role === "comparison") {
+          if (!(await db.get("class_members", { class_id: to.id, user_id: m.user_id }))) await db.insert("class_members", { class_id: to.id, user_id: m.user_id, role: "comparison" });
+        } else await addToCohort(m.user_id, to.id);
+        await db.remove("class_members", { id: m.id });
+        await audit(p, "cohort.member_moved", to.id, { from: m.class_id, member: t?.anon_id });
+        return ok();
       }
       case "application.decide": {
         const status = String(b.status);

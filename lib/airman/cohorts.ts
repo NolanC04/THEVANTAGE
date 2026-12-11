@@ -1,8 +1,9 @@
 import "server-only";
 import { store } from "./store";
+import { PASSPHRASE } from "./cohort-rules";
 
 /** A cohort code is the cohort's public label: letters, digits and dashes, 4 to 12 characters. */
-export const COHORT_CODE = /^[A-Z0-9][A-Z0-9-]{2,10}[A-Z0-9]$/;
+export const COHORT_CODE = PASSPHRASE;
 
 export const normalizeCode = (raw: string | undefined | null) => (raw ?? "").trim().toUpperCase().slice(0, 12);
 
