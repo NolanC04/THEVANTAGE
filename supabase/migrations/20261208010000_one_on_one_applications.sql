@@ -1,4 +1,4 @@
--- Paideia 1-on-1: by application, read by Nolan. DRAFT (8 Dec 2026). Not applied to production until Nolan approves.
+-- Paideia 1-on-1: by application, read by Nolan. Applied to production 10 Dec 2026 with Nolan's approval.
 create table if not exists one_on_one_applications (
   id uuid primary key default gen_random_uuid(),
   name text not null,

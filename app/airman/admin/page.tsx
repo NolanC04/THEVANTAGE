@@ -7,6 +7,8 @@ import { ApproveProposal, BundleUpload } from "./Material";
 import { validationSummary, rubricWritten } from "@/lib/airman/validation";
 import { env } from "@/lib/airman/env";
 
+const EDITABLE = ["title", "hook", "learn_md", "reflect_prompt", "summary", "focus_skill", "unit_outcome", "daily_rep", "facilitator_opener", "debrief", "quote", "scene", "fieldwork", "prompts", "quick_check", "dilemmas", "check", "recall_prompt"];
+
 export default async function Admin() {
   const db = store();
   const [mods, proposals, laws, s, v] = await Promise.all([
@@ -20,6 +22,10 @@ export default async function Admin() {
   const k = (x: number | null) => (x == null ? "—" : x.toFixed(2));
   return (
     <main className="page-wide" style={{ display: "grid", gap: 18 }}>
+      <a href="/airman/admin/forge" className="card" style={{ display: "grid", gap: 4, textDecoration: "none", color: "var(--color-ink)", borderColor: "var(--color-primary)" }}>
+        <span className="k">FORGE · DEVELOP THE MATERIAL</span>
+        <span style={{ fontWeight: 600 }}>Revise a module from feedback, progress, version notes and new information. Every run files a proposal below for your approval.</span>
+      </a>
       <section className="card" style={{ display: "grid", gap: 10 }}>
         <span className="k">MATERIAL · M01–M24</span>
         <table className="table"><thead><tr><th>Module</th><th>Title</th><th>Status</th><th>Closing Law</th></tr></thead><tbody>
@@ -30,12 +36,21 @@ export default async function Admin() {
         </tbody></table>
       </section>
       <section className="card" style={{ display: "grid", gap: 10 }}>
+        <span className="k">EDIT MATERIAL</span>
+        <p className="help" style={{ margin: 0 }}>Change one field of one module. It files a proposal with a diff in the queue below; nothing changes until you approve it there. Lists and objects take JSON. Closing Laws have their own box.</p>
+        <Form endpoint="/api/airman/admin" extra={{ action: "material.edit" }} reload submit="Propose this edit" fields={[
+          { name: "n", label: "Module", type: "select", options: mods.map((m) => [String(m.number), `${code(m.number)} · ${m.content.title ?? "[NOLAN: title]"}`] as [string, string]) },
+          { name: "field", label: "Field", type: "select", options: EDITABLE.map((f) => [f, f.replace(/_/g, " ")] as [string, string]) },
+          { name: "value", label: "New value", type: "textarea", rows: 6, required: true },
+        ]} />
+      </section>
+      <section className="card" style={{ display: "grid", gap: 10 }}>
         <span className="k">IMPORT CONTENT</span>
         <p className="help" style={{ margin: 0 }}>Upload a JSON bundle (<code>{"{ modules: [{ n, title, … }] }"}</code>). Each module becomes a proposal with a diff. Nothing saves until you approve it. <code>npm run bundle:pilot</code> builds one from the pilot app&apos;s content.</p>
         <BundleUpload />
       </section>
       {proposals.length > 0 && (
-        <section style={{ display: "grid", gap: 12 }}>
+        <section id="proposals" style={{ display: "grid", gap: 12 }}>
           <h2 style={{ fontSize: 18, margin: 0 }}>Pending proposals ({proposals.length})</h2>
           {proposals.map((p) => (
             <article key={p.id} className="card" style={{ display: "grid", gap: 8 }}>

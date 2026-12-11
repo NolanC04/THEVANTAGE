@@ -3,6 +3,7 @@ import { currentCohort } from "@/lib/content";
 import { sendEmail, emailConfigured } from "@/lib/email";
 import { env } from "@/lib/env";
 import { ok, bad, fail, isEmail, str } from "@/lib/api";
+import { SERVICE, missingServiceColumn } from "@/lib/service";
 
 const WHERE = ["Separating from the military within a year", "Veteran", "Civilian, building something", "Between chapters"];
 
@@ -14,8 +15,16 @@ export async function POST(req: Request) {
     if (!isEmail(b.email)) return bad("That email doesn't look complete.");
     if (!WHERE.includes(where_now)) return bad("Choose where you are now.");
     if (!intends_to_build) return bad("Tell us what you intend to build.");
+    const service = SERVICE.find(([k, l]) => b.service === k || b.service === l)?.[0];
+    if (!service) return bad("Choose your service status: active duty, Guard or Reserve, or civilian.");
     const cohort = await currentCohort();
-    await store().insert("cohort_applications", { cohort_id: cohort?.id ?? null, full_name, email: b.email.trim().toLowerCase(), where_now, intends_to_build });
+    const row = { cohort_id: cohort?.id ?? null, full_name, email: b.email.trim().toLowerCase(), where_now, intends_to_build };
+    try {
+      await store().insert("cohort_applications", { ...row, service });
+    } catch (e) {
+      if (!missingServiceColumn(e)) throw e;
+      await store().insert("cohort_applications", { ...row, intends_to_build: `[${SERVICE.find(([k]) => k === service)![1]}] ${intends_to_build}` });
+    }
     // Routes to Nolan only. No auto-reply or sales sequence to the applicant.
     if (emailConfigured() && env.inquiryTo) await sendEmail(env.inquiryTo, "New cohort application", `A new cohort application is waiting in the admin queue.\n\n${env.siteUrl}/admin`);
     return ok();

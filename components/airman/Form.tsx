@@ -25,10 +25,12 @@ export function Form({ endpoint, fields, submit, success, extra, reload = false 
       return;
     }
     setState("busy");
+    setMsg("");
     try {
-      const r = await postJSON<{ redirect?: string }>(endpoint, { ...v, ...extra });
+      const r = await postJSON<{ redirect?: string; message?: string }>(endpoint, { ...v, ...extra });
+      if (r?.message) setMsg(r.message);
       if (r?.redirect) return void (window.location.href = r.redirect);
-      if (reload) return window.location.reload();
+      if (reload && !r?.message) return window.location.reload();
       setState("done");
     } catch (e) {
       const status = (e as { status?: number }).status;
@@ -37,7 +39,7 @@ export function Form({ endpoint, fields, submit, success, extra, reload = false 
       setState("error");
     }
   }
-  if (state === "done") return <p role="status" style={{ fontWeight: 600, margin: 0 }}>{success ?? "Saved."}</p>;
+  if (state === "done") return <p role="status" style={{ fontWeight: 600, margin: 0 }}>{msg || success || "Saved."}{reload && msg ? <> <button type="button" className="btn-ghost" onClick={() => window.location.reload()}>Done</button></> : null}</p>;
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); go(); }} style={{ display: "grid", gap: 14 }}>
       {fields.map((f) => (

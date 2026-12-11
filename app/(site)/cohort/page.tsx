@@ -69,6 +69,7 @@ export default async function CohortPage() {
             fields={[
               { name: "full_name", label: "Full name", autoComplete: "name" },
               { name: "email", label: "Email", type: "email", autoComplete: "email" },
+              { name: "service", label: "Service status", type: "select", options: ["Choose one", "Active duty", "Guard / Reserve", "Civilian"] },
               { name: "where_now", label: "Where you are now", type: "select", options: ["Separating from the military within a year", "Veteran", "Civilian, building something", "Between chapters"] },
               { name: "intends_to_build", label: "What you intend to build", type: "textarea" },
             ]}
