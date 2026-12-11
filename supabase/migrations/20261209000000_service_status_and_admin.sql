@@ -1,4 +1,4 @@
--- 9 Dec 2026 (DRAFT, not applied until Nolan approves).
+-- 9 Dec 2026 (applied to production 10 Dec 2026 with Nolan's approval).
 -- Service status on both cohort applications; admin console support (remove a person, cohort facilitator and material set).
 alter table cohort_applications add column if not exists service text check (service in ('active_duty','guard_reserve','civilian'));
 alter table airman_applications add column if not exists service text check (service in ('active_duty','guard_reserve','civilian'));
