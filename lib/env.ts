@@ -1,6 +1,10 @@
 // Central env access. Missing values are reported, never guessed.
 export const env = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Production sets NEXT_PUBLIC_SITE_URL. A preview has none, so sign-in links return to the preview's own branch address
+  // (Vercel sets VERCEL_BRANCH_URL / VERCEL_URL on the server) instead of falling back to Supabase's default Site URL.
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
   supabaseServiceKey: process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
