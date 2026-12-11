@@ -15,6 +15,19 @@ type Fav = { kind: "item" | "module" | "program" | "framework"; ref: string; at:
  * The Library: individual modules, videos and articles, books and the rest, one shelf each.
  * A signed-in member's own pieces (preordered narrative journeys and anything favorited) sit at the top.
  */
+// Pieces announced elsewhere on the site that aren't on the shelf yet; each links to its own page.
+const COMING = [
+  {
+    kind: "book" as LibraryKind,
+    label: "Book",
+    title: "Nocturnes, Volume One",
+    summary: "Nine short stories drawn from dreams, with black-and-white plates of the places and artifacts in them.",
+    href: "/nocturnes",
+    cover: "/images/paintings/stone-steps-lit-doorway.jpg",
+    alt: "Cover plate: stone steps rising to a lit doorway, in black and white",
+  },
+];
+
 export default async function Library({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const { type } = await searchParams;
   const showModules = !type || type === "module";
@@ -141,28 +154,44 @@ export default async function Library({ searchParams }: { searchParams: Promise<
           </div>
         )}
 
-        {type !== "module" && (items.length === 0 ? (
-          <p className="body mt-12 rule-top pt-8">{active ? "Nothing on this shelf yet." : "No videos, articles or books yet."} New pieces arrive as Nolan releases them from the studio.</p>
-        ) : (
-          <ul className="grid gap-x-8 gap-y-14 mt-14 p-0 list-none" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))" }}>
-            {items.map((i) => (
-              <li key={i.id}>
-                <Link href={`/library/${i.slug}`} className="no-underline" style={{ color: "var(--color-text)" }}>
-                  {i.cover_url && (
+        {type !== "module" && (() => {
+          const coming = COMING.filter((c) => !active || c.kind === active);
+          if (items.length === 0 && coming.length === 0)
+            return <p className="body mt-12 rule-top pt-8">Nothing on this shelf yet. New pieces arrive as Nolan releases them from the studio.</p>;
+          return (
+            <ul className="grid gap-x-8 gap-y-14 mt-14 p-0 list-none" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))" }}>
+              {items.map((i) => (
+                <li key={i.id}>
+                  <Link href={`/library/${i.slug}`} className="no-underline" style={{ color: "var(--color-text)" }}>
+                    {i.cover_url && (
+                      <div className="frame aspect-[4/3]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={i.cover_url} alt={i.cover_alt ?? ""} loading="lazy" />
+                      </div>
+                    )}
+                    <p className="eyebrow mt-5 text-[11px]">{LIBRARY_KINDS.find((k) => k.kind === i.kind)?.label}{i.tier_required === "library" ? " · Members" : ""}</p>
+                    <p className="title text-[26px] mt-2 mb-0">{i.title}</p>
+                    {i.summary && <p className="body mt-2 mb-0 text-[15px]">{i.summary}</p>}
+                  </Link>
+                  <FavoriteButton kind="item" refId={i.id} on={isFav("item", i.id)} label={i.title} signedIn={Boolean(member)} />
+                </li>
+              ))}
+              {coming.map((c) => (
+                <li key={c.href}>
+                  <Link href={c.href} className="no-underline" style={{ color: "var(--color-text)" }}>
                     <div className="frame aspect-[4/3]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={i.cover_url} alt={i.cover_alt ?? ""} loading="lazy" />
+                      <img src={c.cover} alt={c.alt} loading="lazy" style={{ filter: "grayscale(1)" }} />
                     </div>
-                  )}
-                  <p className="eyebrow mt-5 text-[11px]">{LIBRARY_KINDS.find((k) => k.kind === i.kind)?.label}{i.tier_required === "library" ? " · Members" : ""}</p>
-                  <p className="title text-[26px] mt-2 mb-0">{i.title}</p>
-                  {i.summary && <p className="body mt-2 mb-0 text-[15px]">{i.summary}</p>}
-                </Link>
-                <FavoriteButton kind="item" refId={i.id} on={isFav("item", i.id)} label={i.title} signedIn={Boolean(member)} />
-              </li>
-            ))}
-          </ul>
-        ))}
+                    <p className="eyebrow mt-5 text-[11px]">{c.label} · Coming</p>
+                    <p className="title text-[26px] mt-2 mb-0">{c.title}</p>
+                    <p className="body mt-2 mb-0 text-[15px]">{c.summary}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          );
+        })()}
       </section>
     </div>
   );

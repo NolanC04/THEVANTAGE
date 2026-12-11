@@ -9,6 +9,7 @@ import { seedData } from "./seed";
 
 export type TableName =
   | "members"
+  | "notify_requests"
   | "intake"
   | "feedback"
   | "favorites"

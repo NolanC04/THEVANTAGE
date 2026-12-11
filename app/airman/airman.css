@@ -18,9 +18,9 @@
   --color-activity: #e4ece3;
   --color-activity-border: #4f7a62;
   --color-disabled: #b8b2a4;
-  --font-display: "Cinzel", Georgia, serif;
-  --font-serif: "EB Garamond", Georgia, serif;
-  --font-ui: "Inter", system-ui, sans-serif;
+  --font-display: var(--ff-cinzel), "Cinzel", Georgia, serif;
+  --font-serif: var(--ff-garamond), "EB Garamond", Georgia, serif;
+  --font-ui: var(--ff-inter), "Inter", system-ui, sans-serif;
   min-height: 100vh;
   background: var(--color-ground);
   color: var(--color-ink);

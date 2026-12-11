@@ -1,3 +1,4 @@
+import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import lineupsJson from "@/content/aapex/lineups.json";
 import { currentCohort } from "@/lib/content";
@@ -80,7 +81,7 @@ export default async function Home() {
               </div>
               <div className="p-5 flex flex-col gap-1.5">
                 <span className="label text-[20px]">Everyone else</span>
-                <span className="text-[30px] leading-[1.1] bracket">[NOLAN: price]</span>
+                <Gap className="text-[30px] leading-[1.1] bracket" fallback={<span className="text-[24px] leading-[1.1]">Price announced at launch</span>}>[NOLAN: price]</Gap>
                 <span className="mono text-[12px]" style={{ color: "#3A3A38" }}>SAME PROGRAM, SAME RECORD</span>
               </div>
             </div>
@@ -137,7 +138,7 @@ export default async function Home() {
                     <span className="mono text-[12px]">L{String(l.n).padStart(2, "0")}</span>
                     <span className="text-[18px] leading-[1.25]">{l.name}</span>
                     <Link href="/cohort#apply" className="mono text-[12px] no-underline px-2.5 min-h-[44px] inline-flex items-center" style={{ border: "1px solid #1F2A3A" }}>
-                      {l.n === 1 && starts ? starts : "[DATE]"}
+                      {l.n === 1 && starts ? starts : <Gap className="" fallback="Dates soon">[DATE]</Gap>}
                     </Link>
                   </li>
                 ))}
@@ -173,7 +174,7 @@ export default async function Home() {
             <p className={mono} style={{ color: "#A8A8A8" }}>FROM THE VANTAGE IMPRINT</p>
             <h2 id="nocturnes-h" className="m-0 font-medium text-[clamp(52px,6vw,72px)] leading-none">The Nocturnes</h2>
             <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Short stories drawn from dreams. Prose first, with black-and-white plates of the places and artifacts in them.</p>
-            <p className="m-0 mono text-[13px]" style={{ color: "#A8A8A8" }}>VOLUME ONE · NINE STORIES · [NOLAN: release date]</p>
+            <p className="m-0 mono text-[13px]" style={{ color: "#A8A8A8" }}>VOLUME ONE · NINE STORIES · <Gap className="" fallback="COMING SOON">[NOLAN: release date]</Gap></p>
             <Link href="/nocturnes" className="self-start no-underline label text-[19px] px-[26px] min-h-[48px] inline-flex items-center" style={{ color: "#EDEDED", border: "1.5px solid #EDEDED" }}>See Volume One</Link>
           </div>
         </div>

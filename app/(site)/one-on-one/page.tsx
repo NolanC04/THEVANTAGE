@@ -1,3 +1,4 @@
+import { Gap } from "@/components/Gap";
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/ActionForm";
 
@@ -40,7 +41,7 @@ export default function OneOnOne() {
           ))}
         </ol>
         <p className="body mt-12 text-[15px]">
-          Terms <span className="bracket">[NOLAN: price, session count and cadence]</span>
+          Terms <Gap fallback="are shared when your application is accepted.">[NOLAN: price, session count and cadence]</Gap>
         </p>
       </section>
 

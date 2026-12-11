@@ -15,9 +15,9 @@
   --color-error: #8a2d1c;
   --color-brass: #a8842c;
   --color-tan: #c8a97e;
-  --font-display: "EB Garamond", Georgia, serif;
-  --font-body: "EB Garamond", Georgia, serif;
-  --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-display: var(--ff-garamond), "EB Garamond", Georgia, serif;
+  --font-body: var(--ff-garamond), "EB Garamond", Georgia, serif;
+  --font-label: var(--ff-barlow), "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 
 :root {
@@ -153,8 +153,8 @@ details summary::-webkit-details-marker { display: none; }
   --color-kraft-2: #bba27a;
   --color-field: #0b2e1f;
   --color-field-2: #1a4630;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: var(--ff-plex), "IBM Plex Mono", ui-monospace, monospace;
+  --font-label: var(--ff-barlow), "Barlow Condensed", "Arial Narrow", sans-serif;
   --color-brass: #a8842c;
   --color-tan: #c8a97e;
 }

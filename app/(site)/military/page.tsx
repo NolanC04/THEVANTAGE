@@ -1,3 +1,4 @@
+import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { currentMember } from "@/lib/auth";
@@ -26,7 +27,7 @@ export default async function Military({ searchParams }: { searchParams: Promise
       <p className="body mt-8">
         Verify once through ID.me. We receive a yes or no and the type of status, nothing else. We never see, collect or store an ID, a document or a photo.
       </p>
-      <p className="body mt-4">Military spouses receive a discount on the Library and the Cohort: <span className="bracket">[NOLAN: amount]</span>.</p>
+      <p className="body mt-4">Military spouses receive a discount on the Library and the Cohort<Gap fallback="; the amount is announced at launch">: [NOLAN: amount]</Gap>.</p>
       {sp.verified && MSG[sp.verified] && <p role="status" className="title text-[26px] mt-10">{MSG[sp.verified]}</p>}
       {sp.error && ERR[sp.error] && <p role="alert" className="error mt-10">{ERR[sp.error]}</p>}
       <div className="mt-10">

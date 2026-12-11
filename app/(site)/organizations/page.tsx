@@ -1,3 +1,4 @@
+import { Gap } from "@/components/Gap";
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/ActionForm";
 import { CLAIM_STAGES, CURRENT_STAGE } from "@/lib/claims";
@@ -56,7 +57,7 @@ export default function Organizations() {
             </ol>
             <ul className="m-0 pl-5 text-[19px] leading-[1.6]" style={{ color: "#3A3A38" }}>
               <li>Custom models: FORGE adapts the modules to your people and your language.</li>
-              <li>Facilitator certification so your own staff run the lineups. <span className="bracket">[NOLAN: when available]</span></li>
+              <li>Facilitator certification so your own staff run the lineups. <Gap fallback="(coming later)">[NOLAN: when available]</Gap></li>
               <li>Results reported on the same claims ladder as ours.</li>
             </ul>
           </div>

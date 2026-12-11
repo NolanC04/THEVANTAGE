@@ -1,3 +1,4 @@
+import { Gap } from "@/components/Gap";
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/ActionForm";
 import { Formats } from "./Formats";
@@ -23,7 +24,7 @@ export default function Nocturnes() {
           <dl className="grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[120px_minmax(0,1fr)] gap-x-4 gap-y-3 m-0 w-full max-w-[440px] [&_dd]:break-words">
             <dt className="mono text-[12px] tracking-[.1em]" style={{ color: "#A8A8A8" }}>STORIES</dt><dd className="m-0 text-[18px]">9</dd>
             <dt className="mono text-[12px] tracking-[.1em]" style={{ color: "#A8A8A8" }}>PLATES</dt><dd className="m-0 text-[18px]">Black and white: places and artifacts</dd>
-            <dt className="mono text-[12px] tracking-[.1em]" style={{ color: "#A8A8A8" }}>RELEASE</dt><dd className="m-0 text-[18px]">[NOLAN: release date]</dd>
+            <dt className="mono text-[12px] tracking-[.1em]" style={{ color: "#A8A8A8" }}>RELEASE</dt><dd className="m-0 text-[18px]"><Gap className="" fallback="Coming soon">[NOLAN: release date]</Gap></dd>
           </dl>
         </div>
         <div className="flex flex-col gap-8">
