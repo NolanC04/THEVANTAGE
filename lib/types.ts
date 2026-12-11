@@ -92,8 +92,11 @@ export interface AlmanacEntry {
 
 export interface DomeRow {
   member_id: string;
-  given: string[];
-  chosen: string[];
+  given: string[]; // the Dome: what is given
+  chosen: string[]; // the Citadel Garden: what is cultivated
+  cornerstones?: string[]; // four fundamentals, laid first
+  keystone?: string | null; // the why
+  capstone?: string | null; // the philosophy, set last
   updated_at: string;
 }
 
