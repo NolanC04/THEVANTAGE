@@ -1,4 +1,5 @@
 "use client";
+import { Gap } from "@/components/Gap";
 import { useState } from "react";
 import { postJSON } from "@/lib/client-fetch";
 
@@ -43,7 +44,7 @@ export function GeneAsks({
     <div>
       <h2 className="eyebrow">GENE asks</h2>
       <p className="title font-light text-[clamp(28px,3.4vw,44px)] leading-[1.2] mt-7 mb-0">
-        {question ?? <span className="bracket">[NOLAN: GENE question for module {moduleNumber}]</span>}
+        {question ?? <Gap fallback="GENE's question for this module arrives with its release.">[NOLAN: GENE question for module {moduleNumber}]</Gap>}
       </p>
       {done ? (
         <div className="mt-14 border-l border-[var(--color-gold)] pl-8">

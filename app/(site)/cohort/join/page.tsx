@@ -1,3 +1,4 @@
+import { Gap } from "@/components/Gap";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -36,7 +37,7 @@ export default async function JoinCohort({ searchParams }: { searchParams: Promi
         </div>
         <div>
           <p className="body m-0">
-            {next ? <>The next cohort starts {starts ?? <span className="bracket">[date]</span>}. Launchpad comes with your seat; it isn&apos;t sold on its own.</> : <>No cohort is on the calendar yet. <span className="bracket">[NOLAN: next cohort dates]</span></>}
+            {next ? <>The next cohort starts {starts ?? <Gap fallback="soon">[date]</Gap>}. Launchpad comes with your seat; it isn&apos;t sold on its own.</> : <>No cohort is on the calendar yet. <Gap fallback="Dates are announced here first.">[NOLAN: next cohort dates]</Gap></>}
           </p>
           <Link className="btn-line mt-6" href="/cohort#apply">See the calendar and apply</Link>
         </div>

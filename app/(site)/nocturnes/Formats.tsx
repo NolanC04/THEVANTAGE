@@ -1,4 +1,5 @@
 "use client";
+import { Gap } from "@/components/Gap";
 import { useState } from "react";
 
 const FORMATS = [
@@ -24,7 +25,7 @@ export function Formats() {
             <span className="label text-[20px]">{x.name}</span>
             <span className="text-[17px]" style={{ color: "#BDBDBD" }}>{x.desc}</span>
           </span>
-          <span className="mono text-[14px]">[NOLAN: price]</span>
+          <span className="mono text-[14px]"><Gap className="" fallback="Price soon">[NOLAN: price]</Gap></span>
         </button>
       ))}
     </div>

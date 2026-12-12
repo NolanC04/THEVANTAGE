@@ -22,7 +22,7 @@ export default async function AdminPeople() {
       <h1 style={{ fontSize: 24, margin: 0 }}>People</h1>
       <section className="card" style={{ display: "grid", gap: 10 }}>
         <span className="k">ADD PERSONNEL</span>
-        <p className="help" style={{ margin: 0 }}>Makes a one-role code. Send it to the person; they sign in with it. Tie it to a cohort and they land in that cohort.</p>
+        <p className="help" style={{ margin: 0 }}>Makes a code that sets a role. Everyone who signs up with it gets that role (and that cohort, if you pick one) until you retire it, so retire personal codes once the person is in.</p>
         <Form endpoint="/api/airman/admin" extra={{ action: "person.invite" }} reload submit="Create code" fields={[
           { name: "role", label: "Role", type: "select", options: ROLES.filter((r) => r !== "admin").map((r) => [r, r] as [string, string]) },
           { name: "class_id", label: "Cohort (optional)", type: "select", options: [["", "None"], ...classes.map((c) => [c.id, c.name] as [string, string])] },

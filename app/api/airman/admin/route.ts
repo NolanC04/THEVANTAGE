@@ -35,7 +35,7 @@ export async function POST(req: Request) {
         while (await db.get("invites", { code })) code = newCode("JOIN");
         await db.insert("invites", { code, role, unit: str(b.unit, 80) || null, flight: str(b.flight, 80) || null, class_id, created_by: p.id, active: true });
         await audit(p, "person.invited", code, { role, class_id });
-        return ok({ code, message: `Code ${code} created. Send it to the person; it works for one ${role}.` });
+        return ok({ code, message: `Code ${code} created. Anyone who signs up with it joins as ${role}. Retire it on the People page once they're in.` });
       }
       case "person.remove": {
         const t = await person();
@@ -99,7 +99,7 @@ export async function POST(req: Request) {
           while (await db.get("invites", { code })) code = newCode("JOIN");
           await db.insert("invites", { code, role: "learner", unit: null, flight: null, class_id, created_by: p.id, active: true });
           await audit(p, "person.invited", code, { role: "learner", class_id, application: id });
-          return ok({ code, message: `${app.name} accepted. Send them code ${code}; it places them in the cohort when they sign in.` });
+          return ok({ code, message: `${app.name} accepted. Send them code ${code}; it places them in the cohort when they sign up. Retire it once they're in.` });
         }
         return ok({ message: `${app.name} ${status}.` });
       }

@@ -4,6 +4,8 @@ import { currentMember } from "@/lib/auth";
 import { hasPaidAccess } from "@/lib/access";
 import { PostButton } from "@/components/PostButton";
 import { stripeTestMode } from "@/lib/stripe";
+import { salesOpen } from "@/lib/sales";
+import { NotifyForm } from "@/components/NotifyForm";
 
 export const metadata: Metadata = { title: "The Vantage Library", description: "Every program, your guide, your Almanac. $29 a month." };
 export const dynamic = "force-dynamic";
@@ -21,10 +23,12 @@ export default async function Join() {
         <li>Cancel any time from your account.</li>
       </ul>
       <div className="mt-12">
-        {!m ? (
-          <Link className="btn-gold" href="/begin?next=/join">Begin with your email</Link>
-        ) : hasPaidAccess(m) ? (
+        {m && hasPaidAccess(m) ? (
           <p className="title text-[26px]">You&apos;re in. <Link href="/account">Open your library</Link>.</p>
+        ) : !salesOpen("library") ? (
+          <NotifyForm offer="library" email={m?.email ?? ""} />
+        ) : !m ? (
+          <Link className="btn-gold" href="/begin?next=/join">Begin with your email</Link>
         ) : (
           <PostButton endpoint="/api/checkout" body={{ plan: "library" }} label="Join the library" />
         )}
@@ -32,7 +36,7 @@ export default async function Join() {
       {m?.spouse_discount && <p className="mt-6 text-[14px]" style={{ color: "var(--color-muted)" }}>Your military spouse discount applies at checkout.</p>}
       <p className="mt-10 text-[14px]" style={{ color: "var(--color-dim)" }}>
         Serving or a veteran? AAPEX is free. <Link href="/military">Verify your service</Link>.
-        {stripeTestMode() && " · Payments are in test mode."}
+        {stripeTestMode() && salesOpen("library") && " · Payments are in test mode."}
       </p>
     </section>
   );

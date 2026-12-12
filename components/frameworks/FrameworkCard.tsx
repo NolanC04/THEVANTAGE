@@ -1,4 +1,5 @@
 "use client";
+import { Gap } from "@/components/Gap";
 import "./frameworks.css";
 import { useId, useRef, useState } from "react";
 import type { Framework } from "@/lib/frameworks/registry";
@@ -57,7 +58,7 @@ export function FrameworkCard({ fw, admin = false, heading = "h3", saved = null,
       </div>
       <p className="fw-concept">{fw.concept}</p>
       <SavedState init={saved?.data ?? {}} live={live}>
-        {Tool ? <Tool uid={uid} /> : <p className="fw-flag">[NOLAN: this framework is not built yet]</p>}
+        {Tool ? <Tool uid={uid} /> : <p className="fw-flag"><Gap className="" fallback="This framework is still being built.">[NOLAN: this framework is not built yet]</Gap></p>}
       </SavedState>
       {save ? (
         <div className="fw-row" style={{ marginTop: 22 }}>

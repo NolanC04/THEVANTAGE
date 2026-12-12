@@ -1,4 +1,5 @@
 "use client";
+import { Gap } from "@/components/Gap";
 // The 23 working frameworks, as React components. Ported from the Graphics & Frameworks library (22 Nov 2026).
 // State lives in the component only: nothing a learner types is sent anywhere or kept after they leave the page.
 import { type ReactNode, type ChangeEvent } from "react";
@@ -269,7 +270,7 @@ function LifeAwareness() {
   return (
     <div>
       <div className="fw-eq">
-        {T.slice(0, n).map((t, i) => /^[+=…]$/.test(t) ? <span key={i} className="fw-op">{t}</span> : t === "?" ? <span key={i} className="fw-chip fw-flag">[NOLAN: the step here]</span> : <span key={i} className="fw-chip fw-chip-on fw-fade" style={{ fontSize: 14, padding: "8px 12px" }}>{t}</span>)}
+        {T.slice(0, n).map((t, i) => /^[+=…]$/.test(t) ? <span key={i} className="fw-op">{t}</span> : t === "?" ? <span key={i} className="fw-chip fw-flag"><Gap className="" fallback="…">[NOLAN: the step here]</Gap></span> : <span key={i} className="fw-chip fw-chip-on fw-fade" style={{ fontSize: 14, padding: "8px 12px" }}>{t}</span>)}
       </div>
       <div className="fw-row">
         <button type="button" className="fw-btn" disabled={n >= T.length} onClick={() => setN((x) => Math.min(T.length, x + 2))}>Reveal next</button>

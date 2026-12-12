@@ -1,3 +1,4 @@
+import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { programBySlug, moduleOf } from "@/lib/content";
@@ -79,7 +80,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
         {mod.body_md ? (
           <div dangerouslySetInnerHTML={{ __html: renderMarkdown(mod.body_md) }} />
         ) : (
-          <p><span className="bracket">[NOLAN: Module {number} lesson arrives as an approved Studiolo release]</span></p>
+          <p><Gap fallback="This lesson arrives in an upcoming release.">[NOLAN: Module {number} lesson arrives as an approved Studiolo release]</Gap></p>
         )}
       </article>
       {practice.length > 0 && (

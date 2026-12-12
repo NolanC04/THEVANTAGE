@@ -1,3 +1,4 @@
+import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -57,7 +58,7 @@ export default async function Preorder({ params, searchParams }: { params: Promi
         <div className="sheet mt-10 border border-[var(--color-ink)]">
           <div className="flex flex-wrap items-baseline justify-between gap-4 px-6 md:px-8 py-5 border-b border-[var(--color-ink)]">
             <p className="sheet-label">Order sheet · {p.word}</p>
-            <p className="title text-[28px] m-0">[NOLAN: preorder price]</p>
+            <p className="title text-[28px] m-0"><Gap className="" fallback="Price announced before release">[NOLAN: preorder price]</Gap></p>
           </div>
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 m-0 px-6 md:px-8 py-6 text-[15px]">
             <dt className="sheet-label pt-1">Modules</dt><dd className="m-0">{tracks.length}, self-paced</dd>
