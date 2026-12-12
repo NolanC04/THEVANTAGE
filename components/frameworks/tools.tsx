@@ -56,7 +56,7 @@ function DomeCitadel({ uid }: { uid: string }) {
           <g opacity={op(1)}>{[[80, 170], [256, 170], [80, 246], [256, 246]].map(([x, y]) => <rect key={`${x}${y}`} x={x} y={y} width="24" height="24" className="f-g" />)}</g>
           <g opacity={op(2)}><path d="M172 191 L188 191 L185 205 L175 205 Z" className="f-au" /></g>
           <g opacity={op(3)}><rect x="170" y="52" width="20" height="14" className="f-au" /><path d="M168 52 L192 52 L180 40 Z" className="f-au" /></g>
-          <text x="180" y="292" textAnchor="middle" fontSize="11" className="t-mu">SQUARE BELOW · CIRCLE ABOVE</text>
+          <text x="180" y="292" textAnchor="middle" fontSize="11" className="t-mu">CIRCUMSTANCE ABOVE · STRUCTURE BELOW</text>
         </svg>
         <div className="fw-row">
           <button type="button" className="fw-btn" disabled={n >= 4} onClick={() => setN((x) => Math.min(4, x + 1))}>{n >= 4 ? "Citadel complete" : "Lay the next stone"}</button>

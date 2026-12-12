@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { currentCohort, seatsTaken } from "@/lib/content";
 import { ActionForm } from "@/components/ActionForm";
+import { CohortCalendar } from "@/components/CohortCalendar";
+import { calendarEntries, monthsAhead } from "@/lib/cohort-calendar";
 
 export const metadata: Metadata = { title: "The Cohort", description: "Do the hard work among people. Ten weeks, live, twenty seats." };
 export const dynamic = "force-dynamic";
@@ -13,6 +15,7 @@ export default async function CohortPage() {
   const cohort = await currentCohort();
   const taken = cohort ? await seatsTaken(cohort.id) : 0;
   const left = cohort ? Math.max(cohort.seats - taken, 0) : 0;
+  const entries = await calendarEntries();
   return (
     <>
       <section className="relative min-h-[100svh] md:min-h-[860px] flex flex-col overflow-hidden">
@@ -53,6 +56,21 @@ export default async function CohortPage() {
         <p className="mt-16 text-[16px]" style={{ color: "var(--color-muted)" }}>
           Not sure yet? Join a free 30-minute info session, {fmt(cohort?.info_session_on ?? null) ?? <span className="bracket">[next date]</span>}. <a href="#apply">Save a spot</a>
         </p>
+      </section>
+
+      <section aria-labelledby="when-h" className="wrap section" style={{ paddingTop: 0 }}>
+        <div className="grid md:grid-cols-[1fr_2.2fr] gap-10 md:gap-16 items-start">
+          <div className="flex flex-col gap-5">
+            <h2 id="when-h" className="h2-sm m-0">When you can join</h2>
+            <p className="body m-0">Every cohort start for the next twelve months. Pick the month that fits, then apply below.</p>
+            <div className="p-6 flex flex-col gap-2.5" style={{ background: "#0B2E1F", color: "#F2EEE3" }}>
+              <span className="label text-[22px] tracking-[.05em]">Military and veterans: free</span>
+              <span className="text-[17px] leading-[1.5]" style={{ color: "#D9D3C2" }}>Serving, Guard and Reserve, and veterans join their own facilitated cohorts at no cost.</span>
+              <Link href="/airman/apply" className="label text-[18px]" style={{ color: "#C8A97E" }}>Apply for a free seat →</Link>
+            </div>
+          </div>
+          <CohortCalendar months={monthsAhead()} entries={entries} />
+        </div>
       </section>
 
       <section id="apply" aria-labelledby="apply-h" style={{ background: "var(--color-surface)" }}>

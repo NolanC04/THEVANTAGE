@@ -6,6 +6,8 @@ import { store } from "@/lib/store";
 import type { ImportDraft, Program, Module } from "@/lib/types";
 import { ProgramPublish } from "@/components/ProgramPublish";
 import { PostButton } from "@/components/PostButton";
+import { ActionForm } from "@/components/ActionForm";
+import type { Cohort } from "@/lib/types";
 import type { StudioloPackage } from "@/lib/studiolo-package";
 
 export const metadata = { title: "Admin", robots: { index: false } };
@@ -16,12 +18,13 @@ export default async function Admin() {
   if (!m) redirect("/begin?next=/admin");
   if (!isAdmin(m)) return <section className="wrap pt-14 md:pt-20 pb-24"><p className="body">This page is for the author of record only.</p></section>;
   const db = store();
-  const [drafts, apps, inquiries, programs, modules] = await Promise.all([
+  const [drafts, apps, inquiries, programs, modules, cohorts] = await Promise.all([
     db.list<ImportDraft>("import_drafts", undefined, { column: "received_at", ascending: false }),
     db.list<{ id: string; full_name: string; email: string; where_now: string; service?: string | null; intends_to_build: string; created_at: string }>("cohort_applications", undefined, { column: "created_at", ascending: false }),
     db.list<{ id: string; name: string; organization: string; work_email: string; created_at: string }>("org_inquiries", undefined, { column: "created_at", ascending: false }),
     db.list<Program>("programs", undefined, { column: "word", ascending: true }),
     db.list<Module>("modules"),
+    db.list<Cohort>("cohorts", undefined, { column: "starts_on", ascending: true }),
   ]);
   const byProgram = (word: string) => drafts.filter((d) => (d.payload as StudioloPackage).piece.program?.toUpperCase() === word);
   return (
@@ -64,6 +67,26 @@ export default async function Admin() {
           );
         })}
       </ul>
+      <h2 className="h2-sm mt-24">Civilian cohort dates</h2>
+      <p className="body mt-4">Each date shows on the public cohort calendar on the home and cohort pages. Military and veteran cohorts are free and run from the <Link href="/airman/admin">military console</Link>.</p>
+      <ul className="mt-8 p-0 list-none text-[15px]">
+        {cohorts.length === 0 && <li className="body rule-top pt-6">No civilian dates yet. The calendar says &ldquo;announced soon&rdquo; until you add one.</li>}
+        {cohorts.map((c) => (
+          <li key={c.id} className="rule-top py-4 flex flex-wrap justify-between items-center gap-4">
+            <span>{c.name} · starts {c.starts_on ?? "—"}{c.info_session_on ? ` · info session ${c.info_session_on}` : ""} · {c.seats} seats · {c.open ? "open" : "closed"}</span>
+            <PostButton endpoint="/api/admin/cohorts" body={{ action: "delete", id: c.id }} label="Remove" variant="line" />
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 max-w-[760px]">
+        <ActionForm endpoint="/api/admin/cohorts" columns={2} submit="Add cohort date" success="Added. Reload to see it on the calendar." fields={[
+          { name: "name", label: "Cohort name (e.g. Summer cohort)" },
+          { name: "starts_on", label: "Start date (YYYY-MM-DD)" },
+          { name: "info_session_on", label: "Info session date (optional, YYYY-MM-DD)", required: false },
+          { name: "seats", label: "Seats", required: false },
+          { name: "open", label: "Open for applications", type: "select", options: ["Yes", "No"] },
+        ]} />
+      </div>
       <h2 className="h2-sm mt-24">Cohort applications</h2>
       <ul className="mt-8 p-0 list-none text-[15px]">
         {apps.length === 0 && <li className="body rule-top pt-6">None yet.</li>}

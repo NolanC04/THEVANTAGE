@@ -116,7 +116,7 @@ function Scene({ d, sel, pick }: { d: DomeData; sel: Part; pick: (p: Part) => vo
         ))}
       </g>
 
-      <text x="280" y="396" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" letterSpacing="2" fill="#55534D">SQUARE BELOW · CIRCLE ABOVE · THE GARDEN WITHIN</text>
+      <text x="280" y="396" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" letterSpacing="2" fill="#55534D">CIRCUMSTANCE ABOVE · STRUCTURE BELOW · MEANING WITHIN</text>
     </svg>
   );
 }

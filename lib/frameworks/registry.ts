@@ -21,7 +21,7 @@ export interface Framework {
 
 export const FRAMEWORKS: Framework[] = [
   { id: "dome-citadel", title: "The Dome and the Citadel", type: "Build · self-assessment", status: "live", aapex: [23], elsewhere: ["IDENTITY · Storied Self"],
-    concept: "The Dome is the given: what is true about you, what won't change, your worldview. Under it you raise your own Citadel in mason's order: four Cornerstones (the fundamentals everything is squared to), the Keystone (your why; pull it and the arch falls), then the Capstone (the build sealed into one coherent philosophy). Square below, circle above." },
+    concept: "The Dome is the given: what is true about you, what won't change, your worldview. Under it you raise your own Citadel in mason's order: four Cornerstones (the fundamentals everything is squared to), the Keystone (your why; pull it and the arch falls), then the Capstone (the build sealed into one coherent philosophy). Circumstance above, structure below, meaning within." },
   { id: "code-creative-process", title: "Capture, Organize, Distill, Express", type: "Sequence · build", status: "live", aapex: [15], elsewhere: ["CRAFT · Creative Combination"],
     concept: "The creative process, with expression as the point: “earth is heaven's expression, and if you do not express you do not embody heaven.” Walk one idea through all four stages." },
   { id: "hcos-radar", title: "Human Capital Operating System", type: "Self-assessment", status: "held", aapex: [], elsewhere: ["AAPEX cohort intake and exit (before/after)"],
