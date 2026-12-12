@@ -1,8 +1,8 @@
 // Phase 0 check page: every approved token rendered, for a 390px no-horizontal-scroll test.
 export const metadata = { title: "Tokens", robots: { index: false } };
 const TOKENS = [
-  ["ground (paper)", "#F2EEE3"], ["surface", "#F7F4EC"], ["accent (burgundy)", "#6B1E2A"], ["text (navy)", "#1F2A3A"], ["body-muted", "#3A3A38"],
-  ["dim", "#55534D"], ["rule", "#1F2A3A"], ["rule-faint", "#CFC7B3"], ["tan", "#C8A97E"], ["brass", "#A8842C"], ["field", "#0B2E1F"], ["error", "#8A2D1C"],
+  ["ground (paper)", "#F2EEE3"], ["surface", "#F7F4EC"], ["accent (burgundy)", "#6B1E2A"], ["text (evergreen)", "#001F11"], ["body-muted", "#3A3A38"],
+  ["dim", "#55534D"], ["rule", "#001F11"], ["rule-faint", "#CFC7B3"], ["tan", "#C8A97E"], ["brass", "#A8842C"], ["field", "#0B2E1F"], ["error", "#8A2D1C"],
 ];
 export default function Tokens() {
   return (
