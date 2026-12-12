@@ -11,12 +11,11 @@ const LINKS = [
   { href: "/organizations", label: "Organizations" },
 ];
 
+/* The Vantage mark: the gold chevron V from the approved lockup (public/brand, 12 Dec 2026). */
 export function Mark({ size = 30 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 30 30" aria-hidden="true">
-      <path d="M3 4 L15 26 L27 4" fill="none" stroke="currentColor" strokeWidth="2.2" />
-      <circle cx="15" cy="26" r="2.4" fill="#6B1E2A" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/brand/vantage-mark.png" width={size} height={Math.round(size * 0.653)} alt="" aria-hidden="true" style={{ display: "block" }} />
   );
 }
 
@@ -27,7 +26,7 @@ export function Nav({ signedIn }: { signedIn: boolean }) {
     <header className="relative z-20" style={{ borderBottom: "1px solid #1F2A3A", background: "#F2EEE3", color: "#1F2A3A" }}>
       <nav aria-label="Main" className="mx-auto max-w-[1280px] px-5 md:px-10 py-5 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 no-underline" style={{ color: "#1F2A3A" }}>
-          <Mark />
+          <Mark size={40} />
           <span className="label text-[22px] tracking-[.14em] whitespace-nowrap">The Vantage</span>
         </Link>
         <button type="button" className="btn-line lg:hidden" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen((o) => !o)}>
