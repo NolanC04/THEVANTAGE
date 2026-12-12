@@ -4,6 +4,7 @@ import lineupsJson from "@/content/aapex/lineups.json";
 import { currentCohort } from "@/lib/content";
 import { Mark } from "@/components/Nav";
 import { CohortCalendar } from "@/components/CohortCalendar";
+import { VantagePoints, type Scene } from "@/components/VantagePoints";
 import { calendarEntries, monthsAhead } from "@/lib/cohort-calendar";
 
 export const dynamic = "force-dynamic";
@@ -12,17 +13,16 @@ const P = "/images/paintings/";
 const C = "/images/covers/";
 const COVERS = ["IDENTITY", "VALUES", "CHARACTER", "EVOLUTION", "CRAFT"];
 const LINEUPS = (lineupsJson as { lineups: { n: number; name: string }[] }).lineups.slice(0, 3);
-const V = "/images/vantage-points/";
-/** Ordinary places, each one a vantage. Images from Nolan's campaign boards. */
-const SCENES: [string, string, string, string][] = [
-  ["grocery", "The grocery store", "Discipline", "A man with a backpack pausing at the end of a grocery aisle"],
-  ["mountains", "The mountains", "Perspective", "A hiker sitting on a rock above layered mountain ridges at sunset"],
-  ["ballgame", "The ball game", "Community", "A fan in a cap watching a night ball game from the stands"],
-  ["classroom", "The classroom", "Growth", "A student writing in a notebook in a classroom"],
-  ["datenight", "Date night", "Connection", "A couple smiling at each other across a candlelit table"],
-  ["concert", "The concert", "Inspiration", "A crowd at a concert, one hand raised toward the stage lights"],
-  ["study", "Silent study", "Focus", "A young man writing by a green lamp in a quiet library"],
-  ["bedroom", "The bedroom", "Rest and reset", "A man lying back in bed in warm lamplight, looking up"],
+/** Ordinary places, each one a vantage. Images and lines from Nolan's campaign boards. */
+const SCENES: Scene[] = [
+  { key: "grocery", place: "The grocery store", value: "Discipline", line: "Even the ordinary can be a vantage.", alt: "A man with a backpack pausing at the end of a grocery aisle" },
+  { key: "mountains", place: "The mountains", value: "Perspective", line: "A change in view creates a new vantage.", alt: "A hiker sitting on a rock above layered mountain ridges at sunset" },
+  { key: "ballgame", place: "The ball game", value: "Community", line: "Community, competition and perspective, all from a vantage.", alt: "A fan in a cap watching a night ball game from the stands" },
+  { key: "classroom", place: "The classroom", value: "Growth", line: "Every lesson is a chance to gain a new vantage.", alt: "A student writing in a notebook in a classroom" },
+  { key: "datenight", place: "Date night", value: "Connection", line: "Connection, rest and intentional time, all from a vantage.", alt: "A couple smiling at each other across a candlelit table" },
+  { key: "concert", place: "The concert", value: "Inspiration", line: "Energy, expression and shared moments: a different vantage.", alt: "A crowd at a concert, one hand raised toward the stage lights" },
+  { key: "study", place: "Silent study", value: "Focus", line: "Focus, discipline and growth: a deliberate vantage.", alt: "A young man writing by a green lamp in a quiet library" },
+  { key: "bedroom", place: "The bedroom", value: "Rest and reset", line: "Rest, reflection and renewal, preparing for a new vantage.", alt: "A man lying back in bed in warm lamplight, looking up" },
 ];
 const mono = "mono text-[13px] tracking-[.12em] m-0";
 const fmt = (d: string | null | undefined) => (d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" }).toUpperCase() : null);
@@ -38,9 +38,10 @@ export default async function Home() {
         <div className="grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-16 items-center">
           <div className="flex flex-col gap-7">
             <p className={mono} style={{ color: "#3A3A38" }}>SHEET 01 · ANY CIRCUMSTANCE CAN BE A VANTAGE POINT</p>
-            <h1 className="m-0 font-medium text-[clamp(44px,5.6vw,76px)] leading-[1.02] tracking-[-.01em]">The education you can&apos;t outsource.</h1>
+            <h1 className="m-0 font-medium text-[clamp(44px,5.6vw,76px)] leading-[1.02] tracking-[-.01em]">The Vantage point of practical purpose.</h1>
+            <p className="m-0 italic text-[clamp(28px,3vw,38px)] leading-[1.15]" style={{ color: "#6B1E2A" }}>The education you can&apos;t outsource.</p>
             <p className="m-0 text-[22px] md:text-[24px] leading-[1.45] max-w-[36ch]" style={{ color: "#3A3A38" }}>
-              Technical knowledge is being taken over by AI and endless information. The Vantage teaches what no one can learn for you: timeless principles, practical skills and the judgment to use them. A coach&apos;s approach to lifelong education.
+              Rewrite the defaults you were handed. As AI and endless information take over technical knowledge, The Vantage teaches what no one can learn for you: timeless principles, practical skills and the judgment to use them. Programs built as the modern book: read it, practise it, record it, prove it.
             </p>
             <div className="flex gap-4 flex-wrap pt-2">
               <Link className="btn-gold" href="/begin?next=/programs/aapex/1">Begin with the free module</Link>
@@ -101,32 +102,8 @@ export default async function Home() {
         <p className="m-0 text-[clamp(24px,2.6vw,30px)] leading-[1.35] max-w-[34ch] font-medium">No one should wake up at fifty to a horrified epiphany of regret.</p>
       </section>
 
-      {/* Sheet 04: any circumstance */}
-      <section aria-labelledby="points-h" style={{ background: "#0B2E1F", color: "#F2EEE3" }}>
-        <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 md:py-24 flex flex-col gap-10">
-          <div className="grid md:grid-cols-[1.2fr_1fr] gap-6 items-end">
-            <div className="flex flex-col gap-3">
-              <p className={mono} style={{ color: "#C8A97E" }}>SHEET 04 · VANTAGE POINTS</p>
-              <h2 id="points-h" className="m-0 font-medium text-[clamp(40px,5vw,60px)] leading-[1.04]">Any circumstance can be a vantage point.</h2>
-            </div>
-            <p className="m-0 text-[21px] leading-[1.5]" style={{ color: "#D9D3C2" }}>It&apos;s not where you are. It&apos;s how you see it. The aisle, the stands and the quiet room are where the program is practised.</p>
-          </div>
-          <ul className="list-none m-0 p-0 grid gap-3 grid-cols-2 md:grid-cols-4">
-            {SCENES.map(([k, place, value, alt]) => (
-              <li key={k} className="relative overflow-hidden" style={{ outline: "1px solid #A8842C", outlineOffset: -4 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${V}${k}.jpg`} alt={alt} loading="lazy" className="block w-full object-cover" style={{ aspectRatio: "4 / 5" }} />
-                <span aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(11,46,31,0) 45%, rgba(11,46,31,.92) 100%)" }} />
-                <span className="absolute left-3 right-3 bottom-3 flex flex-col gap-0.5">
-                  <span className="label text-[clamp(18px,1.8vw,22px)] tracking-[.05em]">{place}</span>
-                  <span className="mono text-[11px] tracking-[.12em]" style={{ color: "#C8A97E" }}>A VANTAGE FOR {value.toUpperCase()}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="m-0 text-center mono text-[13px] md:text-[15px] tracking-[.28em]" style={{ color: "#C8A97E" }}>SEE IT · CHOOSE IT · MAKE IT A VANTAGE POINT</p>
-        </div>
-      </section>
+      {/* Sheet 04: any circumstance, a pinned slideshow driven by scroll */}
+      <VantagePoints scenes={SCENES} />
 
       {/* Program Library entry */}
       <section aria-label="Program library" className="mx-auto max-w-[1280px] px-5 md:px-10 pt-24 md:pt-[104px]">
