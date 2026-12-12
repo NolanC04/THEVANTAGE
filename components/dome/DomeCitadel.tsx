@@ -16,7 +16,7 @@ const PARTS: { key: Part; name: string; line: string; ask: string }[] = [
 ];
 
 const GOLD = "#A8842C";
-const INK = "#1F2A3A";
+const INK = "#001F11";
 
 function Scene({ d, sel, pick }: { d: DomeData; sel: Part; pick: (p: Part) => void }) {
   const on = (p: Part) => (sel === p ? 1 : 0.55);
@@ -86,7 +86,7 @@ function Scene({ d, sel, pick }: { d: DomeData; sel: Part; pick: (p: Part) => vo
         <rect x="190" y="196" width="26" height="140" fill="#E2D6B9" stroke={INK} strokeWidth="1.4" />
         <rect x="344" y="196" width="26" height="140" fill="#E2D6B9" stroke={INK} strokeWidth="1.4" />
         <path d="M188 196 L203 178 L218 196 Z M342 196 L357 178 L372 196 Z" fill="#6B1E2A" />
-        {[250, 300].map((x) => <rect key={x} x={x} y="250" width="10" height="16" fill="#1F2A3A" opacity=".75" />)}
+        {[250, 300].map((x) => <rect key={x} x={x} y="250" width="10" height="16" fill="#001F11" opacity=".75" />)}
         <path d="M262 336 V298 A18 18 0 0 1 298 298 V336 Z" fill="#3A3226" stroke={INK} strokeWidth="1.4" />
         <path d="M268 336 V300 A12 12 0 0 1 292 300 V336" fill="none" stroke="#C8A97E" strokeWidth="1" opacity=".7" />
       </g>
@@ -142,19 +142,19 @@ export function DomeCitadel({ initial }: { initial: DomeData }) {
   return (
     <div className="mt-8 grid gap-8">
       <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 items-start">
-        <div style={{ border: "1px solid #1F2A3A", background: "#F7F4EC" }} className="p-2">
+        <div style={{ border: "1px solid #001F11", background: "#F7F4EC" }} className="p-2">
           <Scene d={d} sel={sel} pick={setSel} />
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Parts of the Dome">
             {PARTS.map((p) => (
               <button key={p.key} type="button" aria-pressed={sel === p.key} onClick={() => setSel(p.key)} className="label text-[15px] px-3 min-h-[44px] cursor-pointer"
-                style={{ border: "1.5px solid #1F2A3A", background: sel === p.key ? "#1F2A3A" : "transparent", color: sel === p.key ? "#F2EEE3" : "#1F2A3A" }}>
+                style={{ border: "1.5px solid #001F11", background: sel === p.key ? "#001F11" : "transparent", color: sel === p.key ? "#F2EEE3" : "#001F11" }}>
                 {p.name}
               </button>
             ))}
           </div>
-          <div className="p-5" style={{ border: "1px solid #1F2A3A", background: "#F7F4EC" }} aria-live="polite">
+          <div className="p-5" style={{ border: "1px solid #001F11", background: "#F7F4EC" }} aria-live="polite">
             <p className="mono text-[12px] tracking-[.12em] m-0" style={{ color: "#55534D" }}>{part.name.toUpperCase()}</p>
             <p className="mt-2 mb-0 text-[18px] leading-relaxed">{part.line}</p>
             <p className="mono text-[11px] tracking-[.1em] mt-4 mb-1" style={{ color: "#55534D" }}>WHAT YOU&apos;VE LAID HERE</p>

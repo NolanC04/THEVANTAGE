@@ -17,7 +17,7 @@ export function CohortCalendar({ months, entries, tone = "paper" }: { months: st
           const here = entries.filter((e) => e.month === m);
           const showYear = i === 0 || mo === 1;
           return (
-            <div key={m} className="flex flex-col gap-1.5 p-2.5 min-h-[92px]" style={{ background: here.length ? "#FFFFFF" : cell, border: `1px solid ${here.length ? "#1F2A3A" : "#CFC7B3"}` }}>
+            <div key={m} className="flex flex-col gap-1.5 p-2.5 min-h-[92px]" style={{ background: here.length ? "#FFFFFF" : cell, border: `1px solid ${here.length ? "#001F11" : "#CFC7B3"}` }}>
               <span className="mono text-[12px] tracking-[.1em]" style={{ color: "#3A3A38" }}>{MONTH[mo - 1].toUpperCase()}{showYear ? ` ${y}` : ""}</span>
               {here.map((e) => (
                 <Link key={e.label + e.month} href={e.href} className="no-underline flex flex-col px-2 py-1.5 text-[14px] leading-[1.25]" style={e.track === "military" ? { background: "#0B2E1F", color: "#F2EEE3" } : { background: "#6B1E2A", color: "#F2EEE3" }}>

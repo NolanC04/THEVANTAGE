@@ -44,3 +44,9 @@ The facilitated, free military segment, merged from the Airman Apex repo on 24 N
 ## Checks before a PR
 
 `npm run typecheck && npm run lint && npm test && npm run build`
+
+## Supabase agent tooling
+
+- Project: `madpnucrcglbmokzguyy` (us-east-2, Postgres 17), the account's only project. It belongs to this repo (The Vantage and the `airman_*` segment).
+- `.claude/settings.json` enables the official Supabase plugin (MCP server + `supabase` and `supabase-postgres-best-practices` skills) for anyone who trusts this folder.
+- The MCP server reaches production directly. Schema and RLS changes go in `supabase/migrations/` through a PR, not `apply_migration` on the live project. Test live changes on a Supabase branch. Read-only SQL and advisors are fine.

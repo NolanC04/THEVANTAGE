@@ -38,7 +38,7 @@ function Seal({ word, done, total, on }: { word: string; done: number; total: nu
       )}
       <circle cx="60" cy="60" r="34" fill="none" stroke={started ? "rgba(242,238,227,.5)" : "#B9AF98"} strokeWidth="1" />
       <text x="60" y="71" textAnchor="middle" fontFamily="EB Garamond, Georgia, serif" fontSize="34" fill={started ? "#F2EEE3" : "#8A8270"}>{word.charAt(0)}</text>
-      {on && <circle cx="60" cy="60" r="58" fill="none" stroke="#1F2A3A" strokeWidth="2" />}
+      {on && <circle cx="60" cy="60" r="58" fill="none" stroke="#001F11" strokeWidth="2" />}
     </svg>
   );
 }
@@ -70,12 +70,12 @@ export function AlmanacSeals({ programs }: { programs: SealProgram[] }) {
               <span className="label text-[15px] text-center leading-tight">{x.word}</span>
               <span className="mono text-[11px]" style={{ color: "#55534D" }}>{done}/{x.modules.length}{x.state === "preorder" ? " · SOON" : ""}</span>
               <details className="w-full text-center">
-                <summary className="mono text-[11px] tracking-[.08em] cursor-pointer min-h-[32px] inline-flex items-center" style={{ color: "#1F2A3A" }}>MODULES ▾</summary>
+                <summary className="mono text-[11px] tracking-[.08em] cursor-pointer min-h-[32px] inline-flex items-center" style={{ color: "#001F11" }}>MODULES ▾</summary>
                 <ol className="m-0 mt-1 p-2 list-none text-left text-[14px]" style={{ background: "#F7F4EC", border: "1px solid #CFC7B3" }}>
                   {x.modules.map((m) => {
                     const sealed = x.entries.some((e) => e.module_number === m.number);
                     return (
-                      <li key={m.number} className="flex gap-2 py-1" style={{ color: sealed ? "#1F2A3A" : "#6B6A64" }}>
+                      <li key={m.number} className="flex gap-2 py-1" style={{ color: sealed ? "#001F11" : "#6B6A64" }}>
                         <span aria-hidden="true" style={{ color: sealed ? "#6B1E2A" : "#B9AF98" }}>{sealed ? "●" : "○"}</span>
                         <span className="mono text-[11px] pt-[3px]">{pad(m.number)}</span>
                         <span className="leading-snug">{m.title}<span className="sr-only">{sealed ? ", sealed" : ", not yet"}</span></span>
@@ -90,9 +90,9 @@ export function AlmanacSeals({ programs }: { programs: SealProgram[] }) {
       </ul>
 
       {p && (
-        <section aria-live="polite" aria-label={`${p.word} reading`} style={{ background: "#C8A97E", border: "1.5px solid #1F2A3A" }} className="p-3 md:p-6">
-          <div className="grid lg:grid-cols-[1fr_1.4fr]" style={{ background: "#F7F4EC", border: "1px solid #1F2A3A" }}>
-            <div className="p-6 md:p-8 lg:border-r" style={{ borderColor: "#1F2A3A" }}>
+        <section aria-live="polite" aria-label={`${p.word} reading`} style={{ background: "#C8A97E", border: "1.5px solid #001F11" }} className="p-3 md:p-6">
+          <div className="grid lg:grid-cols-[1fr_1.4fr]" style={{ background: "#F7F4EC", border: "1px solid #001F11" }}>
+            <div className="p-6 md:p-8 lg:border-r" style={{ borderColor: "#001F11" }}>
               <p className="mono text-[12px] tracking-[.12em] m-0" style={{ color: "#3A3A38" }}>{(p.family ?? "THE KEYSTONE").toUpperCase()} · SEAL</p>
               <h3 className="m-0 mt-2 font-medium text-[40px] leading-none">{p.word}</h3>
               {(() => {
@@ -139,7 +139,7 @@ export function AlmanacSeals({ programs }: { programs: SealProgram[] }) {
                         <p className="mono text-[11px] tracking-[.1em] m-0" style={{ color: "#55534D" }}>{pad(e.module_number)} · {(m?.title ?? "").toUpperCase()} · SEALED {new Date(e.sealed_at).toLocaleDateString()}</p>
                         <p className="mt-2 mb-0 text-[18px] leading-relaxed pl-4" style={{ borderLeft: "2px solid #6B1E2A" }}>{e.gene_reply}</p>
                         <p className="mt-2 mb-0 mono text-[11px]" style={{ color: "#55534D" }}>EVIDENCE · {words(e.answer)} WORDS IN YOUR ANSWER</p>
-                        <button type="button" onClick={() => toggle(k)} aria-expanded={open} className="mt-3 bg-transparent border-0 p-0 cursor-pointer underline text-[15px] min-h-[32px]" style={{ color: "#1F2A3A" }}>
+                        <button type="button" onClick={() => toggle(k)} aria-expanded={open} className="mt-3 bg-transparent border-0 p-0 cursor-pointer underline text-[15px] min-h-[32px]" style={{ color: "#001F11" }}>
                           {open ? "Hide what I wrote" : "Show what I wrote"}
                         </button>
                         {open && (
