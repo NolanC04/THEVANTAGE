@@ -6,10 +6,11 @@ import { Footer } from "@/components/airman/Footer";
 export const dynamic = "force-dynamic";
 
 const NAV: [string, string][] = [
-  ["/airman/admin", "Material"],
-  ["/airman/admin/people", "People"],
+  ["/airman/admin", "Dashboard"],
   ["/airman/admin/cohorts", "Cohorts"],
+  ["/airman/admin/people", "People"],
   ["/airman/admin/applications", "Applications"],
+  ["/airman/admin/material", "Material"],
   ["/airman/admin/submissions", "Submissions"],
   ["/airman/admin/forge", "FORGE"],
   ["/airman/admin/gene", "Ask GENE"],
