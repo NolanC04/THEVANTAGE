@@ -2,7 +2,7 @@ import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import lineupsJson from "@/content/aapex/lineups.json";
 import { currentCohort } from "@/lib/content";
-import { Mark } from "@/components/Nav";
+import { Lockup } from "@/components/brand/Brand";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +17,7 @@ export default async function Home() {
   const cohort = await currentCohort();
   const starts = fmt(cohort?.starts_on);
   return (
-    <div style={{ color: "#1F2A3A" }}>
+    <div style={{ color: "#001F11" }}>
       {/* Sheet 01: hero */}
       <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-14 md:pt-[88px] pb-24">
         <div className="grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-16 items-center">
@@ -35,14 +35,14 @@ export default async function Home() {
           <div className="plate">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={P + "mountain-path-golden-peaks.jpg"} alt="Oil painting: a mountain path winding toward golden peaks" style={{ aspectRatio: "13 / 10" }} fetchPriority="high" />
-            <div className="plate-caption" style={{ borderTop: "1px solid #1F2A3A", paddingTop: 10 }}><span>WHERE YOU STAND</span><span>WHERE YOU&apos;RE GOING</span></div>
+            <div className="plate-caption" style={{ borderTop: "1px solid #001F11", paddingTop: 10 }}><span>WHERE YOU STAND</span><span>WHERE YOU&apos;RE GOING</span></div>
           </div>
         </div>
       </section>
 
       {/* Program Library entry */}
       <section aria-label="Program library" className="mx-auto max-w-[1280px] px-5 md:px-10">
-        <Link href="/programs" className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-8 items-center no-underline p-7 md:p-9" style={{ background: "#1F2A3A", color: "#F2EEE3", border: "1.5px solid #1F2A3A", boxShadow: "8px 8px 0 #C8A97E" }}>
+        <Link href="/programs" className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-8 items-center no-underline p-7 md:p-9" style={{ background: "#001F11", color: "#F2EEE3", border: "1.5px solid #001F11", boxShadow: "8px 8px 0 #C8A97E" }}>
           <span className="flex flex-col gap-3.5 min-w-0">
             <span className={mono} style={{ color: "#C8A97E" }}>THE PROGRAM LIBRARY</span>
             <span className="label font-bold text-[clamp(36px,5vw,56px)] leading-none tracking-[.05em]">Enter the Program Library</span>
@@ -73,7 +73,7 @@ export default async function Home() {
             <p className="m-0 text-[22px] leading-[1.5]" style={{ color: "#3A3A38" }}>
               Every Vantage program rests on it. The full program runs self-paced in the app: 24 modules across three phases (Reflect, Reveal, Resolve), GENE reading the reasoning behind your answers, and the Almanac keeping your record.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2" style={{ border: "1px solid #1F2A3A" }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2" style={{ border: "1px solid #001F11" }}>
               <div className="p-5 flex flex-col gap-1.5" style={{ background: "#0B2E1F", color: "#F2EEE3" }}>
                 <span className="label text-[20px]">Service members &amp; veterans</span>
                 <span className="text-[30px] leading-[1.1]">Free. The full program.</span>
@@ -118,26 +118,26 @@ export default async function Home() {
             <p className="m-0 text-[21px] leading-[1.5]">Two ways in. Either way, your seat opens Launchpad, the cohort&apos;s own page for all eight lineups.</p>
           </div>
           <div className="grid md:grid-cols-[1fr_1.3fr] gap-6 items-stretch">
-            <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #1F2A3A" }}>
+            <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #001F11" }}>
               <span className="label text-[26px] tracking-[.06em]">01 · I have a code</span>
               <p className="m-0 text-[19px] leading-[1.5]">Your facilitator gave you one. Enter it to start Launchpad onboarding: profile, seat and calendar, saved.</p>
               <form method="get" action="/cohort/join" className="flex gap-3 flex-wrap items-end">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="cohort-code" className="mono text-[12px] tracking-[.1em]">COHORT CODE</label>
-                  <input id="cohort-code" name="code" required autoCapitalize="characters" autoComplete="off" spellCheck={false} className="mono text-[18px] w-[220px] min-h-[48px] box-border px-3.5 py-3 uppercase" style={{ border: "1.5px solid #1F2A3A", background: "#F2EEE3" }} />
+                  <input id="cohort-code" name="code" required autoCapitalize="characters" autoComplete="off" spellCheck={false} className="mono text-[18px] w-[220px] min-h-[48px] box-border px-3.5 py-3 uppercase" style={{ border: "1.5px solid #001F11", background: "#F2EEE3" }} />
                 </div>
                 <button type="submit" className="btn-gold">Join</button>
               </form>
             </div>
-            <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #1F2A3A" }}>
+            <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #001F11" }}>
               <span className="label text-[26px] tracking-[.06em]">02 · No code yet? Pick a date</span>
               <p className="m-0 text-[19px] leading-[1.5]">Choose a lineup, then enroll in full AAPEX. The seat comes with the program; it isn&apos;t sold on its own.</p>
-              <ol className="list-none m-0 p-0" style={{ borderTop: "1px solid #1F2A3A" }}>
+              <ol className="list-none m-0 p-0" style={{ borderTop: "1px solid #001F11" }}>
                 {LINEUPS.map((l) => (
                   <li key={l.n} className="grid grid-cols-[44px_minmax(0,1fr)_auto] gap-2.5 items-center py-2.5" style={{ borderBottom: "1px solid #CFC7B3" }}>
                     <span className="mono text-[12px]">L{String(l.n).padStart(2, "0")}</span>
                     <span className="text-[18px] leading-[1.25]">{l.name}</span>
-                    <Link href="/cohort#apply" className="mono text-[12px] no-underline px-2.5 min-h-[44px] inline-flex items-center" style={{ border: "1px solid #1F2A3A" }}>
+                    <Link href="/cohort#apply" className="mono text-[12px] no-underline px-2.5 min-h-[44px] inline-flex items-center" style={{ border: "1px solid #001F11" }}>
                       {l.n === 1 && starts ? starts : <Gap className="" fallback="Dates soon">[DATE]</Gap>}
                     </Link>
                   </li>
@@ -181,8 +181,8 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px] flex flex-col items-center gap-5 text-center">
-        <h2 className="m-0 label font-bold text-[clamp(40px,6vw,64px)] tracking-[.06em]">Builders, not spectators.</h2>
-        <Mark size={64} />
+        <Lockup layout="stacked" height={150} />
+        <h2 className="m-0 mt-4 label font-bold text-[clamp(40px,6vw,64px)] tracking-[.06em]">Builders, not spectators.</h2>
         <Link href="/programs" className="no-underline label text-[19px] px-7 min-h-[48px] inline-flex items-center" style={{ background: "#6B1E2A", color: "#F2EEE3" }}>See the programs</Link>
       </section>
     </div>

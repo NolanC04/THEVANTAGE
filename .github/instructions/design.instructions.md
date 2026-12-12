@@ -2,7 +2,9 @@
 applyTo: "**"
 ---
 
-> **Superseded 8 Dec 2026 (Nolan):** the site follows the Survey system from the App Refresh Preview canvas (artifact 07b6a831): paper #F2EEE3, navy ink #1F2A3A, burgundy accent #6B1E2A, tan band #C8A97E, brass frame #A8842C, field green #0B2E1F; EB Garamond for text, Barlow Condensed for labels and buttons, IBM Plex Mono for sheet labels. Tokens live in `app/globals.css`; the canvas is the reference for layout and copy. The dark/gold tokens below are kept for history only.
+> **Brand update 12 Dec 2026 (Nolan):** ink is now the logo's evergreen **#001F11** (replaces navy #1F2A3A; one-for-one swap, everything else in the Survey system unchanged). Logo: the gold chevron V + "THE VANTAGE / BY LANGFORD" lockup. Use `components/brand/Brand.tsx` (`<Lockup layout="compact|horizontal|stacked" tone="paper|green|mono">`, `<VMark>`); never redraw it. Compact (no byline) below ~60px tall. Static SVGs in `public/brand/`; regenerate with `scripts/brand/build_logo.py`. Gold facets on paper #C38A34/#94621F, on green #E3A645/#B9782A; wordmark EB Garamond 500 caps.
+
+> **Superseded 8 Dec 2026 (Nolan):** the site follows the Survey system from the App Refresh Preview canvas (artifact 07b6a831): paper #F2EEE3, ink #001F11 (was navy #1F2A3A), burgundy accent #6B1E2A, tan band #C8A97E, brass frame #A8842C, field green #0B2E1F; EB Garamond for text, Barlow Condensed for labels and buttons, IBM Plex Mono for sheet labels. Tokens live in `app/globals.css`; the canvas is the reference for layout and copy. The dark/gold tokens below are kept for history only.
 
 # The Vantage — Approved Design Reference
 
