@@ -144,7 +144,7 @@ export default async function Account() {
           <div className="sheet p-6 md:p-10 border border-[var(--color-ink)]">
             <p className="sheet-label">Your citadel</p>
             <h2 id="dome-h" className="h2-sm mt-3">The Dome</h2>
-            <p className="mt-3 mb-0 max-w-[44rem]">Square below, circle above. The Dome is what you were given; the garden inside it is what you chose to grow. Four cornerstones are laid first, the keystone holds the arch, and the capstone is set last. Select any part to see what it means and what you&apos;ve laid there.</p>
+            <p className="mt-3 mb-0 max-w-[44rem]">Circumstance above, structure below, meaning within. The Dome is what you were given; the Citadel beneath it is what you build; the meaning inside is what you make of both. Four cornerstones are laid first, the keystone holds the arch, and the capstone is set last. Select any part to see what it means and what you&apos;ve laid there.</p>
             <DomeCitadel initial={{ given: domeRow?.given ?? [], chosen: domeRow?.chosen ?? [], cornerstones: domeRow?.cornerstones ?? [], keystone: domeRow?.keystone ?? null, capstone: domeRow?.capstone ?? null }} />
             <p className="mt-8 mb-0 text-[14px]" style={{ color: "var(--color-ink-muted)" }}>{intake ? <>Your baseline profile is saved. <Link href="/onboarding?next=/account%23dome">Update your profile</Link></> : <>Next: <Link href="/onboarding?next=/account%23dome">set your baseline</Link>, five minutes, so every module can show what moved.</>}</p>
           </div>

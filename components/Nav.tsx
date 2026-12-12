@@ -20,7 +20,7 @@ export function Mark({ size = 30 }: { size?: number }) {
   );
 }
 
-export function Nav({ signedIn }: { signedIn: boolean }) {
+export function Nav({ signedIn, admin = false }: { signedIn: boolean; admin?: boolean }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   return (
@@ -46,6 +46,11 @@ export function Nav({ signedIn }: { signedIn: boolean }) {
               </Link>
             );
           })}
+          {admin && (
+            <Link href="/airman/admin" onClick={() => setOpen(false)} className="label no-underline py-3 lg:py-0 text-[15px] xl:text-[16px] font-medium whitespace-nowrap" style={{ color: "#6B1E2A" }}>
+              Admin
+            </Link>
+          )}
           <Link href={signedIn ? "/account" : "/begin"} className="btn-line mt-3 lg:mt-0 self-start" onClick={() => setOpen(false)}>
             {signedIn ? "Your desk" : "Sign in"}
           </Link>
