@@ -158,11 +158,27 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Sheet 06: cohorts */}
+      {/* Sheet 06: the Independents */}
+      <section className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px]">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-[72px] items-start">
+          <div className="flex flex-col gap-4">
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 06 · WHO THIS IS FOR</p>
+            <h2 className="m-0 font-medium text-[clamp(44px,5vw,60px)] leading-[1.04]">The Independents.</h2>
+            <p className="m-0 italic text-[30px] leading-[1.2]" style={{ color: "#6B1E2A" }}>For the independent souls.</p>
+            <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#3A3A38" }}>You think for yourself, you&apos;ve read widely, and you don&apos;t quite fit anywhere. The Vantage gives you the fundamentals, then trains you to find your own variables.</p>
+          </div>
+          <figure className="m-0 pt-6 flex flex-col gap-3.5" style={{ borderTop: "2px solid #6B1E2A" }}>
+            <blockquote className="m-0 italic text-[26px] md:text-[28px] leading-[1.4]">&ldquo;If I am not for myself, who will be for me? If I am only for myself, what am I? And if not now, when?&rdquo;</blockquote>
+            <figcaption className="mono text-[13px]" style={{ color: "#3A3A38" }}>HILLEL THE ELDER · PIRKEI AVOT 1:14</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Sheet 07: cohorts */}
       <section id="cohort" className="band-tan" aria-labelledby="cohort-h" style={{ background: "#C8A97E" }}>
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 flex flex-col gap-8">
           <div className="flex flex-col gap-2.5 max-w-[760px]">
-            <p className={mono}>SHEET 06 · COHORTS · MILITARY AND CIVILIAN</p>
+            <p className={mono}>SHEET 07 · COHORTS · MILITARY AND CIVILIAN</p>
             <h2 id="cohort-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Join your cohort.</h2>
             <p className="m-0 text-[21px] leading-[1.5]">Lifelong education works better among people. Here&apos;s the year at a glance. Military and veteran cohorts are free.</p>
           </div>

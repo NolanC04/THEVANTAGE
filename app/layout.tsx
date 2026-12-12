@@ -8,7 +8,7 @@ import { Analytics } from "@/components/Analytics";
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: { default: "The Vantage by Langford", template: "%s · The Vantage" },
-  description: "The education you can't outsource. Timeless principles, practical skills and a coach's approach to lifelong education.",
+  description: "Programs for people in transition who intend to build.",
   openGraph: { siteName: "The Vantage", type: "website", images: ["/brand/vantage-og.png"] },
 };
 export const viewport: Viewport = { themeColor: "#F2EEE3", width: "device-width", initialScale: 1 };
