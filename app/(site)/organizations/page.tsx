@@ -22,7 +22,7 @@ export default function Organizations() {
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 flex flex-col gap-8">
           <div className="flex flex-col gap-2.5 max-w-[760px]">
             <p className={mono}>SHEET 01 · THE CLAIMS LADDER</p>
-            <h2 id="proof-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Proof Over Promises.</h2>
+            <h2 id="proof-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Proof before promises.</h2>
             <p className="m-0 text-[21px] leading-[1.5]">We say only what the results ledger supports. Here is the ladder every public claim has to climb.</p>
           </div>
           <ol className="grid md:grid-cols-3 m-0 p-0 list-none" style={{ border: "1.5px solid #001F11", background: "#F2EEE3" }}>

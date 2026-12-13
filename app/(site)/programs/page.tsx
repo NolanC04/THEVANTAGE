@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { circuitPrograms } from "@/lib/content";
 import { ProgramCircuit } from "@/components/ProgramCircuit";
 
-export const metadata: Metadata = { title: "Program Library", description: "Every program is a narrative journey: one word, its modules in order, and an Almanac that carries across all of them." };
+export const metadata: Metadata = { title: "Program Library", description: "Every program is one word, its modules in order, and an Almanac that carries across all of them." };
 export const dynamic = "force-dynamic";
 
 export default async function ProgramsIndex() {

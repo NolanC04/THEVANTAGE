@@ -48,7 +48,7 @@ export async function POST(req: Request) {
       await db.update("programs", { id: program.id }, { status: "draft" });
       return ok();
     }
-    if (b.confirm !== true) return bad("Check the box to confirm you approve this narrative journey.");
+    if (b.confirm !== true) return bad("Check the box to confirm you approve this program.");
     const author = str(b.author_of_record, 200);
     if (!author) return bad("Name the author of record.");
     const findings = checkPublic(

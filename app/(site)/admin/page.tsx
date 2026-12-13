@@ -31,8 +31,8 @@ export default async function Admin() {
     <section className="wrap pt-14 md:pt-20 pb-[var(--section)]">
       <p className="eyebrow">Admin · <Link href="/admin/forge">FORGE: develop the material →</Link> · <Link href="/admin/insights">Insights: who&apos;s here and what moved →</Link> · <Link href="/airman/admin">Military and veterans console →</Link></p>
       <h1 className="h2 mt-6">Programs</h1>
-      <div className="mt-6"><PostButton endpoint="/api/admin/programs" body={{ action: "preorder_open_all" }} label="Open every ready narrative journey for preorder" variant="line" /></div>
-      <p className="body mt-4">Each narrative journey publishes on its own. Its modules appear as you publish their lesson drafts below; an unpublished module never shows publicly.</p>
+      <div className="mt-6"><PostButton endpoint="/api/admin/programs" body={{ action: "preorder_open_all" }} label="Open every ready program for preorder" variant="line" /></div>
+      <p className="body mt-4">Each program publishes on its own. Its modules appear as you publish their lesson drafts below; an unpublished module never shows publicly.</p>
       <ul className="mt-10 p-0 list-none">
         {programs.map((pr) => {
           const tracks = modules.filter((mo) => mo.program_id === pr.id);
@@ -43,7 +43,7 @@ export default async function Admin() {
               <div className="flex flex-wrap items-baseline justify-between gap-4">
                 <p className="title text-[26px] m-0">{pr.word} <span className="text-[14px]" style={{ color: "var(--color-dim)" }}>{pr.family ?? "Flagship"}</span></p>
                 <span className="text-[13px]" style={{ color: pr.status === "published" ? "var(--color-gold)" : "var(--color-dim)" }}>
-                  Narrative journey {pr.status}{pr.preorder_open ? " · open for preorder" : ""} · {live}/{tracks.length} modules live · {pending} lesson draft{pending === 1 ? "" : "s"} waiting
+                  Program {pr.status}{pr.preorder_open ? " · open for preorder" : ""} · {live}/{tracks.length} modules live · {pending} lesson draft{pending === 1 ? "" : "s"} waiting
                 </span>
               </div>
               {pr.slug !== "aapex" && <ProgramPublish slug={pr.slug} published={pr.status === "published"} preorder={Boolean(pr.preorder_open)} priceId={pr.preorder_price_id ?? null} />}

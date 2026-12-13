@@ -37,7 +37,7 @@ export default async function Home() {
       <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-14 md:pt-[88px] pb-24">
         <div className="grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-16 items-center">
           <div className="flex flex-col gap-7">
-            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 01 · ANY CIRCUMSTANCE CAN BE A VANTAGE POINT</p>
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 01 · GREAT FALLS, MT</p>
             <h1 className="m-0 font-medium text-[clamp(44px,5.6vw,76px)] leading-[1.02] tracking-[-.01em]">The Vantage point of practical purpose.</h1>
             <p className="m-0 italic text-[clamp(28px,3vw,38px)] leading-[1.15]" style={{ color: "#6B1E2A" }}>The education you can&apos;t outsource.</p>
             <p className="m-0 text-[22px] md:text-[24px] leading-[1.45] max-w-[36ch]" style={{ color: "#3A3A38" }}>
@@ -67,10 +67,9 @@ export default async function Home() {
             {([
               ["I", "What can be automated, will be.", "Look-ups, procedures and technical answers are a prompt away. Schooling built on memorising them is losing its ground."],
               ["II", "What can't be outsourced, cheated or replaced.", "Discipline, perspective, skill and the courage to build. Timeless principles, practised in your own life, where no one can do the work for you."],
-              ["III", "Taught the way a coach teaches.", "Fundamentals first, then training to find your own variables. Not a course you finish: a practice you keep for life."],
+              ["III", "Taught the way a coach teaches.", "Fundamentals first, then training to find your own variables. You keep practising long after the last module."],
             ] as const).map(([n, t, d]) => (
               <li key={n} className="flex flex-col gap-3 pt-5" style={{ borderTop: "1.5px solid #C8A97E" }}>
-                <span className="mono text-[13px]" style={{ color: "#C8A97E" }}>{n}</span>
                 <span className="label text-[26px] leading-[1.15] tracking-[.03em]">{t}</span>
                 <span className="text-[19px] leading-[1.55]" style={{ color: "#D9D3C2" }}>{d}</span>
               </li>
@@ -88,9 +87,9 @@ export default async function Home() {
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {([
-            ["Meaning, no capacity", "You know what matters, and you're worn down. You burn out, then drift into distraction.", "We build the capacity to carry it."],
-            ["Capacity, no meaning", "You can outwork anyone. You act endlessly, and none of it adds up to a reason.", "We give the work a reason."],
-            ["Neither, yet", "You're capable and you're aimless. No one has shown you where your path could lead.", "We project the pathway."],
+            ["Meaning, no capacity", "You know what matters, and you're worn down. You burn out, then drift into distraction.", "Build the strength to carry it."],
+            ["Capacity, no meaning", "You can outwork anyone. You act endlessly, and none of it adds up to a reason.", "Find out what the work is for."],
+            ["Neither, yet", "You're capable and you're aimless. No one has shown you where your path could lead.", "Map where your path could go."],
           ] as const).map(([t, d, a]) => (
             <div key={t} className="p-7 flex flex-col gap-3" style={{ border: "1.5px solid #001F11", background: "#FBF8F1" }}>
               <span className="label text-[24px] tracking-[.05em]">{t}</span>
@@ -180,7 +179,7 @@ export default async function Home() {
           <div className="flex flex-col gap-2.5 max-w-[760px]">
             <p className={mono}>SHEET 07 · COHORTS · MILITARY AND CIVILIAN</p>
             <h2 id="cohort-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Join your cohort.</h2>
-            <p className="m-0 text-[21px] leading-[1.5]">Lifelong education works better among people. Here&apos;s the year at a glance. Military and veteran cohorts are free.</p>
+            <p className="m-0 text-[21px] leading-[1.5]">Lifelong education works better among people. Military and veteran cohorts are free.</p>
           </div>
           <CohortCalendar months={monthsAhead()} entries={entries} tone="tan" />
           <div className="grid md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr] gap-6 items-stretch">
