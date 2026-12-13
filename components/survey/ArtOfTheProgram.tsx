@@ -9,7 +9,7 @@ const SET = [
 ];
 /** The offering package: what every program on The Vantage is built from (The Art of the Program). */
 const PACKAGE = [
-  ["A narrative journey", "One word and one thesis, told across its modules in order, each with its own painting."],
+  ["One word, one thesis", "One word and one thesis, told across its modules in order, each with its own painting."],
   ["Every module", "A lesson, a practice rep, a scenario and an Almanac entry."],
   ["GENE", "Reads the reasoning behind your answers and asks the one question that exposes it."],
   ["The Almanac", "Private to you. Your reading opens when you finish the program."],
@@ -18,7 +18,7 @@ const PACKAGE = [
   ["The Catalyst Catalogue", "The frameworks and philosophy behind it all, open as quick standalone studies."],
 ];
 const WAYS = [
-  ["Self-paced", "In the Library, one module or a whole journey.", "/library"],
+  ["Self-paced", "In the Library, one module or a whole program.", "/library"],
   ["Live", "In a ten-week cohort with a small group.", "/cohort"],
   ["Facilitated", "Licensed for your people, run by your facilitators.", "/organizations"],
 ];
@@ -54,7 +54,7 @@ export function ArtOfTheProgram() {
           <div>
             <p className="sheet-label">Sheet 01 · The offering</p>
             <h2 id="pkg-h" className="h2 mt-5">What every program is built from.</h2>
-            <p className="body mt-6 mb-0 max-w-[30rem]">One standard, the same in every narrative journey, whichever way you take it.</p>
+            <p className="body mt-6 mb-0 max-w-[30rem]">One standard, the same in every program, whichever way you take it.</p>
             <ul className="mt-10 p-0 list-none sheet-rule">
               {WAYS.map(([t, d, href]) => (
                 <li key={t} className="sheet-rule-faint">
