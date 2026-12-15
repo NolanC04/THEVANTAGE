@@ -50,7 +50,7 @@ export default async function Verification() {
 
       <section className="card">
         <span className="k">2 · WAVE SCHEDULE</span>
-        <p className="help">From the 2027 cohort dates. Each window stays open {WINDOW_DAYS} days by default ([NOLAN: confirm]); the follow-up runs 60–90 days after Lineup 8.</p>
+        <p className="help">From the 2027 cohort dates. Each window stays open {WINDOW_DAYS} days; the follow-up runs 60–90 days after Lineup 8.</p>
         <table className="table"><thead><tr><th>Wave</th><th>Who</th><th>Opens</th><th>Closes</th><th>Now</th></tr></thead><tbody>
           {waveSchedule().map((w) => (
             <tr key={w.wave}><td>{w.wave} · {w.label}</td><td>{w.who}</td><td>{w.opens}</td><td>{w.closes}</td><td>{today < w.opens ? "upcoming" : today > w.closes ? "closed" : <b>open</b>}</td></tr>

@@ -17,7 +17,7 @@ export const LINEUP_DATES_2027: { lineup: number; a: string; b: string }[] = [
   { lineup: 8, a: "2027-11-30", b: "2027-12-09" },
 ];
 
-/** How long a wave stays open. A default for Nolan to confirm; it is not in the cohort plan. */
+/** How long a wave stays open. Set by Nolan, 14 Dec 2026. */
 export const WINDOW_DAYS = 14;
 
 export type SupervisorWave = "S0" | "S1" | "S4" | "S8";
