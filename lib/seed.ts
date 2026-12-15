@@ -90,7 +90,7 @@ export function seedData() {
       modules.push({ id: `mod-${sp.slug}-${i + 1}`, program_id: `prog-${sp.slug}`, number: i + 1, title, phase: null, cover_url: null, cover_alt: null, body_md: null, gene_question: null, minutes: null, status: "draft", author_of_record: null, published_at: null }),
     );
   const cohorts: Cohort[] = [
-    { id: "cohort-founding", name: "Founding cohort", starts_on: null, info_session_on: null, seats: 20, open: true },
+    { id: "cohort-founding", name: "Founding cohort", starts_on: null, info_session_on: null, seats: 20, open: true, program_slug: "aapex", graduated_at: null },
   ];
   const library_items: LibraryItem[] = [];
   return {
@@ -100,6 +100,10 @@ export function seedData() {
     library_items,
     almanac_entries: [],
     framework_entries: [],
+    almanac_responses: [],
+    almanac_readings: [],
+    enrollments: [],
+    cohort_releases: [],
     dome: [],
     purchases: [],
     cohorts,
