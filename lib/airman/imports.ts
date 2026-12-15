@@ -3,15 +3,22 @@ import { store } from "./store";
 import { diff } from "./diff";
 import { mentionsVantage } from "./brand";
 import type { ModuleContent, ModuleRow } from "./program";
+import { parseVideo } from "@/lib/video";
 
-const ALLOWED: (keyof ModuleContent)[] = ["title", "arc", "dlo", "method", "materials", "focus_skill", "unit_outcome", "daily_rep", "facilitator_opener", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "debrief", "summary", "science", "selfdebrief", "quote", "scene", "reads", "quick_check", "roleplay", "closing_draft", "dilemmas", "framework", "check", "recall_prompt", "lineup"];
+const ALLOWED: (keyof ModuleContent)[] = ["title", "arc", "dlo", "method", "materials", "focus_skill", "unit_outcome", "daily_rep", "facilitator_opener", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "debrief", "summary", "science", "selfdebrief", "quote", "scene", "reads", "quick_check", "roleplay", "closing_draft", "dilemmas", "framework", "check", "recall_prompt", "lineup", "video"];
 
 export class ImportRejected extends Error {
   name = "ImportRejected";
 }
 
 export function cleanContent(raw: Record<string, unknown>): ModuleContent {
-  return Object.fromEntries(ALLOWED.filter((k) => raw[k] != null).map((k) => [k, raw[k]])) as ModuleContent;
+  const out = Object.fromEntries(ALLOWED.filter((k) => raw[k] != null).map((k) => [k, raw[k]])) as ModuleContent;
+  if (raw.video != null) {
+    const v = parseVideo(raw.video);
+    if (!v.ok) throw new ImportRejected(`Teaching video: ${v.error}.`);
+    out.video = v.video;
+  }
+  return out;
 }
 
 /** Every import becomes a proposal with a diff; nothing is saved until an admin approves it. */

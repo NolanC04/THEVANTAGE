@@ -1,3 +1,4 @@
+import type { ModuleVideo } from "./video";
 export type Tier = "free" | "library" | "cohort" | "military";
 export type Status = "draft" | "published";
 export type Family = "The Self" | "The Mind" | "The Engine" | "The Structure" | "The Legacy";
@@ -49,6 +50,7 @@ export interface Module {
   gene_question: string | null;
   aim?: string | null; // verb-led outcome line, shown as the program's desired learning outcomes
   minutes: number | null;
+  video?: ModuleVideo | null; // teaching video (the verse); see lib/video.ts
   status: Status;
   author_of_record: string | null;
   published_at: string | null;
@@ -118,6 +120,8 @@ export interface Cohort {
   info_session_on: string | null; // [NOLAN]
   seats: number;
   open: boolean;
+  program_slug: string;
+  graduated_at: string | null;
 }
 
 export interface ImportDraft {

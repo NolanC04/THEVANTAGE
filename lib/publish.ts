@@ -3,6 +3,14 @@ import { store } from "./store";
 import { checkPublic, type Finding } from "./rules";
 import { targetFor, type StudioloPackage } from "./studiolo-package";
 import type { ImportDraft, Program, Module } from "./types";
+import { parseVideo } from "./video";
+
+/** The schema already validated the video; this keeps only the cleaned fields. */
+function videoPatch(v: unknown) {
+  if (v == null) return {};
+  const r = parseVideo(v);
+  return r.ok ? { video: r.video } : {};
+}
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 
@@ -37,6 +45,7 @@ export async function publishDraft(draftId: string, approvedBy: string, authorOf
       body_md: p.body_md, status: "published", author_of_record: p.author_of_record, published_at: now,
       ...(p.piece.gene_question ? { gene_question: p.piece.gene_question } : {}),
       ...(p.piece.minutes ? { minutes: p.piece.minutes } : {}),
+      ...videoPatch(p.piece.video),
     };
     if (existing) await db.update("modules", { id: existing.id }, patch);
     else await db.insert("modules", { program_id: program.id, number: p.piece.module_number!, title: p.piece.title, phase: null, cover_url: p.assets[0]?.url ?? null, cover_alt: p.assets[0]?.alt ?? null, gene_question: null, minutes: null, ...patch });
