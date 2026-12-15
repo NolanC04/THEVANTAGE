@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { z } from "zod";
+import { parseVideo } from "./video.ts";
 
 /**
  * Contract: studiolo.vantage/1 (one-way, Studiolo → The Vantage).
@@ -27,6 +28,16 @@ export const packageSchema = z.object({
     one_line: z.string().nullable().optional(),
     gene_question: z.string().nullable().optional(), // the module's GENE question, authored by Nolan
     minutes: z.number().int().positive().nullable().optional(),
+    // the module's teaching video, recorded by Nolan (unlisted YouTube id/link or an https MP4); see lib/video.ts
+    video: z
+      .object({ youtube: z.string().optional(), src: z.string().optional(), title: z.string().min(1), minutes: z.number().optional(), recorded: z.string().optional() })
+      .nullable()
+      .optional()
+      .superRefine((v, ctx) => {
+        if (v == null) return;
+        const r = parseVideo(v);
+        if (!r.ok) ctx.addIssue({ code: z.ZodIssueCode.custom, message: r.error });
+      }),
   }),
   format: z.enum(FORMATS),
   body_md: z.string().min(1),

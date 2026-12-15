@@ -16,6 +16,7 @@ import { ShiftForm } from "@/components/feedback/ShiftForm";
 import { AlmanacQuestions } from "@/components/almanac/AlmanacQuestions";
 import { itemsForModule, instrumentFor } from "@/lib/almanac/instruments";
 import { answersFor, cohortGate, enrollment } from "@/lib/almanac/service";
+import { ModuleVideo } from "@/components/ModuleVideo";
 
 export const dynamic = "force-dynamic";
 
@@ -93,6 +94,9 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           <h1 className="h2 mt-5 max-w-[16ch]" style={{ fontSize: "clamp(40px,5vw,72px)" }}>{mod.title}</h1>
           {mod.minutes && <p className="mt-6 text-[15px]" style={{ color: "var(--color-muted)" }}>Lesson · {mod.minutes} min</p>}
         </div>
+      </section>
+      <section className="wrap max-w-[920px] pt-16" aria-label="Teaching video">
+        <ModuleVideo video={mod.video} poster={mod.cover_url} code={`Module ${String(number).padStart(2, "0")}`} eyebrowClass="eyebrow" />
       </section>
       <article className="wrap max-w-[920px] py-20 prose-v">
         {mod.body_md ? (
