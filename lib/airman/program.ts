@@ -1,3 +1,5 @@
+import type { ModuleVideo } from "@/lib/video";
+
 // AAPEX structure: 24 modules, 3 phases of 8, 8 pilot sessions (session k = modules k, k+8, k+16).
 export const PHASES = [
   { key: "shield", n: 1, name: "Resilient Foundations", emblem: "Reflect", light: "dawn" },
@@ -67,6 +69,7 @@ export interface ModuleContent {
   recall_prompt?: string; // this module's recall rep (day 2, 7 or 21 by phase)
   lineup?: LineupContent; // carried on the lineup's Phase 1 module only
   booklet?: Booklet; // the written source behind the videos (content/aapex/booklets.json)
+  video?: ModuleVideo; // the teaching video (the verse), recorded by Nolan; unlisted YouTube or an MP4
 }
 
 export interface Dilemma { scenario: string; options: string[]; tension: string }
@@ -115,5 +118,5 @@ export interface ModuleRow {
 }
 
 /** Fields learners may receive. Facilitator opener and the closing draft never leave the server for learners. */
-export const LEARNER_FIELDS: (keyof ModuleContent)[] = ["title", "arc", "dlo", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "summary", "quote", "scene", "reads", "quick_check", "roleplay", "daily_rep", "focus_skill", "dilemmas", "framework", "check", "recall_prompt", "lineup", "booklet"];
+export const LEARNER_FIELDS: (keyof ModuleContent)[] = ["title", "arc", "dlo", "hook", "learn_md", "fieldwork", "prompts", "reflect_prompt", "summary", "quote", "scene", "reads", "quick_check", "roleplay", "daily_rep", "focus_skill", "dilemmas", "framework", "check", "recall_prompt", "lineup", "booklet", "video"];
 export const gap = (what: string) => `[NOLAN: ${what}]`;
