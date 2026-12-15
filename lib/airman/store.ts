@@ -19,8 +19,7 @@ export type TableName =
   | "module_entries" | "observations" | "daily_reps" | "checkins" | "safety_flags"
   | "gene_reads" | "rater_scores" | "framework_entries"
   | "field_sets" | "peer_feedback" | "applications" | "version_notes" | "field_manual"
-  | "intake" | "feedback"
-  | "preregistrations" | "supervisor_links" | "supervisor_ratings";
+  | "intake" | "feedback";
 type Row = Record<string, unknown>;
 type Match = Record<string, string | number | boolean | null>;
 
