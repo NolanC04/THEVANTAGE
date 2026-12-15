@@ -13,9 +13,6 @@ import { FrameworkShelf } from "@/components/frameworks/FrameworkCard";
 import { frameworksForModule } from "@/lib/frameworks/registry";
 import { memberSaved } from "@/lib/frameworks/entries";
 import { ShiftForm } from "@/components/feedback/ShiftForm";
-import { AlmanacQuestions } from "@/components/almanac/AlmanacQuestions";
-import { itemsForModule, instrumentFor } from "@/lib/almanac/instruments";
-import { answersFor, cohortGate, enrollment } from "@/lib/almanac/service";
 import { ModuleVideo } from "@/components/ModuleVideo";
 
 export const dynamic = "force-dynamic";
@@ -59,21 +56,6 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
   }
 
   const admin = isAdmin(member);
-  // Signed in from here on: the gate above is open only for members.
-  const cg = member ? await cohortGate(member, program, number, admin) : { open: true as const };
-  if (!cg.open) {
-    return (
-      <section className="wrap pt-[150px] pb-[var(--section)] max-w-[760px]">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="h2 mt-6">{mod.title}</h1>
-        <p className="body mt-8">You are walking {program.word} with {cg.cohort.name}. This module opens when the cohort reaches it.</p>
-        <Link className="btn-line mt-8" href="/account">Back to your library</Link>
-      </section>
-    );
-  }
-  const questions = member ? itemsForModule(slug, number, admin) : [];
-  const answered = member && questions.length ? await answersFor(member, slug) : {};
-  const walk = member && questions.length ? await enrollment(member, program) : null;
   const practice = slug === "aapex" ? frameworksForModule(number, admin) : [];
   const savedFw = member && practice.length ? await memberSaved(member.id) : {};
   const sealed = await store().get<AlmanacEntry>("almanac_entries", { member_id: member.id, program_slug: slug, module_number: number });
@@ -108,16 +90,6 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
       {practice.length > 0 && (
         <section className="wrap max-w-[920px] pb-20" aria-label="Practice">
           <FrameworkShelf frameworks={practice} admin={admin} eyebrowClass="eyebrow" saved={savedFw} save={member ? { endpoint: "/api/frameworks/save", moduleNumber: number } : undefined} />
-        </section>
-      )}
-      {questions.length > 0 && (
-        <section className="wrap max-w-[920px] pb-20" aria-label="For your Almanac">
-          <AlmanacQuestions
-            items={questions}
-            answered={answered}
-            draft={instrumentFor(slug)?.status !== "approved"}
-            opensWhen={walk?.mode === "cohort" ? "Your Almanac opens when your cohort graduates." : `Your Almanac opens when you finish ${program.word}.`}
-          />
         </section>
       )}
       <section className="wrap max-w-[920px] pb-[var(--section)]">
