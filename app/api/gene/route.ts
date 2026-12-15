@@ -1,9 +1,10 @@
-import { currentMember } from "@/lib/auth";
+import { currentMember, isAdmin } from "@/lib/auth";
 import { programBySlug, moduleOf } from "@/lib/content";
 import { moduleGate } from "@/lib/access";
 import { callClaude, lockedPrompt } from "@/lib/model-door";
 import { store } from "@/lib/store";
 import { ok, bad, fail, str } from "@/lib/api";
+import { cohortGate, refresh } from "@/lib/almanac/service";
 
 export async function POST(req: Request) {
   try {
@@ -16,6 +17,7 @@ export async function POST(req: Request) {
     const mod = program ? await moduleOf(program.id, Number(body.moduleNumber)) : null;
     if (!program || !mod) return bad("Module not found.", 404);
     if (!moduleGate(member, program, mod).open) return bad("This module is locked for your membership.", 403);
+    if (!(await cohortGate(member, program, mod.number, isAdmin(member))).open) return bad("This module opens when your cohort reaches it.", 403);
     if (!mod.gene_question) return bad("This module's GENE question hasn't been released yet.", 409);
 
     const prompt = await lockedPrompt("cowork-prompts/gene.md");
@@ -36,6 +38,13 @@ export async function POST(req: Request) {
       },
       "member_id,program_slug,module_number",
     );
+    // The seal can complete a program. Rewrite the reading in the background; a failure here never
+    // costs the member their GENE reply, and the account page catches the reading up on next visit.
+    try {
+      await refresh(member, program);
+    } catch (e) {
+      console.error("almanac refresh after seal", e);
+    }
     return ok({ reply });
   } catch (e) {
     return fail(e);
