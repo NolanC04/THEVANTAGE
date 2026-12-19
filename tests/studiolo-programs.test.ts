@@ -8,8 +8,8 @@ const programs = JSON.parse(readFileSync(new URL("../lib/studiolo-programs.json"
 }[];
 const FAMILIES = ["The Self", "The Mind", "The Engine", "The Structure", "The Legacy"];
 
-test("26 Studiolo programs, none proposed, OWNERSHIP retired, AAPEX not duplicated", () => {
-  assert.equal(programs.length, 26);
+test("27 Studiolo programs, none proposed, OWNERSHIP retired, AAPEX not duplicated", () => {
+  assert.equal(programs.length, 27);
   const words = programs.map((p) => p.word);
   for (const w of ["AAPEX", "OWNERSHIP", "FOCUS", "COGNITION", "FORESIGHT", "EROS", "PLACE"]) assert.ok(!words.includes(w), w);
   assert.equal(new Set(words).size, words.length);
