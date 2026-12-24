@@ -1,0 +1,156 @@
+{
+  "source": "M01 reconciliation: existing sources, draft for review (2026-12-23)",
+  "modules": [
+    {
+      "n": 1,
+      "hook": "Stop counting days. Start counting what's working.",
+      "dilemmas": [
+        {
+          "scenario": "Your flight just finished a 12-hour shift that went smoothly. At shift change, the incoming lead asks how it went. The honest answer is 'fine', but your mind keeps replaying the one radio call you fumbled.",
+          "options": [
+            "Mention the fumbled call first, then the rest",
+            "Report what worked, then the call as one item to fix",
+            "Say 'fine' and move on"
+          ],
+          "tension": "Accuracy about risk versus accuracy about value. The fumble is real, but leading with it trains your attention to report only threat."
+        },
+        {
+          "scenario": "Your supervisor asks the flight to each name one good thing from the week at roll call. Half the flight groans. You think the exercise is forced, but you also noticed your wingman covered a post for you without being asked.",
+          "options": [
+            "Name your wingman's cover, specifically",
+            "Give a safe, general answer",
+            "Pass, since forced gratitude is fake"
+          ],
+          "tension": "Authenticity versus practice. A forced format can still carry a true, specific observation."
+        },
+        {
+          "scenario": "Your car broke down, your PCS orders slipped, and your phone screen cracked in the same week. A friend tells you to 'focus on the positives.' You know that's not wrong, but it feels like it ignores real problems.",
+          "options": [
+            "Fix the problems first, gratitude later",
+            "Name what still works while fixing the problems",
+            "Tell your friend the advice doesn't help"
+          ],
+          "tension": "Gratitude is not denial. The question is whether noticing what works competes with solving what doesn't, or makes it easier."
+        },
+        {
+          "scenario": "You've kept a gratitude list for nine days. Today you can only think of the same three items as yesterday: family, health, the gym. Writing them again feels pointless.",
+          "options": [
+            "Write the same three, consistency matters",
+            "Skip today rather than repeat",
+            "Find one item from the last 24 hours you'd never have listed before"
+          ],
+          "tension": "Habit versus attention. Repeating the list keeps the routine but may stop training you to notice anything new."
+        },
+        {
+          "scenario": "A newer Airman in your section is struggling and says everything about this base is bad. You could point out what's good, or you could listen first.",
+          "options": [
+            "Listen, then ask what's one thing that's working",
+            "Correct the picture with facts about what's good",
+            "Agree it's rough so they feel heard"
+          ],
+          "tension": "Presence before prescription. Correcting too early can make gratitude feel like a dismissal of what they're carrying."
+        }
+      ],
+      "framework": {
+        "name": "The Attention Ledger",
+        "kind": "sort",
+        "instruction": "Drag each moment from your last 24 hours into the column where your attention actually went first.",
+        "zones": [
+          "Threat or deficit noticed first",
+          "Value noticed first"
+        ],
+        "items_prompt": "Add six moments from the last 24 hours (a conversation, a meal, a task, a drive, a message, a decision).",
+        "reveal": "Most people place four or more in the threat column. That isn't a flaw; it's the negativity bias doing its job. The skill is moving one item per day across the line on purpose."
+      },
+      "check": [
+        "In your own words, what makes gratitude a trained skill rather than a mood?",
+        "Name one moment from today where threat-scanning displaced something of value in the same moment.",
+        "Why does a specific item ('he covered my post at 0300') do more than a general one ('my team')?"
+      ],
+      "recall_prompt": "From memory: why is gratitude a trained perception and not a mood? Give one example from the last two days.",
+      "lineup": {
+        "name": "Be a better you, the first thing to do",
+        "hook": "Pressure can't move what's dug deep enough.",
+        "name_status": "approved",
+        "field_set": {
+          "situation": "Pick one moment in the next two weeks when pressure arrives: a hard shift, bad news, a conflict.",
+          "action": "In that moment, do three things: name one thing of value still present (M1), act the same way you would in front of anyone (M9), and decide from something you placed below the frost line (M17).",
+          "reflection": [
+            "What happened, in facts only?",
+            "What did you notice of value that you would normally have missed?",
+            "Which below-the-line piece did you decide from, and what did it change?"
+          ],
+          "action_post": "In one to three sentences: what you did when the pressure came, and what happened."
+        }
+      },
+      "booklet": {
+        "objective": "Given the 24-Hour Gratitude Audit, you will shift your default perception from threat-scanning to recognizing what is working.",
+        "chapters": [
+          {
+            "title": "The wiring",
+            "paragraphs": [
+              "Ten things went right today. You can name the one that didn't without thinking twice. That isn't a character flaw. It is wiring.",
+              "The brain detects threats before opportunities. Researchers who compared hundreds of studies found that bad events register more strongly than good events of the same size, across almost every area of life they looked at. A harsh comment outweighs a compliment. A lost twenty hurts more than a found twenty pleases. For most of human history this kept people alive: the one who noticed the rustle in the grass lived to notice the next one.",
+              "The reflex outlives its use. On a quiet shift, in a safe house, at a dinner with friends, the same machinery keeps scanning for what is wrong and reporting it first. Left unchecked, it narrows attention, keeps stress running in the background, and slowly erodes the capacity to register anything good at all.",
+              "The problem is not you. The problem is the wiring. And wiring can be trained."
+            ],
+            "check": {
+              "kind": "choice",
+              "prompt": "Why does the one bad moment stand out among ten good ones?",
+              "options": [
+                "You are a negative person",
+                "Bad events register more strongly than good events of the same size",
+                "The bad moment mattered more"
+              ],
+              "answer": 1,
+              "note": "The event isn't bigger. The wiring weighs it heavier."
+            }
+          },
+          {
+            "title": "Perception is a trainable skill",
+            "paragraphs": [
+              "Perception is what your attention selects before you decide what it means. It is trained every day, on purpose or by default. Gratitude is the training.",
+              "In one of the best-known experiments on the subject, people who spent a few minutes each week writing down things they were grateful for reported feeling better about their lives and more optimistic than people who wrote about hassles or neutral events. A related line of research explains why it compounds: positive emotion widens attention and builds resources that last, and each instance makes the next more likely.",
+              "Viktor Frankl lost his parents, his brother and his wife in the Nazi camps. Afterward he wrote not mainly about the horror but about meaning, and about \"the last of the human freedoms\": choosing one's attitude in any set of circumstances. He chose what to notice. So can you.",
+              "Two Airmen work the same 0545 shift, the same late handoff, the same cold station. Marcus catalogs everything wrong and is hollowed out by 1100. Deon notices the director's nod, sends his wife a voice memo, laughs once. At debrief Marcus says \"Same as always.\" Deon says \"Not bad.\" Same eight hours. Not the same day."
+            ],
+            "check": {
+              "kind": "written",
+              "prompt": "In your own words: what makes gratitude a trained skill rather than a mood?"
+            }
+          },
+          {
+            "title": "The practice",
+            "paragraphs": [
+              "The practice is regular, not routine. Research on happiness habits found that counting blessings once a week helped more than doing it three times a week, probably because it stayed fresh instead of becoming a chore. Pick one to three modes that fit you: a journal, prayer, self-talk, a gratitude text, a shift in the words you use, a small gift of appreciation.",
+              "Then make it specific. \"My team\" does little. \"He covered my post at 0300 without being asked\" does a lot, because specificity is what retrains attention to find the next one."
+            ],
+            "exercise": {
+              "title": "The 24-Hour Gratitude Audit",
+              "lead": "In the last 24 hours, what is something you are grateful for, and what went well?",
+              "steps": [
+                "Why did it go well?",
+                "Why is it meaningful?",
+                "How did others contribute?",
+                "How does this practice build resilience?",
+                "What was challenging about it, and why?"
+              ]
+            },
+            "check": {
+              "kind": "sort",
+              "prompt": "The Attention Ledger: sort six moments from your last 24 hours by where your attention went first, threat or deficit, or value. Most people place four or more on the threat side. The skill is moving one across the line each day, on purpose."
+            }
+          }
+        ],
+        "sources": [
+          "Baumeister, R. F., Bratslavsky, E., Finkenauer, C., & Vohs, K. D. (2001). Bad is stronger than good. Review of General Psychology, 5(4), 323–370.",
+          "Rozin, P., & Royzman, E. B. (2001). Negativity bias, negativity dominance, and contagion. Personality and Social Psychology Review, 5(4), 296–320.",
+          "Emmons, R. A., & McCullough, M. E. (2003). Counting blessings versus burdens. Journal of Personality and Social Psychology, 84(2), 377–389.",
+          "Fredrickson, B. L. (2001). The role of positive emotions in positive psychology: The broaden-and-build theory. American Psychologist, 56(3), 218–226.",
+          "Lyubomirsky, S., Sheldon, K. M., & Schkade, D. (2005). Pursuing happiness: The architecture of sustainable change. Review of General Psychology, 9(2), 111–131.",
+          "Frankl, V. E. (1946/1959). Man's Search for Meaning."
+        ]
+      }
+    }
+  ]
+}

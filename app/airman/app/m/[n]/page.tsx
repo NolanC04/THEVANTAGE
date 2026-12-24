@@ -36,6 +36,8 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
   const committed = new Set((entry.dilemmas ?? []).map((d) => d.i));
   if (learner.dilemmas) learner.dilemmas = learner.dilemmas.map((d, k) => (committed.has(k) ? d : { ...d, tension: undefined as unknown as string }));
   const law = m.closing_law_id ? await store().get<{ text: string; approved: boolean }>("closing_laws", { id: m.closing_law_id }) : null;
+  // Only the separately approved Closing Law may be displayed in the learner booklet.
+  if (n === 1 && learner.booklet) learner.booklet = { ...learner.booklet, closing_law: law?.approved ? law.text : undefined };
   const slides = visibleSlides(buildSlides(n, learner), Boolean(entry.bridge_at));
   const finished = Boolean(entry.check_answers || entry.sealed_at);
   const sentFeedback = finished ? await store().get("feedback", { user_id: p.id, module_number: n }) : null;
@@ -53,8 +55,8 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
       practice={<FrameworkShelf frameworks={practiceFw} admin={isAdmin(p)} eyebrowClass="k" title="PRACTICE · ON YOUR OWN" saved={savedFw} save={{ endpoint: "/api/airman/frameworks/save", moduleNumber: n }} />}
     />
   );
-  const booklet = learner.booklet ? <Booklet code={code(n)} title={learner.title ?? m.content.title ?? code(n)} booklet={learner.booklet} /> : null;
-  const video = (
+  const booklet = n !== 1 && learner.booklet ? <Booklet code={code(n)} title={learner.title ?? m.content.title ?? code(n)} booklet={learner.booklet} /> : null;
+  const video = n === 1 && !learner.video ? null : (
     <section className="page" style={{ paddingTop: 0, paddingBottom: 0 }}>
       <ModuleVideo video={learner.video} poster={m.image_url} code={code(n)} tone="paper" />
     </section>

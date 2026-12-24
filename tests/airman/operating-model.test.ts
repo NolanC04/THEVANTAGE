@@ -145,3 +145,19 @@ test("launchpad: Lineup 1 pages from the 9 Dec decks, answerable checks, no faci
   assert.equal(/\bCUE\b|ANSWER:|SAY:|BOOK DEVICE/.test(text), false);
   assert.equal(/therap|counsel|diagnos|disorder|depress|symptom|treatment|streak/i.test(text.replace(/No streak to keep/g, "")), false);
 });
+
+
+test("M01 review bundle keeps the five scenarios, framework, checks and complete booklet", () => {
+  const m = read("imports/m01-reconciliation.json").modules[0];
+  assert.equal(m.n, 1);
+  assert.equal(m.dilemmas.length, 5);
+  assert.equal(m.framework.name, "The Attention Ledger");
+  assert.equal(m.check.length, 3);
+  assert.equal(m.booklet.chapters.length, 3);
+  assert.equal(m.booklet.sources.length, 6);
+  assert.equal("closing_law" in m.booklet, false);
+  const deck = read("m01-follow-along.json");
+  assert.deepEqual(deck.slides.map((s: {slide:number})=>s.slide), [5,6,7,8,9,10,11,12,13]);
+  assert.equal(deck.audit.steps.length, 5);
+  assert.equal(/FACILITATOR ONLY|CUE:|SAY:|ANSWER:|BOOK DEVICE/.test(JSON.stringify(deck)), false);
+});
