@@ -16,7 +16,8 @@ export function renderMarkdown(md: string): string {
     if (list) out.push(`<ul>${list.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>`);
     list = null;
   };
-  for (const block of md.replace(/\r/g, "").split(/\n{2,}/)) {
+  // Art direction for the illustrator lives in the lesson body; learners never see it.
+  for (const block of md.replace(/\r/g, "").replace(/\[PLATE PROMPT:[^\]]*\]/g, "").split(/\n{2,}/)) {
     const lines = block.split("\n");
     if (lines.every((l) => /^\s*[-*] /.test(l))) {
       list = (list ?? []).concat(lines.map((l) => l.replace(/^\s*[-*] /, "")));
