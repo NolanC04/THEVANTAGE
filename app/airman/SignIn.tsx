@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { postJSON } from "@/lib/airman/fetchWithRetry";
 
-export function SignIn({ dev, initialCode = "" }: { dev: boolean; initialCode?: string }) {
-  const [returning, setReturning] = useState(false);
+export function SignIn({ dev, initialCode = "", needsCode = false }: { dev: boolean; initialCode?: string; needsCode?: boolean }) {
+  // Email only by default. The invite form appears for a cohort link, or when the email has no account yet.
+  const [returning, setReturning] = useState(!initialCode && !needsCode);
   const [code, setCode] = useState(initialCode);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -44,7 +45,7 @@ export function SignIn({ dev, initialCode = "" }: { dev: boolean; initialCode?: 
       {state === "error" && <p role="alert" className="err" style={{ margin: 0 }}>{msg}</p>}
       <button className="btn" type="submit" disabled={!ready || state === "busy"}>{state === "busy" ? "…" : state === "error" ? "Retry" : "Enter"}</button>
       <button type="button" className="help" onClick={() => setReturning((r) => !r)} style={{ background: "none", border: 0, textDecoration: "underline", cursor: "pointer", minHeight: 44 }}>
-        {returning ? "First time? Use an invite code" : "Already joined? Get a one-tap email link"}
+        {returning ? "First time? Use an invite code" : "Already joined? Just use your email"}
       </button>
       {dev && <p className="help" style={{ margin: 0 }}>Development preview: Supabase isn&apos;t configured, so Enter signs you in directly.</p>}
     </form>

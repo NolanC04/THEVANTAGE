@@ -28,7 +28,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           {error === "link" && <p role="alert" className="err" style={{ marginTop: 0 }}>That sign-in link expired. Send a new one.</p>}
           {rawCode && !cohort && <p role="alert" className="err" style={{ marginTop: 0 }}>That cohort code isn&apos;t active. Check it with your facilitator.</p>}
           {cohort && <p style={{ marginTop: 0 }}>Joining <b>{cohort.name ?? cohort.code}</b>. New here? Enter your email and agree below. Been here before? Use the one-tap email link.</p>}
-          <SignIn dev={devAuth()} initialCode={cohort?.code ?? ""} />
+          <SignIn dev={devAuth()} initialCode={cohort?.code ?? ""} needsCode={error === "invite"} />
         </div>
       </main>
       <Footer />

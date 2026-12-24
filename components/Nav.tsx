@@ -6,6 +6,7 @@ import { Lockup, VMark } from "@/components/brand/Brand";
 
 const LINKS = [
   { href: "/programs", label: "Program Library" },
+  { href: "/launchpad", label: "Launchpad" },
   { href: "/begin?next=/programs/aapex/1", label: "Free module", match: "/begin" },
   { href: "/cohort/join", label: "Join a Cohort", match: "/cohort" },
   { href: "/one-on-one", label: "Schedule a 1-on-1" },

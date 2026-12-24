@@ -219,7 +219,7 @@ export default async function Home() {
                 ))}
               </ol>
               <div className="flex justify-between items-center gap-3 flex-wrap">
-                <Link href="/cohort" className="label text-[17px]">See all 8 lineups in the calendar</Link>
+                <Link href="/launchpad" className="label text-[17px]">See all 8 lineups on Launchpad</Link>
                 <span className="mono text-[12px]">MILITARY COHORTS FREE</span>
               </div>
             </div>
