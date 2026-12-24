@@ -64,7 +64,7 @@ export default async function ProgramJourney({ params }: { params: Promise<{ slu
           <p className="title text-[clamp(24px,2.6vw,32px)] mt-6 mb-0">{program.thesis}</p>
           {program.tagline && <p className="body mt-4 max-w-[32rem]">{program.tagline}</p>}
           <div className="flex flex-wrap items-center gap-x-10 gap-y-5 mt-10">
-            <Link className="btn-gold" href={`/begin?next=/programs/${program.slug}/1`}>Begin Module 01, free</Link>
+            <Link className="btn-gold" href={`/programs/${program.slug}/1`}>Open Module 01</Link>
             <Link href="/cohort" style={{ color: "var(--color-text)" }}>Take it live</Link>
           </div>
           {program.military_free && (

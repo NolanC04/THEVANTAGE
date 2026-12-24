@@ -44,7 +44,7 @@ export default async function Home() {
               Rewrite the defaults you were handed. As AI and endless information take over technical knowledge, The Vantage teaches what no one can learn for you: timeless principles, practical skills and the judgment to use them. Programs built as the modern book: read it, practise it, record it, prove it.
             </p>
             <div className="flex gap-4 flex-wrap pt-2">
-              <Link className="btn-gold" href="/begin?next=/programs/aapex/1">Begin with the free module</Link>
+              <Link className="btn-gold" href="/launchpad">Open Launchpad</Link>
               <Link className="btn-line" href="#cohort">See when cohorts start</Link>
             </div>
           </div>
@@ -219,7 +219,7 @@ export default async function Home() {
                 ))}
               </ol>
               <div className="flex justify-between items-center gap-3 flex-wrap">
-                <Link href="/cohort" className="label text-[17px]">See all 8 lineups in the calendar</Link>
+                <Link href="/launchpad" className="label text-[17px]">See all 8 lineups on Launchpad</Link>
                 <span className="mono text-[12px]">MILITARY COHORTS FREE</span>
               </div>
             </div>
