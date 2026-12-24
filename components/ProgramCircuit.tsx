@@ -88,7 +88,7 @@ export function ProgramCircuit({ cards }: { cards: CircuitCard[] }) {
               }}
             >
               {front ? (
-                <Link href={hrefFor(c)} className="circuit-face no-underline" aria-label={`${c.word}: ${c.state === "out" ? "open the narrative journey" : "preorder"}`} onClick={(e) => drag.current?.moved && e.preventDefault()}>
+                <Link href={hrefFor(c)} className="circuit-face no-underline" aria-label={`${c.word}: ${c.state === "out" ? "open the program" : "preorder"}`} onClick={(e) => drag.current?.moved && e.preventDefault()}>
                   <Face c={c} />
                 </Link>
               ) : (

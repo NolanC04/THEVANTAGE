@@ -51,9 +51,9 @@ export function seedData() {
       word: "AAPEX",
       acronym: null, // [NOLAN: expansion of the acronym]
       family: null,
-      thesis: "Twenty-four modules. Three movements. One method.",
+      thesis: "Twenty-four modules in three phases, built on one method.",
       pain_line: null,
-      tagline: "Every module is a painting, a principle and a practice. The first one is free.",
+      tagline: "Each module pairs a painting with a principle and a practice. The first one is free.",
       cover_url: P + "figure-doorway-golden-light.jpg",
       cover_alt: "A figure standing in a doorway of golden light",
       release_no: 1,

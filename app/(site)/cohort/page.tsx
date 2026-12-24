@@ -42,9 +42,9 @@ export default async function CohortPage() {
         <h2 id="arc" className="h2">Ten weeks, three movements</h2>
         <ol className="grid gap-10 mt-16 p-0 list-none" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
           {[
-            ["Weeks 1 – 3", "Hold steady", "Find where you stand, name what pulled you off course, set the standard you'll keep."],
-            ["Weeks 4 – 7", "Act with intent", "Decisions under pressure, difficult conversations, small trials you can win."],
-            ["Weeks 8 – 10", "Build across your life", "A real project shipped, and your Almanac sealed at graduation."],
+            ["Weeks 1–3", "Hold steady", "Find where you stand, name what pulled you off course, set the standard you'll keep."],
+            ["Weeks 4–7", "Act with intent", "Decisions under pressure, difficult conversations, small trials you can win."],
+            ["Weeks 8–10", "Build across your life", "A real project shipped, and your Almanac sealed at graduation."],
           ].map(([w, t, d]) => (
             <li key={w} className="rule-top pt-8">
               <p className="eyebrow">{w}</p>

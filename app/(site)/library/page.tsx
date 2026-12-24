@@ -136,7 +136,7 @@ export default async function Library({ searchParams }: { searchParams: Promise<
               <div key={p.id} className="rule-top pt-8 mt-10 first:mt-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <h3 className="title text-[28px] m-0">{p.word} <span className="text-[15px]" style={{ color: "var(--color-muted)" }}>· {mods.length} module{mods.length === 1 ? "" : "s"}</span></h3>
-                  <Link href={`/programs/${p.slug}`} className="text-[14px]">The whole journey →</Link>
+                  <Link href={`/programs/${p.slug}`} className="text-[14px]">All its modules →</Link>
                 </div>
                 <ul className="grid gap-x-6 gap-y-2 mt-6 p-0 list-none" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(300px, 100%), 1fr))" }}>
                   {mods.map((m) => (
