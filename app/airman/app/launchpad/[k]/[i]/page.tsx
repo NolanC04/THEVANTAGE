@@ -13,6 +13,8 @@ export default async function Section({ params }: { params: Promise<{ k: string;
   const pages = launchpadPages(k);
   const page = pages[i];
   if (!Number.isInteger(i) || !page) notFound();
+  // The standalone M01 sections converge on the module. Live room rendering stays unchanged.
+  if (page.module === 1) redirect("/airman/app/m/1");
   return (
     <main className="page" style={{ display: "grid", gap: 16 }}>
       <LaunchpadPage page={page} />

@@ -23,10 +23,10 @@ export default async function Launchpad() {
               <strong style={{ fontSize: 18 }}>{lineupName(k)}</strong>
               <span className="help">{trio(k).map((n) => code(n)).join(" · ")}</span>
               <details>
-                <summary style={{ cursor: "pointer", minHeight: 32 }}>{pages.length} sections</summary>
+                <summary style={{ cursor: "pointer", minHeight: 32 }}>Class materials</summary>
                 <ol style={{ margin: "8px 0 0", paddingLeft: 22, display: "grid", gap: 4 }}>
-                  {pages.map((s) => (
-                    <li key={s.i}><Link href={`/airman/app/launchpad/${k}/${s.i}`}>{s.t} · {s.label}</Link></li>
+                  {pages.filter(s => s.module !== 1 || s.part === "lesson").map((s) => (
+                    <li key={s.i}>{s.module === 1 ? <Link href="/airman/app/m/1">Module 01 — Gratitude</Link> : <Link href={`/airman/app/launchpad/${k}/${s.i}`}>{s.t} · {s.label}</Link>}</li>
                   ))}
                 </ol>
               </details>

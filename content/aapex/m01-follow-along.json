@@ -1,0 +1,83 @@
+{
+  "title": "Gratitude",
+  "hook": "Stop counting days. Start counting what's working.",
+  "objective": "Given the 24-Hour Gratitude Audit, you will shift your default perception from threat-scanning to recognizing what is working.",
+  "source": "AAPEX M01 Gratitude – Launchpad Lineup 1, December 9, 2026",
+  "slides": [
+    {
+      "slide": 5,
+      "title": "Same shift. Same cold station.",
+      "body": "Marcus and Deon face the same early shift. What will each notice?"
+    },
+    {
+      "slide": 6,
+      "title": "The one you remember",
+      "body": "Ten things went right today. You can name the one that didn't without thinking twice."
+    },
+    {
+      "slide": 7,
+      "kicker": "The wiring",
+      "title": "Bad weighs heavier than good",
+      "body": "Across hundreds of studies, bad events registered more strongly than good events of the same size. A harsh comment outweighs a compliment. A lost twenty hurts more than a found twenty pleases.",
+      "cite": "Baumeister et al., 2001 · Rozin & Royzman, 2001"
+    },
+    {
+      "slide": 8,
+      "kicker": "The wiring",
+      "title": "The reflex outlives its use",
+      "body": "For most of history, the one who noticed the rustle in the grass lived to notice the next one. Left unchecked, the same machinery narrows attention, keeps stress running in the background, and wears down the capacity to register anything good."
+    },
+    {
+      "slide": 9,
+      "kicker": "The turn",
+      "title": "The problem is not you.",
+      "body": "The problem is the wiring. And wiring can be trained."
+    },
+    {
+      "slide": 10,
+      "kicker": "A working definition",
+      "title": "perception",
+      "body": "What your attention selects, before you decide what it means. Trained every day, on purpose or by default. Gratitude is the training.",
+      "cite": "Emmons & McCullough, 2003 · Fredrickson, 2001"
+    },
+    {
+      "slide": 11,
+      "title": "Back to 0545",
+      "body": "Marcus catalogs everything wrong. Deon notices the director's nod, a voice memo home and one laugh. Same eight hours. Not the same day."
+    },
+    {
+      "slide": 12,
+      "kicker": "The practice",
+      "title": "Regular, not routine",
+      "body": "Once a week helped more than three times a week. It stayed fresh instead of becoming a chore. Pick one to three modes: a journal, prayer, self-talk, a gratitude text, a change in the words you use, a small gift of thanks.",
+      "cite": "Lyubomirsky, Sheldon & Schkade, 2005"
+    },
+    {
+      "slide": 13,
+      "kicker": "The practice",
+      "title": "Then make it specific",
+      "body": "“My team” does little. “He covered my post at 0300 without being asked” does a lot. Specificity is what retrains attention to find the next one."
+    }
+  ],
+  "audit": {
+    "title": "The 24-Hour Gratitude Audit",
+    "lead": "In the last 24 hours, what is something you are grateful for, and what went well?",
+    "steps": [
+      "Why did it go well?",
+      "Why is it meaningful?",
+      "How did others contribute?",
+      "How does this practice build resilience?",
+      "What was challenging about it, and why?"
+    ]
+  },
+  "between": [
+    [
+      "Try one mode",
+      "Note which one and how it felt."
+    ],
+    [
+      "Move one across the line",
+      "Once a day, notice value first, on purpose. No streak to keep."
+    ]
+  ]
+}

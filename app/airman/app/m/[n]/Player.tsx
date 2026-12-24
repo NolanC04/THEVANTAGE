@@ -7,6 +7,7 @@ import type { ModuleContent } from "@/lib/airman/program";
 import { CRISIS } from "@/lib/airman/privacy";
 import { Painting } from "@/components/airman/Painting";
 import { DilemmaCard, Workbench, Check, type DilemmaAnswer } from "./ModuleWork";
+import { M01FollowAlong, M01Resources } from "@/components/airman/M01FollowAlong";
 
 type Entry = { bridge: string | null; bridge_at: string | null; remix: string | null; quick_check: number | null; gene: { q: string; a: string | null }[]; sealed_at: string | null; shared: boolean; dilemmas: DilemmaAnswer[]; check_answers: string[] | null; framework_data: Record<string, unknown> | null };
 
@@ -31,11 +32,12 @@ function useAction() {
 
 export function Player(props: { n: number; code: string; image: string | null; phase: string; session: number; slides: Slide[]; content: ModuleContent; entry: Entry; closingLaw: string | null; practice?: ReactNode }) {
   const { n, slides, content, entry } = props;
-  const [i, setI] = useState(entry.bridge_at && slides.length > 8 ? 8 : 0);
+  const m01 = n === 1;
+  const [i, setI] = useState(entry.bridge_at && slides.length > 8 ? 8 : m01 ? 3 : 0);
   const s = slides[i];
   const touch = useRef<number | null>(null);
   const total = 13;
-  const go = (d: number) => setI((x) => Math.min(slides.length - 1, Math.max(0, x + d)));
+  const go = (d: number) => setI((x) => Math.min(m01 && !ready ? 3 : slides.length - 1, Math.max(m01 ? 3 : 0, x + d)));
   const act = useAction();
   const [text, setText] = useState("");
   const [geneQ, setGeneQ] = useState(entry.gene);
@@ -50,6 +52,9 @@ export function Player(props: { n: number; code: string; image: string | null; p
   const dils = (content.dilemmas ?? []).map((d, k) => ({ ...d, tension: d.tension ?? tensions[k] }));
   const locked = (a: DilemmaAnswer, t: string) => { setCalls((c) => [...c, a]); setTensions((x) => ({ ...x, [a.i]: t })); };
   const first = calls.find((c) => c.i === 0);
+  const ready = !dils[0] || Boolean(first || entry.bridge_at);
+  const labels = ["Introduction", "Introduction", "Introduction", "Make your first decision", "Learn · part 1", "Learn · part 2", "Practice and decide", "Write your reflection", "Check your understanding", "Rework your answer", "Reflect with GENE", "Save your commitment", "Finish"];
+  const openStep = (step: number) => { if (!ready || step >= slides.length) return; setI(step); document.getElementById("activity")?.scrollIntoView({block:"start"}); };
 
   return (
     <main className="page" style={{ display: "grid", gap: 12, gridTemplateColumns: "minmax(0, 1fr)" }}>
@@ -57,7 +62,8 @@ export function Player(props: { n: number; code: string; image: string | null; p
         <Link href="/airman/app" className="help">‹ Modules</Link>
         <span className="k">{props.code} · {props.phase} · P{props.session}</span>
       </div>
-      <section
+      {m01 && <header style={{ display: "grid", gap: 8 }}><h1 style={{ fontSize: 30, margin: 0 }}>Module 01 — Gratitude</h1><p style={{ margin: 0 }}>Learn to notice what is working, not only what is wrong, and apply the 24-hour Gratitude Audit.</p><p className="help" style={{ margin: 0 }}>Make your first decision, follow the lesson, practise, then save your reflection.</p></header>}
+      {m01 && (s.n === 5 || s.n === 6) ? <M01FollowAlong part={s.n === 5 ? 1 : 2}/> : m01 ? <section className="card" aria-label={labels[i]} style={{ display: "grid", gap: 8 }}><h2 style={{ fontSize: 24, margin: 0 }}>{labels[i]}</h2>{s.n !== 4 && s.n !== 7 && s.body.map((b,k) => <p key={k} style={{margin:0}}>{b}</p>)}{s.n === 4 && <p style={{margin:0}}>Choose what you would do and explain why.</p>}{s.n === 7 && <p style={{margin:0}}>Use the framework and apply what you learned to the scenarios.</p>}</section> : <section
         aria-roledescription="slide"
         aria-label={`Slide ${s.n} of ${total}: ${s.screen}`}
         onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
@@ -77,8 +83,8 @@ export function Player(props: { n: number; code: string; image: string | null; p
           {s.body.map((b, k) => <p key={k} className="serif" style={{ fontSize: 18, lineHeight: 1.35, margin: "6px 0" }}>{b}</p>)}
           {s.activity && <a href="#activity" className="pill" style={{ marginTop: 8, background: "var(--color-activity)", color: "var(--color-primary)", textDecoration: "none" }}>Activity below ↓</a>}
         </div>
-      </section>
-      <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+      </section>}
+      {m01 ? <nav aria-label="Lesson navigation" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}><button type="button" className="btn-ghost" onClick={() => go(-1)} disabled={i <= 3}>Back</button><button type="button" className="btn" onClick={() => go(1)} disabled={i === slides.length - 1 || !ready}>{i === slides.length - 1 ? (s.n === 8 ? "Submit your reflection below" : "End of lesson") : "Next: " + labels[i+1]}</button></nav> : <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <button className="btn-ghost" onClick={() => go(-1)} disabled={i === 0} aria-label="Previous slide">‹</button>
         <div role="tablist" aria-label="Slides" style={{ display: "flex", gap: 4, overflowX: "auto", flex: 1, minWidth: 0 }}>
           {Array.from({ length: total }, (_, k) => {
@@ -93,7 +99,7 @@ export function Player(props: { n: number; code: string; image: string | null; p
           })}
         </div>
         <button className="btn-ghost" onClick={() => go(1)} disabled={i === slides.length - 1} aria-label="Next slide">›</button>
-      </div>
+      </div>}
       {slides.length <= 8 && i === 7 && <p className="help" style={{ margin: 0 }}>Slides 9–13 open after you submit your Bridge answer.</p>}
 
       <div id="activity">
@@ -114,7 +120,7 @@ export function Player(props: { n: number; code: string; image: string | null; p
                 </div>
                 <button className="btn" style={{ marginTop: 10 }} disabled={qc == null || entry.quick_check != null || act.busy} onClick={() => act.run(`/api/airman/modules/${n}/quick-check`, { choice: qc })}>{entry.quick_check != null ? "Locked" : "Lock my answer"}</button>
               </>
-            ) : <p className="gap">[NOLAN: dilemma 1 (scenario, three options, the tension)]</p>}
+            ) : <p role="status">{m01 ? "This activity is awaiting its reviewed content update. You can follow the teaching slides while it is prepared." : "[NOLAN: dilemma 1 (scenario, three options, the tension)]"}</p>}
           </div>
         ))}
         {s.activity === "dilemmas" && (
@@ -210,6 +216,7 @@ export function Player(props: { n: number; code: string; image: string | null; p
         )}
         {act.err && <p role="alert" className="err">{act.err}</p>}
       </div>
+      {m01 && <M01Resources ready={ready} frameworkReady={Boolean(content.framework)} goToFramework={() => openStep(6)} goToBridge={() => openStep(7)} booklet={content.booklet}/>}
       {props.practice && <div style={{ marginTop: 20 }}>{props.practice}</div>}
     </main>
   );
