@@ -41,7 +41,7 @@ export default async function Home() {
             <h1 className="m-0 font-medium text-[clamp(44px,5.6vw,76px)] leading-[1.02] tracking-[-.01em]">The Vantage point of practical purpose.</h1>
             <p className="m-0 italic text-[clamp(28px,3vw,38px)] leading-[1.15]" style={{ color: "#6B1E2A" }}>The education you can&apos;t outsource.</p>
             <p className="m-0 text-[22px] md:text-[24px] leading-[1.45] max-w-[36ch]" style={{ color: "#3A3A38" }}>
-              Rewrite the defaults you were handed. As AI and endless information take over technical knowledge, The Vantage teaches what no one can learn for you: timeless principles, practical skills and the judgment to use them. Programs built as the modern book: read it, practise it, record it, prove it.
+              Rewrite the defaults you were handed. As AI and endless information take over technical knowledge, The Vantage teaches what no one can learn for you: timeless principles, practical skills and the judgment to use them. Programs built as the modern book: read it, practice it, record it, prove it.
             </p>
             <div className="flex gap-4 flex-wrap pt-2">
               <Link className="btn-gold" href="/launchpad">Open Launchpad Cohorts</Link>
@@ -66,7 +66,7 @@ export default async function Home() {
           <ol className="list-none m-0 p-0 grid gap-6 md:grid-cols-3">
             {([
               ["I", "What can be automated, will be.", "Look-ups, procedures and technical answers are a prompt away. Schooling built on memorising them is losing its ground."],
-              ["II", "What can't be outsourced, cheated or replaced.", "Discipline, perspective, skill and the courage to build. Timeless principles, practised in your own life, where no one can do the work for you."],
+              ["II", "What can't be outsourced, cheated or replaced.", "Discipline, perspective, skill and the courage to build. Timeless principles, practiced in your own life, where no one can do the work for you."],
               ["III", "Taught the way a coach teaches.", "Fundamentals first, then training to find your own variables. Not a course you finish: a practice you keep for life."],
             ] as const).map(([n, t, d]) => (
               <li key={n} className="flex flex-col gap-3 pt-5" style={{ borderTop: "1.5px solid #C8A97E" }}>
