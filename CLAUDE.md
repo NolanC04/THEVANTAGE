@@ -14,7 +14,7 @@ Read `.github/copilot-instructions.md` (project context), `.github/instructions/
 - AAPEX is named publicly on Home (keystone advert, approved 8 Dec 2026), Organizations (licensed program), the military/veteran tier, and its own album. Every other published piece is checked by `lib/rules.ts`.
 - No clinical language. Footer carries no disclaimer or 988 line (removed by Nolan, 24 Dec 2026); the military segment keeps the Military Crisis Line on its request screens.
 - "Launchpad Cohorts" is the one name for civilian cohorts (`/launchpad`). No membership offer.
-- The Almanac and Studiolo are private to the member (RLS: owner only, no facilitator/admin policy).
+- The Almanac is private to the member (RLS: owner only, no facilitator/admin policy).
 - Locked prompts live in NolanC04/SIGNETOPS. GENE's prompt is fetched at runtime (`lib/model-door.ts`); never copy prompt text here.
 
 ## The Airman Vantage (`/airman`, internal name)

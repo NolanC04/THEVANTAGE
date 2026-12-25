@@ -28,7 +28,6 @@ export type TableName =
   | "subscribers"
   | "import_drafts"
   | "publish_log"
-  | "studiolo_items"
   | "cohort_sessions"
   | "service_submissions"
   | "privacy_consents";

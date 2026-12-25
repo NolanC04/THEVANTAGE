@@ -14,14 +14,14 @@ export default function Privacy() {
       <ul className="body mt-5 pl-5">
         <li>{"Your email address, to sign you in."}</li>
         <li>{"Your onboarding profile: age, city, state, goals, skills and the other answers you choose to give, including a supervisor's name and email if you enter them."}</li>
-        <li>{"Your work: lesson answers, Almanac entries, the Dome, your Studiolo, favorites and feedback."}</li>
+        <li>{"Your work: lesson answers, Almanac entries, the Dome, favorites and feedback."}</li>
         <li>{"Applications, preorders and newsletter sign-ups."}</li>
         <li>{"Service verification: your name, government email and the last 4 digits of your DoD ID. Full ID numbers and documents are not accepted."}</li>
         <li>{"Payments go through Stripe. We do not store card numbers."}</li>
       </ul>
       <h2 className="h2-sm mt-12">Who can see it</h2>
       <ul className="body mt-5 pl-5">
-        <li>{"Your Almanac and Studiolo are shown only to you in the app. The people who run the database hold technical access to it."}</li>
+        <li>{"Your Almanac is shown only to you in the app. The people who run the database hold technical access to it."}</li>
         <li>{"The administrator can see your account, profile, applications, verification submissions and progress."}</li>
         <li>{"Reports use group numbers."}</li>
       </ul>

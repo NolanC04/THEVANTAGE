@@ -8,7 +8,6 @@ const LINKS = [
   { href: "/programs", label: "Program Library" },
   { href: "/launchpad", label: "Launchpad Cohorts" },
   { href: "/shelf", label: "The Shelf" },
-  { href: "/studiolo", label: "Your Studiolo" },
   { href: "/one-on-one", label: "1-on-1" },
   { href: "/organizations", label: "Organizations" },
 ];

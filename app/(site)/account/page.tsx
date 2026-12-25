@@ -59,7 +59,7 @@ export default async function Account() {
     <div className="flex flex-wrap pt-[100px] md:pt-14">
       <aside className="flex-[1_1_220px] md:max-w-[280px] md:border-r border-[var(--color-rule-faint)] px-5 md:px-9 py-6 md:py-10">
         <nav aria-label="Library" className="flex md:flex-col flex-wrap gap-x-6 gap-y-1 text-[15px]">
-          {[["#today", "Today"], ["/programs", "Programs"], ["#almanac", "My Almanac"], ["#dome", "The Dome"], ["/launchpad", "Launchpad Cohorts"], ["/studiolo", "Studiolo"], ["#membership", "Account"]].map(([h, l]) => (
+          {[["#today", "Today"], ["/programs", "Programs"], ["#almanac", "My Almanac"], ["#dome", "The Dome"], ["/launchpad", "Launchpad Cohorts"], ["#membership", "Account"]].map(([h, l]) => (
             <Link key={h} href={h} className="py-2.5 no-underline" style={{ color: "var(--color-muted)" }}>{l}</Link>
           ))}
         </nav>

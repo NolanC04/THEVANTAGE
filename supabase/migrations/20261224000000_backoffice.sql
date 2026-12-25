@@ -1,18 +1,4 @@
--- Studiolo (member library), back-office schedule, service submissions, privacy consent. Additive only.
-
-create table if not exists studiolo_items (
-  id uuid primary key default gen_random_uuid(),
-  member_id uuid not null references members(id) on delete cascade,
-  kind text not null check (kind in ('project','note','almanac','movie','video','music','other')),
-  title text not null,
-  body text,
-  url text,
-  position int not null default 0,
-  created_at timestamptz not null default now()
-);
-alter table studiolo_items enable row level security;
--- Owner only. No facilitator or admin policy: it holds private writing.
-create policy "studiolo own" on studiolo_items for all using (member_id = auth.uid()) with check (member_id = auth.uid());
+-- Back-office schedule, service submissions, privacy consent. Additive only.
 
 create table if not exists cohort_sessions (
   id uuid primary key default gen_random_uuid(),
