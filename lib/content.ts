@@ -1,3 +1,4 @@
+import { checkPublic } from "./rules";
 import "server-only";
 import { store } from "./store";
 import type { Program, Module, LibraryItem, Cohort, Purchase } from "./types";
@@ -52,19 +53,25 @@ const STATIONS = new Map(STUDIOLO.map((sp, i) => [sp.slug, i + 1]));
 /** A program's station number, from its place in the Studiolo catalogue. */
 export const stationOf = (slug: string): number | null => STATIONS.get(slug) ?? null;
 
-/** Albums on the /programs circuit: published albums (out now) and albums open for preorder. Drafts never appear. */
+/** Unreleased programs are public too, so a field still holding a gap note or breaking a public rule is left blank. */
+export function publicText(value: string | null | undefined, slug: string): string | null {
+  if (!value) return null;
+  return checkPublic({ value }, { aapexAllowed: slug === "aapex", authorOfRecord: "Nolan Langford" }).length ? null : value;
+}
+
+/** Every program on the /programs circuit. Drafts show their rundown (titles and outcomes), never lesson text. */
 export async function circuitPrograms(): Promise<CircuitCard[]> {
   const db = store();
   const all = await db.list<Program>("programs", undefined, { column: "word" });
-  const shown = all.filter((p) => p.status === "published" || p.preorder_open);
+  const shown = all;
   const allMods = shown.length ? await db.list<Module>("modules", undefined, { column: "number" }) : [];
   const cards = shown.map((p) => {
       const mods = allMods.filter((m) => m.program_id === p.id);
       return {
-        slug: p.slug, word: p.word, family: p.family, thesis: p.thesis, pain_line: p.pain_line, tagline: p.tagline,
+        slug: p.slug, word: p.word, family: p.family, thesis: publicText(p.thesis, p.slug), pain_line: publicText(p.pain_line, p.slug), tagline: publicText(p.tagline, p.slug),
         cover_url: p.cover_url, cover_alt: p.cover_alt, state: p.status === "published" ? ("out" as const) : ("preorder" as const),
         station: stationOf(p.slug),
-        tracks: mods.map((m) => ({ number: m.number, title: m.title, aim: m.aim ?? null })),
+        tracks: mods.map((m) => ({ number: m.number, title: m.title, aim: publicText(m.aim, p.slug) })),
       };
     });
   // Flagship first, then by family order, then alphabetically.

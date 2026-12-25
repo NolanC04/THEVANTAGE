@@ -1,6 +1,7 @@
 import { Gap } from "@/components/Gap";
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/ActionForm";
+import { UnderDevelopment } from "@/components/UnderDevelopment";
 import { Formats } from "./Formats";
 
 export const metadata: Metadata = { title: "Nocturnes, Volume One", description: "Short stories drawn from dreams, by Nolan Langford. Prose first, with black-and-white plates of places and artifacts." };
@@ -29,6 +30,7 @@ export default function Nocturnes() {
         </div>
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-4">
+            <UnderDevelopment />
             <p className="mono text-[13px] tracking-[.12em] m-0" style={{ color: "#A8A8A8" }}>NOCTURNES · VOLUME ONE</p>
             <h1 className="m-0 font-medium text-[clamp(48px,6vw,72px)] leading-none">Stories drawn from dreams.</h1>
             <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Nine short stories. Prose first, with black-and-white plates of the places and artifacts in them.</p>
@@ -42,7 +44,7 @@ export default function Nocturnes() {
             <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" className="shrink-0"><circle cx="14" cy="14" r="12" fill="none" stroke="#EDEDED" strokeWidth="1.8" /><path d="M8 14 L12.5 18.5 L20 10" fill="none" stroke="#EDEDED" strokeWidth="2" /></svg>
             <div className="flex flex-col gap-1">
               <span className="label text-[17px]">After you buy</span>
-              <span className="text-[18px]" style={{ color: "#CFCFCF" }}>Nocturnes appears in your Library. The printed copy ships separately.</span>
+              <span className="text-[18px]" style={{ color: "#CFCFCF" }}>Nocturnes appears on your shelf. The printed copy ships separately.</span>
             </div>
           </div>
         </div>

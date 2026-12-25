@@ -4,6 +4,7 @@ import { cohortForCode, addToCohort } from "@/lib/airman/cohorts";
 import { Logo, Wordmark } from "@/components/airman/Logo";
 import { Footer } from "@/components/airman/Footer";
 import { SignIn } from "./SignIn";
+import { AapexFree } from "@/components/AapexFree";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,8 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           <Logo size={72} />
           <Wordmark heading />
         </div>
-        <div className="card" style={{ marginTop: 32 }}>
+        <div style={{ marginTop: 24 }}><AapexFree href="#signin" /></div>
+        <div id="signin" className="card" style={{ marginTop: 24 }}>
           {error === "invite" && <p role="alert" className="err" style={{ marginTop: 0 }}>That account isn&apos;t set up yet. Ask your facilitator for an invite code.</p>}
           {error === "link" && <p role="alert" className="err" style={{ marginTop: 0 }}>That sign-in link expired. Send a new one.</p>}
           {rawCode && !cohort && <p role="alert" className="err" style={{ marginTop: 0 }}>That cohort code isn&apos;t active. Check it with your facilitator.</p>}

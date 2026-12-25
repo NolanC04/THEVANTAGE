@@ -4,6 +4,7 @@ import { fontVars } from "@/lib/fonts";
 import { env } from "@/lib/env";
 import { SignInCatcher } from "@/components/auth/FinishSignIn";
 import { Analytics } from "@/components/Analytics";
+import { PrivacyNotice } from "@/components/PrivacyNotice";
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SignInCatcher />
         <Analytics />
+        <PrivacyNotice />
         {children}
       </body>
     </html>

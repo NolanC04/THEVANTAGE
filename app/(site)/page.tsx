@@ -44,8 +44,8 @@ export default async function Home() {
               Rewrite the defaults you were handed. As AI and endless information take over technical knowledge, The Vantage teaches what no one can learn for you: timeless principles, practical skills and the judgment to use them. Programs built as the modern book: read it, practise it, record it, prove it.
             </p>
             <div className="flex gap-4 flex-wrap pt-2">
-              <Link className="btn-gold" href="/launchpad">Open Launchpad</Link>
-              <Link className="btn-line" href="#cohort">See when cohorts start</Link>
+              <Link className="btn-gold" href="/launchpad">Open Launchpad Cohorts</Link>
+              <Link className="btn-line" href="#cohort">See when Launchpad Cohorts start</Link>
             </div>
           </div>
           <div className="plate">
@@ -178,16 +178,16 @@ export default async function Home() {
       <section id="cohort" className="band-tan" aria-labelledby="cohort-h" style={{ background: "#C8A97E" }}>
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 flex flex-col gap-8">
           <div className="flex flex-col gap-2.5 max-w-[760px]">
-            <p className={mono}>SHEET 07 · COHORTS · MILITARY AND CIVILIAN</p>
-            <h2 id="cohort-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Join your cohort.</h2>
-            <p className="m-0 text-[21px] leading-[1.5]">Lifelong education works better among people. Here&apos;s the year at a glance. Military and veteran cohorts are free.</p>
+            <p className={mono}>SHEET 07 · LAUNCHPAD COHORTS · MILITARY AND CIVILIAN</p>
+            <h2 id="cohort-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Join a Launchpad Cohort.</h2>
+            <p className="m-0 text-[21px] leading-[1.5]">Lifelong education works better among people. Here&apos;s the year at a glance. Military and veteran Launchpad Cohorts are free.</p>
           </div>
           <CohortCalendar months={monthsAhead()} entries={entries} tone="tan" />
           <div className="grid md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr] gap-6 items-stretch">
             <div className="p-7 flex flex-col gap-3.5" style={{ background: "#0B2E1F", color: "#F2EEE3", border: "1.5px solid #0B2E1F" }}>
               <span className="label text-[26px] tracking-[.06em]">Serving or served?</span>
               <span className="text-[34px] leading-[1.05]">Free.</span>
-              <p className="m-0 text-[19px] leading-[1.5]" style={{ color: "#D9D3C2" }}>Military and veteran cohorts cost nothing. Voluntary, off duty, facilitated. Apply for a seat in the next one.</p>
+              <p className="m-0 text-[19px] leading-[1.5]" style={{ color: "#D9D3C2" }}>Military and veteran Launchpad Cohorts cost nothing. Voluntary, off duty, facilitated. Apply for a seat in the next one.</p>
               <div className="flex gap-3 flex-wrap mt-auto">
                 <Link href="/airman/apply" className="no-underline label text-[18px] px-6 min-h-[48px] inline-flex items-center" style={{ background: "#C8A97E", color: "#001F11" }}>Apply free</Link>
                 <Link href="/military" className="no-underline label text-[18px] px-6 min-h-[48px] inline-flex items-center" style={{ color: "#F2EEE3", border: "1.5px solid #F2EEE3" }}>How it works</Link>
@@ -195,7 +195,7 @@ export default async function Home() {
             </div>
             <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #001F11" }}>
               <span className="label text-[26px] tracking-[.06em]">I have a code</span>
-              <p className="m-0 text-[19px] leading-[1.5]">Your facilitator gave you one. Enter it to start Launchpad onboarding: profile, seat and calendar, saved.</p>
+              <p className="m-0 text-[19px] leading-[1.5]">Your facilitator gave you one. Enter it to start Launchpad Cohort onboarding: profile, seat and calendar, saved.</p>
               <form method="get" action="/cohort/join" className="flex gap-3 flex-wrap items-end">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="cohort-code" className="mono text-[12px] tracking-[.1em]">COHORT CODE</label>
@@ -212,14 +212,14 @@ export default async function Home() {
                   <li key={l.n} className="grid grid-cols-[44px_minmax(0,1fr)_auto] gap-2.5 items-center py-2.5" style={{ borderBottom: "1px solid #CFC7B3" }}>
                     <span className="mono text-[12px]">L{String(l.n).padStart(2, "0")}</span>
                     <span className="text-[18px] leading-[1.25]">{l.name}</span>
-                    <Link href="/cohort#apply" className="mono text-[12px] no-underline px-2.5 min-h-[44px] inline-flex items-center" style={{ border: "1px solid #001F11" }}>
+                    <Link href="/launchpad#apply" className="mono text-[12px] no-underline px-2.5 min-h-[44px] inline-flex items-center" style={{ border: "1px solid #001F11" }}>
                       {l.n === 1 && starts ? starts : <Gap className="" fallback="Dates soon">[DATE]</Gap>}
                     </Link>
                   </li>
                 ))}
               </ol>
               <div className="flex justify-between items-center gap-3 flex-wrap">
-                <Link href="/launchpad" className="label text-[17px]">See all 8 lineups on Launchpad</Link>
+                <Link href="/launchpad" className="label text-[17px]">See all 8 lineups on Launchpad Cohorts</Link>
                 <span className="mono text-[12px]">MILITARY COHORTS FREE</span>
               </div>
             </div>

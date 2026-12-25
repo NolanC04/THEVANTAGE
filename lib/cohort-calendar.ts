@@ -26,6 +26,6 @@ export async function calendarEntries(): Promise<CalendarEntry[]> {
   const rows = await store().list<Cohort>("cohorts");
   const civilian = rows
     .filter((c) => c.starts_on && ymd.test(c.starts_on))
-    .map<CalendarEntry>((c) => ({ month: c.starts_on!.slice(0, 7), label: c.name, track: "civilian", href: "/cohort#apply", date: c.starts_on }));
+    .map<CalendarEntry>((c) => ({ month: c.starts_on!.slice(0, 7), label: c.name, track: "civilian", href: "/launchpad#apply", date: c.starts_on }));
   return [...MILITARY, ...civilian].sort((a, b) => a.month.localeCompare(b.month));
 }

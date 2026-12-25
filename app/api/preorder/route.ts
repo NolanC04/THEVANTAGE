@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     if (!member) return bad("Sign in first.", 401);
     const body = await req.json();
     const p = await programBySlug(str(body.slug, 80));
-    if (!p || p.status === "published" || !p.preorder_open) return bad("This program isn't open for preorder.", 404);
+    if (!p || p.status === "published") return bad("This program isn't open for preorder.", 404);
     // "reserve": hold a place now, no charge (always allowed). "pay": Stripe checkout, only once the album has a price.
     const price = body.mode === "reserve" ? null : p.preorder_price_id;
     const db = store();

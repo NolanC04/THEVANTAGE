@@ -27,7 +27,11 @@ export type TableName =
   | "one_on_one_applications"
   | "subscribers"
   | "import_drafts"
-  | "publish_log";
+  | "publish_log"
+  | "studiolo_items"
+  | "cohort_sessions"
+  | "service_submissions"
+  | "privacy_consents";
 
 type Row = Record<string, unknown>;
 type Match = Record<string, string | number | boolean | null>;
@@ -104,7 +108,7 @@ const supabaseStore: Store = {
   },
   async remove(table, match) {
     return withRetry(async () => {
-      const { data, error } = await supabaseAdmin().from(table).delete().match(match as Record<string, string>).select("member_id");
+      const { data, error } = await supabaseAdmin().from(table).delete().match(match as Record<string, string>).select("*");
       if (error) throw new Error(`${table}: ${error.message}`);
       return (data ?? []).length;
     });
