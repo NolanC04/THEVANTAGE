@@ -11,7 +11,7 @@ const PARTS: { key: Part; name: string; line: string; ask: string }[] = [
   { key: "dome", name: "The Dome", line: "The given. What is true about you that won't change, and the worldview you live under. The sky the whole citadel is built beneath.", ask: "What is true about you that won't change?" },
   { key: "cornerstones", name: "Cornerstones", line: "Laid first. Four fundamentals everything else is squared to. Move one and every wall goes crooked.", ask: "The four fundamentals you build on" },
   { key: "keystone", name: "Keystone", line: "Your meaning, purpose and why. It sits at the crown of the arch. Pull it and the arch falls.", ask: "Your why, in one line" },
-  { key: "capstone", name: "Capstone", line: "Set last. The lantern at the top of the dome that seals the build into one coherent philosophy.", ask: "Your philosophy, in one line" },
+  { key: "capstone", name: "Capstone", line: "Set last. The lantern at the top of the citadel that seals the build into one coherent philosophy.", ask: "Your philosophy, in one line" },
   { key: "garden", name: "The Citadel Garden", line: "The chosen. What you cultivate inside the walls: the vision you're growing, tended season by season.", ask: "What you're cultivating" },
 ];
 
@@ -25,7 +25,7 @@ function Scene({ d, sel, pick }: { d: DomeData; sel: Part; pick: (p: Part) => vo
   const hit = (p: Part) => ({ onClick: () => pick(p), style: { cursor: "pointer" } as const });
   const stones = [d.cornerstones[0], d.cornerstones[1], d.cornerstones[2], d.cornerstones[3]];
   return (
-    <svg viewBox="0 0 560 420" width="100%" role="img" aria-label="Your Dome: a citadel on four cornerstones under a glass dome, with a keystone over the gate, a lantern capstone at the top and a garden inside the walls">
+    <svg viewBox="0 0 560 420" width="100%" role="img" aria-label="Your Dome: a citadel on four cornerstones under a glass dome, with a keystone over the gate, a lantern capstone on the citadel walls and a garden inside the walls">
       <defs>
         <radialGradient id="sky" cx="50%" cy="20%" r="80%"><stop offset="0" stopColor="#F7F1E1" /><stop offset="1" stopColor="#E6DCC4" /></radialGradient>
         <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C8A97E" stopOpacity=".28" /><stop offset="1" stopColor="#C8A97E" stopOpacity=".06" /></linearGradient>
@@ -106,13 +106,13 @@ function Scene({ d, sel, pick }: { d: DomeData; sel: Part; pick: (p: Part) => vo
         ))}
       </g>
 
-      {/* Capstone: the lantern at the top of the dome, set last */}
+      {/* Capstone: the lantern on top of the citadel, set last */}
       <g {...hit("capstone")} opacity={on("capstone")} filter={glow("capstone")}>
-        <rect x="268" y="92" width="24" height="16" fill={d.capstone ? "#F2D38A" : "#E8DDC2"} stroke={GOLD} strokeWidth="1.6" />
-        <path d="M264 92 L280 74 L296 92 Z" fill={d.capstone ? GOLD : "#D7C9A6"} stroke={INK} strokeWidth="1" />
-        <circle cx="280" cy="100" r={d.capstone ? 26 : 14} fill="#F2D38A" opacity={d.capstone ? 0.35 : 0.12} />
+        <rect x="268" y="200" width="24" height="16" fill={d.capstone ? "#F2D38A" : "#E8DDC2"} stroke={GOLD} strokeWidth="1.6" />
+        <path d="M264 200 L280 182 L296 200 Z" fill={d.capstone ? GOLD : "#D7C9A6"} stroke={INK} strokeWidth="1" />
+        <circle cx="280" cy="208" r={d.capstone ? 26 : 14} fill="#F2D38A" opacity={d.capstone ? 0.35 : 0.12} />
         {d.capstone && [-60, -30, 0, 30, 60].map((a) => (
-          <line key={a} x1="280" y1="100" x2={280 + Math.sin((a * Math.PI) / 180) * 70} y2={100 + Math.cos((a * Math.PI) / 180) * 70} stroke="#F2D38A" strokeWidth="1.2" opacity=".5" />
+          <line key={a} x1="280" y1="208" x2={280 + Math.sin((a * Math.PI) / 180) * 70} y2={208 + Math.cos((a * Math.PI) / 180) * 70} stroke="#F2D38A" strokeWidth="1.2" opacity=".5" />
         ))}
       </g>
 

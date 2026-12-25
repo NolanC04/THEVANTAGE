@@ -25,7 +25,7 @@ export default function OneOnOne() {
       </section>
 
       <section aria-labelledby="how" className="wrap section">
-        <h2 id="how" className="h2">From application to first session</h2>
+        <h2 id="how" className="h2">Application, conversation, production</h2>
         <ol className="grid gap-10 mt-16 p-0 list-none" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))" }}>
           {[
             ["I", "Apply", "Three honest answers. Nolan reads every one."],

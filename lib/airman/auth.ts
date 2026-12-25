@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createHmac, randomInt, timingSafeEqual } from "crypto";
 import { env, supabaseConfigured, devStoreAllowed } from "./env";
-import { cohortForCode, addToCohort } from "./cohorts";
+import { cohortForCode, addToCohort, cohortFull } from "./cohorts";
 import { store } from "./store";
 import { supabaseSession } from "./supabase-server";
 
@@ -80,7 +80,7 @@ export async function currentProfile(): Promise<Profile | null> {
   const role: Role = isEnvAdmin ? "admin" : invite!.role;
   const consented = jar.get("apex_consent")?.value === "1" || ("consent" in who && who.consent) ? new Date().toISOString() : null;
   const profile = await db.insert<Profile>("profiles", { id: who.id, email: who.email, role, unit: invite?.unit ?? null, flight: invite?.flight ?? null, anon_id: newAnonId(), display_name: null, consented_at: consented });
-  if (invite?.class_id) await db.insert("class_members", { class_id: invite.class_id, user_id: profile.id, role: role === "comparison" ? "comparison" : "cohort" });
+  if (invite?.class_id && (role === "comparison" || !(await cohortFull(invite.class_id)))) await db.insert("class_members", { class_id: invite.class_id, user_id: profile.id, role: role === "comparison" ? "comparison" : "cohort" });
   await db.insert("audit_log", { actor_id: profile.id, actor_anon: profile.anon_id, action: "profile.created", target: profile.id, detail: { role, via: invite ? "invite" : "env-admin" }, at: new Date().toISOString() });
   return profile;
 }

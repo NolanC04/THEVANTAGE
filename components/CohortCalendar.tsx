@@ -22,7 +22,7 @@ export function CohortCalendar({ months, entries, tone = "paper" }: { months: st
               {here.map((e) => (
                 <Link key={e.label + e.month} href={e.href} className="no-underline flex flex-col px-2 py-1.5 text-[14px] leading-[1.25]" style={e.track === "military" ? { background: "#0B2E1F", color: "#F2EEE3" } : { background: "#6B1E2A", color: "#F2EEE3" }}>
                   <span>{e.label}</span>
-                  <span className="mono text-[11px] tracking-[.08em]" style={{ color: "#C8A97E" }}>{e.track === "military" ? "FREE" : e.date ? `STARTS ${day(e.date).toUpperCase()}` : "CIVILIAN"}</span>
+                  <span className="mono text-[11px] tracking-[.08em]" style={{ color: "#C8A97E" }}>{e.track === "military" ? `${e.date ? `${day(e.date).toUpperCase()} · ` : ""}FREE` : e.date ? `STARTS ${day(e.date).toUpperCase()}` : "CIVILIAN"}</span>
                 </Link>
               ))}
             </div>

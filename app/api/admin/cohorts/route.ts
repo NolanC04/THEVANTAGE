@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     if (!name) return bad("Name the cohort.");
     if (!ymd.test(starts_on) || Number.isNaN(Date.parse(starts_on))) return bad("Start date as YYYY-MM-DD, e.g. 2027-06-07.");
     if (info && (!ymd.test(info) || Number.isNaN(Date.parse(info)))) return bad("Info session date as YYYY-MM-DD, or leave it blank.");
-    if (!Number.isInteger(seats) || seats < 1 || seats > 200) return bad("Seats: a whole number from 1 to 200.");
+    if (!Number.isInteger(seats) || seats < 1 || seats > 30) return bad("Seats: a whole number from 1 to 30.");
     await db.insert("cohorts", { id: randomUUID(), name, starts_on, info_session_on: info || null, seats, open: b.open !== "No" });
     return ok();
   } catch (e) {

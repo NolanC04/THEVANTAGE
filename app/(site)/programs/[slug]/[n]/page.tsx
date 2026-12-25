@@ -5,10 +5,9 @@ import { programBySlug, moduleOf } from "@/lib/content";
 import { currentMember } from "@/lib/auth";
 import { moduleGate } from "@/lib/access";
 import { phaseFor } from "@/lib/seed";
-import { renderMarkdown } from "@/lib/markdown";
+import { renderLesson } from "@/lib/lesson";
 import { store } from "@/lib/store";
 import type { AlmanacEntry } from "@/lib/types";
-import { GeneAsks } from "@/components/GeneAsks";
 import { ShiftForm } from "@/components/feedback/ShiftForm";
 import { ModuleVideo } from "@/components/ModuleVideo";
 
@@ -66,29 +65,23 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
         )}
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(13,11,8,.55) 0%, rgba(13,11,8,0) 35%, rgba(13,11,8,.95) 100%)" }} />
         <div className="wrap relative pb-14 pt-24">
-          <p className="eyebrow">{eyebrow}</p>
-          <h1 className="h2 mt-5 max-w-[16ch]" style={{ fontSize: "clamp(40px,5vw,72px)" }}>{mod.title}</h1>
+          {ph && <p className="eyebrow">{ph.label}</p>}
+          <h1 className="h2 mt-5 uppercase text-center" style={{ fontSize: "clamp(34px,6vw,80px)" }}>Module {number} {mod.title}</h1>
           {mod.minutes && <p className="mt-6 text-[15px]" style={{ color: "var(--color-muted)" }}>Lesson · {mod.minutes} min</p>}
         </div>
       </section>
       <section className="wrap max-w-[920px] pt-16" aria-label="Teaching video">
         <ModuleVideo video={mod.video} poster={mod.cover_url} code={`Module ${String(number).padStart(2, "0")}`} eyebrowClass="eyebrow" />
       </section>
-      <article className="wrap max-w-[920px] py-20 prose-v">
+      <article className="wrap max-w-[920px] py-20 prose-v lesson">
         {mod.body_md ? (
-          <div dangerouslySetInnerHTML={{ __html: renderMarkdown(mod.body_md) }} />
+          <div dangerouslySetInnerHTML={{ __html: renderLesson(mod.body_md, `${slug}/${number}`, mod.title) }} />
         ) : (
           <p><Gap fallback="This lesson arrives in an upcoming release.">[NOLAN: Module {number} lesson arrives as an approved Studiolo release]</Gap></p>
         )}
       </article>
       <section className="wrap max-w-[920px] pb-[var(--section)]">
-        <GeneAsks
-          programSlug={slug}
-          moduleNumber={number}
-          question={mod.gene_question}
-          sealed={sealed ? { answer: sealed.answer, reply: sealed.gene_reply } : null}
-        />
-        {sealed && (
+        {(
           <div id="feedback" className="sheet mt-16 p-6 md:p-10 border border-[var(--color-ink)]" style={{ ["--fb-on" as string]: "var(--color-paper)", ["--fb-inset" as string]: "var(--color-paper-2)" }}>
             <p className="sheet-label">After this module · Two minutes</p>
             <h2 className="title text-[30px] mt-3 mb-0">How did it land?</h2>

@@ -46,7 +46,7 @@ export default function Organizations() {
           <div className="flex flex-col gap-5">
             <p className={mono} style={{ color: "#3A3A38" }}>SHEET 02 · LICENSING PREORDERS · DELIVERY AFTER THE PILOT</p>
             <h2 id="lic-h" className="m-0 font-medium text-[clamp(44px,5.5vw,64px)] leading-[1.02]">Run it under your own roof.</h2>
-            <p className="m-0 text-[22px] leading-[1.5]" style={{ color: "#3A3A38" }}>License the program, the software and the method. Your institution keeps its own name: [Your school], an AAPEX Academy.</p>
+            <p className="m-0 text-[22px] leading-[1.5]" style={{ color: "#3A3A38" }}>We build new programs, Launchpad Cohorts and more for your organization, drawing on our models, frameworks and data. Your institution keeps its own name: [Your school], A Vantage Point.</p>
             <ol className="grid sm:grid-cols-3 m-0 p-0 list-none" style={{ border: "1px solid #001F11" }}>
               {[["Military & government", "Units and transition programs."], ["Corporate", "Leadership development for managers and teams."], ["Schools & families", "Schools, co-ops and homeschool families."]].map(([t, d], i) => (
                 <li key={t} className="p-5 flex flex-col gap-1.5" style={{ borderLeft: i ? "1px solid #001F11" : undefined }}>
@@ -56,7 +56,7 @@ export default function Organizations() {
               ))}
             </ol>
             <ul className="m-0 pl-5 text-[19px] leading-[1.6]" style={{ color: "#3A3A38" }}>
-              <li>Custom models: FORGE adapts the modules to your people and your language.</li>
+              <li>Custom builds: new programs, Launchpad Cohorts and tools shaped to your people and your language.</li>
               <li>Facilitator certification so your own staff run the lineups. <Gap fallback="(coming later)">[NOLAN: when available]</Gap></li>
               <li>Results reported on the same claims ladder as ours.</li>
             </ul>

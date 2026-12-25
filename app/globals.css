@@ -209,3 +209,33 @@ details summary::-webkit-details-marker { display: none; }
 .fav-btn:disabled { opacity: .5; }
 }
 .btn-gold.privacy-agree { background: #f2eee3; color: #001f11 !important; border-color: #f2eee3; }
+
+/* Lesson reading template */
+.prose-v.lesson h2, .prose-v.prose-v.lesson h3 { text-align: center; font-weight: 700; line-height: 1.05; margin: 72px 0 28px; }
+.prose-v.lesson h2 { font-size: clamp(42px, 8vw, 72px); background: #001F11; color: #F2EEE3; border-block: 6px double #C8A97E; padding: 24px 16px; }
+.prose-v.lesson h3 { font-size: clamp(32px, 6vw, 50px); background: #0B2E1F; color: #F2EEE3; border-block: 3px solid #C8A97E; padding: 20px 16px; }
+.prose-v.lesson h3.principle { background: linear-gradient(180deg, #123F2B, #001F11); border: 2px solid #C8A97E; outline: 1px solid #C8A97E; outline-offset: 5px; }
+.prose-v.lesson h3.principle span { display: block; font-family: var(--font-mono); font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: #C8A97E; margin-bottom: 10px; }
+.lesson-plate { margin: 40px 0; border: 1px solid #C8A97E; padding: 8px; }
+.lesson-plate img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.lesson .fig { margin: 40px 0; border: 1px solid #C8A97E; padding: 24px 18px; background: #001F11; color: #F2EEE3; }
+.lesson .fig p { color: #F2EEE3; font-size: 16px; text-align: center; }
+.lesson .fig .fig-title { font-family: var(--font-display); font-size: 26px; line-height: 1.2; margin: 0 0 18px; }
+.lesson .fig figcaption { margin-top: 18px; font-size: 13px; color: #CFC7B3; text-align: center; }
+.lesson .cols { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+.lesson .cols > div { border: 1px solid #5B6F62; padding: 16px; display: grid; gap: 8px; align-content: start; font-size: 16px; line-height: 1.45; }
+.lesson .cols > div.hi { border: 2px solid #C8A97E; }
+.lesson .cols b { font-size: 19px; color: #C8A97E; }
+.lesson .bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 14px 0; font-size: 15px; }
+.lesson .bar i { grid-column: 1; grid-row: 2; height: 14px; background: #C8A97E; }
+.lesson .bar b { grid-column: 2; grid-row: 2; font-family: var(--font-mono); font-size: 14px; }
+.lesson .bar span { grid-column: 1 / -1; }
+.lesson .dots { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.lesson .dots i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #CFC7B3; }
+.lesson .dots i.big { width: 62px; height: 62px; background: #6B1E2A; border-color: #C8A97E; }
+.lesson .chain { list-style: none; padding: 0; margin: 0; display: grid; gap: 26px; justify-items: stretch; text-align: center; }
+.lesson .chain li { position: relative; border: 1px solid #C8A97E; padding: 12px; font-size: 18px; }
+.lesson .chain li + li::before { content: "↓"; position: absolute; top: -24px; left: 0; right: 0; color: #C8A97E; }
+.lesson .law { font-family: var(--font-display); font-style: italic; font-size: 28px; line-height: 1.45; text-align: center; border-block: 2px solid #C8A97E; padding: 28px 8px; color: var(--color-text); }
+.lesson details.answer summary { cursor: pointer; min-height: 44px; color: #6B1E2A; font-weight: 700; }
+.prose-v.lesson .fig p, .prose-v.lesson .fig .fig-title { color: #F2EEE3; }

@@ -71,7 +71,7 @@ export default async function Cohorts() {
           { name: "name", label: "Cohort name (e.g. Summer cohort)" },
           { name: "starts_on", label: "Start date (YYYY-MM-DD)" },
           { name: "info_session_on", label: "Info session date (optional, YYYY-MM-DD)", required: false },
-          { name: "seats", label: "Seats", required: false },
+          { name: "seats", label: "Seats (up to 30)", required: false },
           { name: "open", label: "Open for applications", type: "select", options: ["Yes", "No"] },
         ]} />
       </div>

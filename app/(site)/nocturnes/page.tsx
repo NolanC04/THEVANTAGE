@@ -4,7 +4,7 @@ import { ActionForm } from "@/components/ActionForm";
 import { UnderDevelopment } from "@/components/UnderDevelopment";
 import { Formats } from "./Formats";
 
-export const metadata: Metadata = { title: "Nocturnes, Volume One", description: "Short stories drawn from dreams, by Nolan Langford. Prose first, with black-and-white plates of places and artifacts." };
+export const metadata: Metadata = { title: "Nocturnes, Volume One", description: "Thrillers and mystery embodying the Vantage philosophies through narratives." };
 
 export default function Nocturnes() {
   return (
@@ -32,8 +32,11 @@ export default function Nocturnes() {
           <div className="flex flex-col gap-4">
             <UnderDevelopment />
             <p className="mono text-[13px] tracking-[.12em] m-0" style={{ color: "#A8A8A8" }}>NOCTURNES · VOLUME ONE</p>
-            <h1 className="m-0 font-medium text-[clamp(48px,6vw,72px)] leading-none">Stories drawn from dreams.</h1>
-            <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Nine short stories. Prose first, with black-and-white plates of the places and artifacts in them.</p>
+            <div className="flex items-baseline justify-between gap-4 flex-wrap">
+              <h1 className="m-0 font-medium text-[clamp(48px,6vw,72px)] leading-none">Nocturnes.</h1>
+              <span className="title text-[36px]">$22</span>
+            </div>
+            <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Thrillers and mystery embodying the Vantage philosophies through narratives.</p>
           </div>
           <Formats />
           <div className="flex flex-col gap-3">

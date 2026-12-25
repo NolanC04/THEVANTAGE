@@ -17,6 +17,7 @@ export const env = {
   couponSpouse: process.env.STRIPE_COUPON_MILITARY_SPOUSE ?? "",
   resendKey: process.env.RESEND_API_KEY ?? "",
   emailFrom: process.env.EMAIL_FROM ?? "",
+  mailingAddress: process.env.MAIL_POSTAL_ADDRESS ?? "",
   inquiryTo: process.env.INQUIRY_TO_EMAIL ?? "",
   importSecret: process.env.VANTAGE_IMPORT_SECRET ?? "",
   anthropicKey: process.env.ANTHROPIC_API_KEY ?? "",
