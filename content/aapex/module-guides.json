@@ -1,0 +1,2087 @@
+{
+ "1": {
+  "slides": {
+   "opening": "Slides 4–5",
+   "principles": [
+    "Slides 6–8",
+    "Slide 9"
+   ],
+   "turn": "Slides 10–13",
+   "booklet": "Slides 17–18",
+   "scenarios": "Slides 19–22",
+   "almanac": "Slides 23–24",
+   "closing": "Slides 25–27",
+   "check": "Slides 15–16"
+  }
+ },
+ "2": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "What distinguishes a value from a preference?",
+     "options": [
+      "A value is permanent; a preference can change over time.",
+      "A value governs behavior when the right choice carries a cost.",
+      "A value is held more strongly and felt more deeply.",
+      "A value is shared with a group; a preference is individual."
+     ],
+     "answer": 1,
+     "why": "The test is cost. A principle never tested under pressure isn't yet a proven value."
+    },
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Why does the Best Possible Self exercise reveal what direct questioning cannot?",
+     "options": [
+      "Because imagining the future is more accurate than recalling the past.",
+      "Because writing engages memory more reliably than speech.",
+      "Because twenty minutes is long enough to exhaust rehearsed answers.",
+      "Because indirection bypasses the values a person believes they should hold."
+     ],
+     "answer": 3,
+     "why": "Asked directly, people give correct-sounding values. Asked for a future, they reveal real ones."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What is the structural weakness of an avoidance goal?",
+     "options": [
+      "Its motivation is tied to the threat, so success removes the fuel.",
+      "It generates negative emotion, which is unpleasant to sustain.",
+      "It cannot be measured as precisely as an approach goal.",
+      "It is usually less specific than an approach goal."
+     ],
+     "answer": 0,
+     "why": "When the threat recedes, so does the drive — cycles, not accumulation."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is a value — and how is it different from a preference or a goal?",
+    "What does Best Possible Self reveal that direct questions can't?",
+    "What is the motivational difference between approach and avoidance goals?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Value Mapping",
+   "standard": "sourced, not stated. Each value must trace to a behavior in the last 30 days — or it's a preference.",
+   "prompts": [
+    {
+     "q": "Name your top five values — the ones that actually governed your behavior in the last 30 days.",
+     "note": "Not what you should value — where your time, energy and attention actually went."
+    },
+    {
+     "q": "Which of those are genuinely yours, and which were assigned to you? Name the source of each.",
+     "note": "Culture, family, work, peers. Assigned isn't wrong — but unexamined, it isn't yours."
+    },
+    {
+     "q": "Write your Best Possible Self description in five to eight sentences.",
+     "note": "Five years out, everything went as intended. Describe it; don't evaluate it."
+    },
+    {
+     "q": "Name one current goal that is avoidance-framed. Reframe it as an approach goal.",
+     "note": "What changes once the frame moves? If nothing, the reframe was cosmetic — redo it."
+    },
+    {
+     "q": "What is your highest-priority value that is not currently visible in your daily behavior?",
+     "note": "What would put it on your schedule? Structure, not intention."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "3": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "What distinguishes a signature strength from a mere skill?",
+     "options": [
+      "A signature strength is a natural pattern that has also been deliberately developed.",
+      "A signature strength always outranks any skill in professional value.",
+      "A signature strength is assigned by a manager's evaluation.",
+      "A signature strength requires no practice to maintain."
+     ],
+     "answer": 0,
+     "why": "Natural pull plus deliberate refinement. Without development, it's still only a strength."
+    },
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Why does the weakness trap produce mediocrity at scale?",
+     "options": [
+      "Because managers are trained to notice only deficits.",
+      "Because weaknesses cannot be improved past a fixed ceiling.",
+      "Because feedback systems focus exclusively on the negative, which is emotionally harmful.",
+      "Because equivalent investment produces a categorically lower return on a weakness than on a strength."
+     ],
+     "answer": 3,
+     "why": "A return-on-investment claim, not an emotional one."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What is strategic strength deployment?",
+     "options": [
+      "A justification for underperforming on tasks you find difficult.",
+      "Deliberately positioning yourself where your strength is the primary currency, on top of meeting every standard.",
+      "Avoiding assignments that require operating outside your natural strengths.",
+      "Refusing to develop any capability that is not already a natural strength."
+     ],
+     "answer": 1,
+     "why": "Deliberate positioning on top of the standard — never instead of it."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What separates a strength from a skill — and why does it matter for development?",
+    "What is the weakness trap, and what does it cost over a career?",
+    "What is strengths deployment, and how does deliberate placement amplify contribution?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Strengths Audit",
+   "standard": "evidenced, not self-rated. Every strength claim needs a dated instance.",
+   "prompts": [
+    {
+     "q": "Name your top three natural strengths — not your best skills, your actual strengths.",
+     "note": "What feels effortless to you but hard for others? What gives you energy?"
+    },
+    {
+     "q": "Where have you been investing development energy in a weakness a teammate could own instead?",
+     "note": "Fix List Audit: what would reassigning it free up — for you and for them?"
+    },
+    {
+     "q": "Name one context in the last 30 days where you deployed a strength deliberately.",
+     "note": "Not where it showed up — where you chose to bring it. What did it produce?"
+    },
+    {
+     "q": "Name one context where you could deploy a strength you are not currently using there.",
+     "note": "What would it look like? What would it produce?"
+    },
+    {
+     "q": "Design your strengths deployment protocol for the next 14 days.",
+     "note": "Which situation, which strength, what time? Small enough to execute, specific enough to check."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "4": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "What is the key distinction between an event and an interpretation?",
+     "options": [
+      "An event requires evidence; an interpretation does not.",
+      "An event is negative; an interpretation is neutral.",
+      "An event is fixed; an interpretation is a choice about what the event means.",
+      "An event is public; an interpretation is private."
+     ],
+     "answer": 2,
+     "why": "Events are fixed. Interpretations are chosen — and often mistaken for the event."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "What is the goal of the Alternative step in the BEAR Framework?",
+     "options": [
+      "Find an interpretation that removes all negative emotion.",
+      "Find the most defensible interpretation consistent with the evidence, whether or not it is positive.",
+      "Find the most optimistic interpretation available.",
+      "Find the interpretation your manager would prefer."
+     ],
+     "answer": 1,
+     "why": "Defensible against the evidence — not optimistic."
+    },
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What distinguishes the Run stage from the Crawl stage of reframing competency?",
+     "options": [
+      "Run happens automatically, in the moment; Crawl is retroactive, applied after the emotional response has passed.",
+      "Run is for high-pressure settings; Crawl is for calm ones.",
+      "Run is achieved after one successful BEAR rewrite; Crawl requires ten.",
+      "Run requires no evidence review; Crawl requires full BEAR application."
+     ],
+     "answer": 0,
+     "why": "Same rigor at every stage. Only timing and automaticity change."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What separates an event from an interpretation — and why does treating one as the other degrade responses?",
+    "Walk BEAR: what is each step, and why does the order matter?",
+    "What are the three stages of reframing, and what does each require?"
+   ]
+  },
+  "fieldWork": {
+   "title": "BEAR Rewrite",
+   "standard": "the Alternative must survive the evidence — not just feel better than the original Belief.",
+   "prompts": [
+    {
+     "q": "Name one recent event that produced a strong negative emotional response. State it factually.",
+     "note": "What a camera would have recorded — not what it meant."
+    },
+    {
+     "q": "Belief: what interpretation did you apply to that event?",
+     "note": "What you actually thought, not what you wish you'd thought."
+    },
+    {
+     "q": "Evidence: what evidence supports that interpretation? What evidence contradicts it?",
+     "note": "Find both. A belief with zero contradicting evidence deserves a second look."
+    },
+    {
+     "q": "Alternative: what is the most accurate, agency-preserving interpretation consistent with the full evidence set?",
+     "note": "Not the most positive — the most defensible."
+    },
+    {
+     "q": "Response: given the alternative interpretation, what is the most effective behavioral response?",
+     "note": "How is it different from what the original belief was producing?"
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "5": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "A person analyzes a problem with excellent logical accuracy but consistently misjudges how their delivery will land with the team. Which gap does this describe?",
+     "options": [
+      "High IQ, low EQ — accurate analysis, poor emotional read.",
+      "High EQ, low IQ — accurate emotional read, poor analysis.",
+      "High IQ, low SQ — accurate analysis, poor social-context read.",
+      "Balanced across all three quotients."
+     ],
+     "answer": 2,
+     "why": "Accurate logic, poor read of how it lands socially — the gap is SQ, not EQ."
+    },
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Why are these six reasoning shortcuts described as biases rather than character flaws?",
+     "options": [
+      "Because they are the predictable, systematic byproduct of fast thinking under uncertainty — not a personal failing.",
+      "Because they only appear in people receiving clinical treatment.",
+      "Because they cannot be identified or corrected.",
+      "Because they are rare and only affect a small percentage of people."
+     ],
+     "answer": 0,
+     "why": "Ordinary fast-thinking shortcuts found across the general population — not a clinical category."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "A thought passes the Factual and Useful filters but fails the Mine filter. What does that indicate?",
+     "options": [
+      "The thought is false and should be discarded entirely.",
+      "The Mine filter is the least important of the three and can be skipped.",
+      "The thought may be accurate and actionable, but it originates from someone else's concern rather than your own assessment.",
+      "The thought passed enough filters and deserves full engagement regardless."
+     ],
+     "answer": 2,
+     "why": "One failed filter means check it before it drives behavior at full intensity."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What are the three quotients, and what does each govern?",
+    "What is a reasoning shortcut, and why are its errors systematic rather than random?",
+    "What are the Three Objection Filters, and what happens when a thought fails one?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Quotient Calibration Audit",
+   "standard": "a named instance with a cost attached — not a general self-rating.",
+   "prompts": [
+    {
+     "q": "Rate IQ deployment 1–10: how often do you run evidence-based analysis before concluding?",
+     "note": "What evidence from the last 30 days supports that?"
+    },
+    {
+     "q": "Rate EQ regulation 1–10: how reliably do you catch and manage emotion before it drives behavior?",
+     "note": "Name the last time it failed and what it cost."
+    },
+    {
+     "q": "Rate SQ accuracy 1–10: how well do you read the room, the dynamics, the unspoken?",
+     "note": "Where do you most consistently misread?"
+    },
+    {
+     "q": "Name your dominant reasoning shortcut from Doctrine Point 2.",
+     "note": "A recent instance — and what it cost."
+    },
+    {
+     "q": "Run the Three Objection Filters on the biggest thought you're carrying.",
+     "note": "Factual? Useful? Yours? What changes when it fails one?"
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "6": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "What distinguishes 'Understanding' from 'Listening' among the Four Pillars?",
+     "options": [
+      "Understanding applies only to written communication; Listening applies only to spoken.",
+      "Understanding requires agreement with what was said; Listening does not.",
+      "Listening is attentive engagement with what's being communicated; Understanding is demonstrating you received what the person intended, not just their literal words.",
+      "They are the same pillar, described twice."
+     ],
+     "answer": 2,
+     "why": "Listening is attention. Understanding is showing you received the intended meaning — a further step."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Why does Active-Constructive Response build relational capital more effectively than crisis support?",
+     "options": [
+      "Because crisis support is emotionally exhausting and should be avoided.",
+      "Because Active-Constructive Response takes less time than crisis support.",
+      "Because relationship quality is more strongly predicted by response to positive events than to negative events — and most people underinvest there.",
+      "Because crisis support only matters in high-risk jobs."
+     ],
+     "answer": 2,
+     "why": "Response to good news predicts relationship quality more than response to bad news — and it's the most neglected."
+    },
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What does 'optimism' mean in this module's doctrine?",
+     "options": [
+      "Suppressing negative emotion until the difficulty passes.",
+      "Avoiding discussion of the difficulty with others.",
+      "Interpreting present difficulty as temporary and specific rather than permanent and pervasive.",
+      "The belief that a difficult situation will definitely resolve well."
+     ],
+     "answer": 2,
+     "why": "An interpretive discipline — not a prediction or a suppression technique."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What are the Four Pillars — and which is most underdeveloped in high-performing teams?",
+    "What is Active-Constructive Response, and why does it outweigh crisis support?",
+    "What is future hindsight, and how does it sharpen decisions under adversity?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Social Capital Audit",
+   "standard": "a specific, dated contribution — not a general sense of being a good teammate.",
+   "prompts": [
+    {
+     "q": "Name three relationships where your social capital balance is positive.",
+     "note": "What specifically are you contributing?"
+    },
+    {
+     "q": "Name one relationship where your balance is negative — where you are withdrawing more than depositing.",
+     "note": "What would a deposit look like there?"
+    },
+    {
+     "q": "What is your default response pattern when someone shares good news with you?",
+     "note": "Rate yourself on the Active-Constructive scale. Name a recent passive or destructive response."
+    },
+    {
+     "q": "Where is your optimism architecture currently breaking down?",
+     "note": "Which adversity are you reading as permanent and pervasive?"
+    },
+    {
+     "q": "Apply future hindsight to your most significant current challenge.",
+     "note": "Five years out, it's resolved. What will you wish you'd decided today? Name it."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "7": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "What is the core claim of 'mindfulness as mental training'?",
+     "options": [
+      "Mindfulness replaces the need for physical training entirely.",
+      "Mindfulness works only for people who are naturally calm.",
+      "Mindfulness is a cultural or spiritual practice imported into a performance context.",
+      "Mindfulness applies the same deliberate-stress-for-adaptation principle used in physical training, aimed at the attentional system."
+     ],
+     "answer": 3,
+     "why": "Same training logic — deliberate, repeated load — aimed at attention."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Which mode of mindfulness practice is where trained attentional capacity is actually tested?",
+     "options": [
+      "Formal practice, because it's the most structured.",
+      "In-the-moment practice, because it applies the trained capacity under real operational stress.",
+      "All three modes are interchangeable and equally testing.",
+      "Informal practice, because it happens most often."
+     ],
+     "answer": 1,
+     "why": "Formal builds the base; in-the-moment shows whether it transferred."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "According to the 90-second reset, what sustains an emotional response beyond its initial 90-second physiological window?",
+     "options": [
+      "Continued thought directed at the triggering stimulus.",
+      "Lack of physical fitness.",
+      "A weak nervous system.",
+      "The external trigger continuing to be present."
+     ],
+     "answer": 0,
+     "why": "The surge clears in about 90 seconds; thought aimed at the trigger keeps it going."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is mindfulness as a performance skill — and how is it different from meditation as a cultural practice?",
+    "What are the three modes, and what does each build?",
+    "What is the 90-second reset, and why does it work?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Attention Flashlight Drill",
+   "standard": "a named, dated instance — not a general claim of being calm.",
+   "prompts": [
+    {
+     "q": "Set a two-minute timer. Put full attention on physical sensation — the chair, the air, the sounds.",
+     "note": "When attention drifts, note it and return. How many drifts? To what?"
+    },
+    {
+     "q": "Name your top three attention-capture defaults — where your mind goes when undirected.",
+     "note": "What do they say about what's preoccupying you right now?"
+    },
+    {
+     "q": "Identify one operational context where your attentional presence is most degraded.",
+     "note": "Where are you physically present but mentally gone? What does it cost?"
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "8": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "What does the doctrine mean by 'energy is hormonal'?",
+     "options": [
+      "Energy management requires medical intervention for everyone.",
+      "Only testosterone determines energy levels.",
+      "Energy level is fixed at birth and cannot be changed.",
+      "Sustained energy is the product of regulated biological systems, not willpower or character."
+     ],
+     "answer": 3,
+     "why": "Energy is a biological output — trainable and manageable, not fixed."
+    },
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Why is rest described as part of the training program rather than the absence of it?",
+     "options": [
+      "Rest is primarily a mental health practice unrelated to physical adaptation.",
+      "Rest replaces the need for structured training entirely.",
+      "Rest is the window in which the adaptive response to training stress actually occurs — without it, training accumulates fatigue rather than fitness.",
+      "Rest is only necessary for elite athletes."
+     ],
+     "answer": 2,
+     "why": "Adaptation happens in recovery. Skip it and you get fatigue and injury risk, not fitness."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "Which statement accurately reflects the doctrine on biological leverage points?",
+     "options": [
+      "Only sleep matters; movement, hydration, and micronutrients are secondary.",
+      "Each of the four leverage points has a distinct, documented cost when neglected, and none fully substitutes for the others.",
+      "These four factors are relevant only for identifying medical conditions, not performance.",
+      "Excelling at one leverage point (for example, sleep) compensates fully for neglecting the others."
+     ],
+     "answer": 1,
+     "why": "All four are independently load-bearing — strength in one doesn't cover neglect of another."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What does 'energy is hormonal' mean, and what does it require operationally?",
+    "What role does rest play in training — and what does training without recovery produce?",
+    "What are the four biological leverage points, and the cost of neglecting each?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Biological Regulation Tracker",
+   "standard": "numbers reported without self-justification — the tracker measures, it doesn't excuse.",
+   "prompts": [
+    {
+     "q": "Last seven days, honestly: average sleep, water vs. thirst, movement outside fitness training, one below-standard eating pattern.",
+     "note": "Numbers only. No justification."
+    },
+    {
+     "q": "Which biological input has the largest gap between current practice and known optimal?",
+     "note": "Name it — and what closing it would take."
+    },
+    {
+     "q": "What performance cost traces to a biological deficit — fatigue, mood swings, poor decisions, slow recovery?",
+     "note": "Name it specifically."
+    },
+    {
+     "q": "Design your 14-Day MVP Protocol: one sleep target, one hydration standard, one movement commitment, one dietary change.",
+     "note": "Small enough to sustain. Big enough to measure. Name each specifically."
+    },
+    {
+     "q": "What's your accountability structure — not motivation, structure?",
+     "note": "Who checks, when, and what happens if the standard is missed?"
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "9": {
+  "slides": {
+   "opening": "Slide 5",
+   "principles": [
+    "Slides 6–9",
+    "Slides 6–9",
+    "Slides 6–9"
+   ],
+   "turn": "Slides 10–13",
+   "check": "Slides 14–15",
+   "booklet": "Slides 16–17",
+   "scenarios": "Slides 18–21",
+   "almanac": "Slides 22–23",
+   "closing": "Slides 24–26"
+  }
+ },
+ "10": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "Why does design generally outperform discipline as a behavior-change strategy?",
+     "options": [
+      "Because design requires more effort upfront than discipline requires ongoing.",
+      "Because disciplined people don't need systems at all.",
+      "Because design removes the need for willpower by making the right behavior the path of least resistance.",
+      "Because discipline is a character flaw that most people lack."
+     ],
+     "answer": 2,
+     "why": "When the right behavior is easiest, willpower becomes secondary rather than the primary mechanism."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "According to this module, what does your actual schedule (not your intended one) reveal?",
+     "options": [
+      "How disciplined you are compared to others.",
+      "Whether you need a better planning app.",
+      "How busy you are.",
+      "What you actually value, with more accuracy than self-assessment."
+     ],
+     "answer": 3,
+     "why": "The schedule is framed as a diagnostic of actual values, not a productivity or discipline scorecard."
+    },
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What happens to compliance-based systems when the external enforcer disappears?",
+     "options": [
+      "They convert automatically into alignment-based systems.",
+      "Nothing changes, since compliance and alignment produce identical results.",
+      "They typically improve, since the pressure is removed.",
+      "They collapse, because compliance was never internally sustained."
+     ],
+     "answer": 3,
+     "why": "Compliance depends on the enforcer; alignment depends on congruence with identity, which persists without external pressure."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is the difference between design and discipline — and why does design win over time?",
+    "What does your actual schedule reveal about what you actually value?",
+    "What is the difference between compliance and alignment — and why does alignment produce output that compliance cannot sustain?"
+   ]
+  },
+  "fieldWork": {
+   "title": "System Architecture Audit",
+   "standard": "an environmental or structural cause named — a motivational explanation does not meet standard.",
+   "prompts": [
+    {
+     "q": "Map your actual weekly schedule honestly — what percentage of waking hours last week were designed versus reactive?",
+     "note": "Write the number."
+    },
+    {
+     "q": "Identify your three highest-leverage time blocks.",
+     "note": "Are they currently protected or consumed by reactive tasks?"
+    },
+    {
+     "q": "Name one recurring system failure. Run the Resistance Diagnosis: is it a design failure (environment doesn't support it), a discipline failure (no design exists, willpower alone was asked to carry it), or an alignment failure (built from external pressure, not genuine values)?",
+     "note": "Name the environmental or structural cause — not the motivational explanation."
+    },
+    {
+     "q": "Design one environmental change that removes friction from your highest-value behavior and adds friction to your lowest-value default.",
+     "note": "Be concrete — what physically or digitally changes?"
+    },
+    {
+     "q": "Build your minimum viable weekly system: five non-negotiable time blocks that anchor your week regardless of conditions.",
+     "note": "Name the block, time, duration, and what happens in it."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "11": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 10–11"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "Why does the intersection of aptitude, interest, and experience produce irreplaceability, while any single corner does not?",
+     "options": [
+      "Because each corner alone has a specific failure mode — the combination is what's genuinely difficult to replicate.",
+      "Because employers value well-roundedness above specialization.",
+      "Because the triangle is a personality assessment that only some people can complete.",
+      "Because having all three makes someone a harder worker than people with only one."
+     ],
+     "answer": 0,
+     "why": "Aptitude alone is disengaged competence; interest alone is uncredentialed enthusiasm; experience alone is leverage-less effort. The combination is what's rare."
+    }
+   ],
+   [],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "According to this module's reframing, what is IQ fundamentally a measure of?",
+     "options": [
+      "Speed of information processing under time pressure.",
+      "Academic achievement and formal credentials.",
+      "Innate, fixed intelligence that cannot be developed.",
+      "Pattern recognition — a trainable ability to see structure and apply it across contexts."
+     ],
+     "answer": 3,
+     "why": "The doctrine explicitly reframes IQ as trainable pattern recognition, not fixed intelligence."
+    },
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What does the Durable Efficacy Filter's second question ('does this compound?') distinguish?",
+     "options": [
+      "Legal investments from illegal ones.",
+      "Investments that produce linear returns from those that build on themselves over time.",
+      "Short-term goals from long-term goals.",
+      "Physical skills from cognitive skills."
+     ],
+     "answer": 1,
+     "why": "The filter distinguishes compounding returns — where each unit builds on the last — from linear, non-compounding investment."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What are the three corners of the Unique Value Triangle — and why does the intersection produce irreplaceability while any single corner does not?",
+    "What is IQ reframed as a performance concept — and what is its relationship to unique value development?",
+    "What are the three Durable Efficacy Filter questions — and how do you apply them to a current development investment?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Unique Value Mapping",
+   "standard": "specific enough that nobody else in the room could use the same sentence — a generic strength statement does not meet standard.",
+   "prompts": [
+    {
+     "q": "What are you naturally strong at — even when not trying?",
+     "note": "What comes easily while others consistently find it difficult?"
+    },
+    {
+     "q": "What topics or domains make you lose track of time?",
+     "note": "Where does curiosity become absorption?"
+    },
+    {
+     "q": "What have you lived through that has given you a perspective, pattern library, or capability that someone without your specific history cannot replicate?",
+     "note": "Be specific to your actual history, not a general category of experience."
+    },
+    {
+     "q": "Where do all three overlap? Describe the intersection of aptitude, interest, and experience in two to three sentences.",
+     "note": "This is the synthesis step — don't skip to the one-sentence claim without it."
+    },
+    {
+     "q": "Write your unique value statement in one sentence: 'I am the person who [specific capability] for [specific context] because [specific intersection].'",
+     "note": "Be specific enough that nobody else in this room could use the same sentence."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "12": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 18 and 19",
+   "check": "Between slides 18 and 19",
+   "booklet": "Slide 19",
+   "scenarios": "Between slides 20 and 21",
+   "almanac": "Slides 21–23",
+   "closing": "Slides 26–27"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "According to this module, what does silence actually do in a relationship where a standard has been crossed?",
+     "options": [
+      "It protects the relationship by avoiding unnecessary conflict.",
+      "It has no effect either way until the behavior is formally documented.",
+      "It signals patience and gives the other person time to self-correct.",
+      "It withdraws the information the other person needs to function and grow, while resentment accumulates."
+     ],
+     "answer": 3,
+     "why": "Silence isn't neutral or protective — it withholds necessary information and lets resentment and a distorted read compound."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "In the Hard Conversation Template, why does the 'Standard' step matter so much?",
+     "options": [
+      "Because it is the only step that requires written documentation.",
+      "Because most leaders skip it, assuming the standard is already known when it was never actually stated.",
+      "Because it is the step most people naturally handle well.",
+      "Because it replaces the need for the Observation step."
+     ],
+     "answer": 1,
+     "why": "The doctrine explicitly identifies this as the step where most leaders fail — by assuming rather than stating the standard."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What do avoid, attack, and overexplain have in common, according to this doctrine?",
+     "options": [
+      "They only occur in people who have not been trained in communication.",
+      "They are three equally effective communication styles suited to different situations.",
+      "They are permanent personality traits that cannot be changed mid-conversation.",
+      "Each one feels like something legitimate (kindness, directness, thoroughness) while actually being a stress response that distorts the message."
+     ],
+     "answer": 3,
+     "why": "Each stress mode disguises itself as something reasonable while actually degrading the message — which is what makes them hard to catch in the moment."
+    },
+    {
+     "point": 4,
+     "slide": 18,
+     "q": "What is this module's actual doctrine regarding a colleague who may be in serious crisis?",
+     "options": [
+      "Wait until you are completely certain before saying anything.",
+      "Notice the signs, ask directly and with care, and connect them to real support — you are not being trained here to treat the crisis yourself.",
+      "This is outside the scope of communication training and should never come up.",
+      "Attempt to resolve the crisis yourself using the techniques from this module."
+     ],
+     "answer": 1,
+     "why": "This module trains recognition and referral, explicitly not clinical intervention. Certainty is not required to ask; capability to treat is not being trained here."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 25,
+   "questions": [
+    "What is the sequence from silence to relationship failure — and where is the only effective intervention point?",
+    "Walk the Hard Conversation Template — what are the four steps and why does the order matter?",
+    "What is this module's doctrine on recognizing serious distress in someone else — and what is it explicitly not training you to do?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Hard Conversation Preparation",
+   "standard": "a completed four-part template — a general intention to 'talk to them' does not meet standard.",
+   "prompts": [
+    {
+     "q": "Identify one conversation you have been avoiding. How long? Name the person, situation, and the reason you haven't had it.",
+     "note": "Be honest about the reason — it's data for prompt 5."
+    },
+    {
+     "q": "What is the observable behavior you need to address?",
+     "note": "State it without interpretation, generalization, or emotional language."
+    },
+    {
+     "q": "What is the real impact of this unaddressed conversation — on the work, the relationship, yourself?",
+     "note": "Not catastrophized. The actual impact."
+    },
+    {
+     "q": "Write your full Hard Conversation Template: Observation, Impact, Standard, Future.",
+     "note": "All four components, fully written — not a bullet-point outline."
+    },
+    {
+     "q": "What is your default stress mode — avoid, attack, or overexplain? What triggers the shift? What is your protocol for returning to the template?",
+     "note": "Name the specific trigger, not a general tendency."
+    }
+   ],
+   "slides": "21–23"
+  }
+ },
+ "13": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 10–11",
+    "Slides 13–14",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "What does the doctrine mean by 'the battlefield is cognitive'?",
+     "options": [
+      "People's narratives about events are usually false and need correcting.",
+      "Physical events don't matter compared to how people think about them.",
+      "The interpretation assigned to an event, not the event itself, is what determines the behavioral response that follows.",
+      "Only trained persuaders can influence how people interpret events."
+     ],
+     "answer": 2,
+     "why": "Same event, different narrative, different behavior — the interpretation is where outcomes are actually determined."
+    },
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "In the inspection-prep example, what did the 'deliberate frame' actually change?",
+     "options": [
+      "Whether the leader would actually have concerns.",
+      "The actual facts of the situation.",
+      "The deadline for the inspection.",
+      "The interpretive context the same facts were presented within — producing different energy without changing what was true."
+     ],
+     "answer": 3,
+     "why": "Framing changes the interpretive lens on unchanged facts — it doesn't alter the underlying reality."
+    }
+   ],
+   [],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "Why does a Steel Man argument produce more influence than a weakened restatement of the opposing view?",
+     "options": [
+      "Because it always results in changing your own position.",
+      "Because the person being influenced can immediately tell whether their actual position was understood, and only genuine understanding earns engagement.",
+      "Because straw man arguments are illegal in professional settings.",
+      "Because it takes longer to construct."
+     ],
+     "answer": 1,
+     "why": "Detectability is the mechanism — people know when they're being genuinely engaged versus dismissed via a weaker version of their argument."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is the cognitive chain — and why does changing the narrative produce more durable change than targeting behavior directly?",
+    "What is framing — and what distinguishes deliberate framing from accidental framing?",
+    "What is the Steel Man — and why does genuine understanding of the opposing position produce more influence than a weakened restatement?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Belief Audit and Framing Drill",
+   "standard": "evidence weighed on both sides, honestly — a belief restated without examination does not meet standard.",
+   "prompts": [
+    {
+     "q": "Identify a core belief about yourself, your career, or your potential that has been operating for more than one year.",
+     "note": "State it exactly as it runs in your head — not a cleaned-up version."
+    },
+    {
+     "q": "What evidence supports it? What evidence contradicts it?",
+     "note": "Be ruthlessly honest about both sides."
+    },
+    {
+     "q": "Write a calibrated, updated belief — accurate based on the full evidence set and empowering based on what is actually true.",
+     "note": "Not more positive. More accurate."
+    },
+    {
+     "q": "Practice the Steel Man: take one position you currently hold strongly and write the strongest possible case against it.",
+     "note": "Not the obvious objection — the deepest, most credible challenge to its foundation."
+    },
+    {
+     "q": "Name one narrative in your immediate environment you can reframe with precision.",
+     "note": "Write the current default frame. Write the deliberate alternative. What changes in the room when the alternative is deployed?"
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "14": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "According to this doctrine, what is the relationship between access and loyalty?",
+     "options": [
+      "Access should be given equally to everyone to avoid conflict.",
+      "They are the same thing — giving someone access is how you demonstrate loyalty.",
+      "They are distinct: loyalty is owed consistency and respect regardless of proximity level, while access is earned differentiation based on demonstrated alignment.",
+      "Loyalty is only relevant for people in your inner circle."
+     ],
+     "answer": 2,
+     "why": "Loyalty and access are explicitly described as 'not the same contract' — you can be loyal to someone without granting them full access."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "What distinguishes the 'Inner' layer from the 'Council' layer in circle architecture?",
+     "options": [
+      "There is no meaningful difference — the labels are interchangeable.",
+      "Council members are always professional contacts; Inner circle members are always personal.",
+      "Inner circle members have full access to your actual goals, fears, and standards; Council members have significant but not full access.",
+      "Inner circle members are older or more senior than Council members."
+     ],
+     "answer": 2,
+     "why": "The distinction is depth of access, not seniority, professional status, or interchangeability."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "How does 'network gravity' differ from active recruitment?",
+     "options": [
+      "Gravity is built through consistent, high-standard, respectful behavior that draws people naturally; recruitment is the active pursuit of specific people.",
+      "They are the same strategy described with different words.",
+      "Gravity only works for senior leaders; recruitment works for everyone else.",
+      "Gravity requires no effort at all, while recruitment requires constant work."
+     ],
+     "answer": 0,
+     "why": "Gravity is passive in execution but requires active construction — the effort goes into being worth being near, not into chasing."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is the difference between loyalty and access — and why does conflating them produce trajectory cost?",
+    "What are the three layers of circle architecture — and what is the functional difference between each?",
+    "What is network gravity — and how is it built versus recruited?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Inner Circle Audit",
+   "standard": "a rated, evidenced relationship — a general sense of who's supportive does not meet standard.",
+   "prompts": [
+    {
+     "q": "Name your five closest relationships from the last 30 days. For each: do they elevate or drain your standards? Rate each 1–10 on trajectory alignment.",
+     "note": "Actual closeness, not aspirational closeness."
+    },
+    {
+     "q": "Who in your circle challenges you to grow in a way that is uncomfortable but accurate? Who tells you what you need to hear?",
+     "note": "Name the person and a specific instance."
+    },
+    {
+     "q": "Who do you protect out of loyalty that is costing you trajectory? Name what staying in that proximity is costing you.",
+     "note": "Be specific about the cost."
+    },
+    {
+     "q": "What standard does your current inner circle hold you to collectively? Is that the standard you have declared for yourself in this program?",
+     "note": "Name the gap, if there is one."
+    },
+    {
+     "q": "Design one intentional relational move this week: deepen one high-value relationship specifically, or set one boundary with one that is degrading your standard.",
+     "note": "Name the person, the move, and when it happens."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "15": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "According to Doctrine Point 1, why does writing function as cognition rather than mere documentation?",
+     "options": [
+      "Because it forces sequential logic on associative thought, exposes gaps, and creates a record memory can't rewrite.",
+      "Because typed text is inherently more accurate than handwritten text.",
+      "Because it takes longer than thinking, which makes it more rigorous by default.",
+      "Because documentation and cognition are simply two words for the same process."
+     ],
+     "answer": 0,
+     "why": "Writing structures fluid, associative thinking into sequential, examinable logic — that structuring is itself a cognitive act."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "What does the Feynman Compression test actually reveal when someone gets stuck explaining something?",
+     "options": [
+      "That they should give up trying to understand that particular topic.",
+      "That they need a better vocabulary for explaining things.",
+      "The exact point where their actual knowledge ends and unexamined assumption begins.",
+      "That the concept itself is too complex for a twelve-year-old to ever understand."
+     ],
+     "answer": 2,
+     "why": "The sticking point is diagnostic — it locates precisely where familiarity was standing in for actual understanding."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What is the primary mechanism by which the PARA System improves focused thinking?",
+     "options": [
+      "It reduces cognitive overhead by giving everything a designated place, freeing the brain from background tracking.",
+      "It replaces the need for any other organizational system.",
+      "It works only for people with naturally organized minds.",
+      "It makes you write more, which is inherently productive."
+     ],
+     "answer": 0,
+     "why": "The mechanism is explicitly cognitive load reduction — the brain stops guarding things it doesn't have to guard."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is the difference between writing as documentation and writing as cognition?",
+    "What is the Feynman Principle — and what does failing the compression test reveal?",
+    "What are the four PARA categories — and what does externalizing organizational architecture do to available cognitive capacity?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Feynman Compression and PARA Setup",
+   "standard": "a completed written framework — a mental resolution reported as 'I figured it out' does not meet standard.",
+   "prompts": [
+    {
+     "q": "(5-Minute Brain Dump) Write everything currently on your mind without filtering — tasks, worries, decisions, ideas, unresolved situations. Do not organize. Do not evaluate. Just extract.",
+     "note": "Then circle the three items carrying the most cognitive weight."
+    },
+    {
+     "q": "Choose one concept from this program that you believe you understand. Explain it as if teaching a 12-year-old — no jargon, no module references.",
+     "note": "If you get stuck, mark exactly where. That is the gap."
+    },
+    {
+     "q": "Write a one-page decision framework for one of the three circled items: Problem, Options, Evidence for each, Assumptions, Decision.",
+     "note": "Full sentences, not fragments."
+    },
+    {
+     "q": "Set up your PARA framework in your workbook: name active Projects with deadlines, ongoing Areas of responsibility, 2–3 Resource categories, what goes into Archive from your current mental load.",
+     "note": "All four categories, not just the easy ones."
+    },
+    {
+     "q": "Commit to one writing practice this week: an After-Action Review of a significant event, a daily decision log, or an insight capture practice.",
+     "note": "Name which, when, where."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "16": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 7–8",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [],
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "Why is VO2 Max described as 'not just a performance metric, but a life expectancy metric'?",
+     "options": [
+      "Because only elite athletes can meaningfully improve it.",
+      "Because it is documented as the single strongest predictor of all-cause mortality in longevity research.",
+      "Because it's the domain most emphasized by the standard fitness test.",
+      "Because it's the easiest domain to measure."
+     ],
+     "answer": 1,
+     "why": "VO2 max's mortality-prediction strength exceeds smoking status, blood pressure, or cholesterol as a predictor, per the cited longevity research."
+    },
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "According to this doctrine, why does the 'internal version' of visible discipline matter more than the external one?",
+     "options": [
+      "Because the kept commitment to yourself, made when nobody is watching, is the foundation of every other form of integrity.",
+      "Because nobody actually notices external physical discipline.",
+      "Because external displays of fitness are always dishonest.",
+      "Because internal discipline requires less actual effort than visible discipline."
+     ],
+     "answer": 0,
+     "why": "Self-trust built through unwitnessed consistency is what genuine visible discipline is actually built on — not the reverse."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What did the live demonstrations reveal about the room's most visibly conditioned participants?",
+     "options": [
+      "That specific physical systems — like proprioception or postural endurance — were undertrained, despite genuine overall conditioning.",
+      "That only unconditioned people struggle with balance and postural holds.",
+      "That the fitness test is a completely worthless measure of fitness.",
+      "That they were not actually fit at all, despite appearances."
+     ],
+     "answer": 0,
+     "why": "The demonstrations expose narrow training, not lack of fitness — conditioned people can and do have real, specific undertrained systems."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What are the four training domains — and why does training exclusively in one produce a fragile physical system?",
+    "What does visible discipline communicate — and why is the internal version more important than the external one?",
+    "What is the vast network of physical fitness activities — and what does accurately understanding it do to the excuse structure for inconsistent training?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Physical Asset Audit",
+   "standard": "a rated domain with 30-day evidence — a general sense of being active does not meet standard.",
+   "prompts": [
+    {
+     "q": "Rate your current physical system 1–10 in each of the four domains: Strength, Power/Explosiveness, Zone 2 Endurance, VO2 Max.",
+     "note": "What specific evidence from the last 30 days supports each rating?"
+    },
+    {
+     "q": "What is your biggest training liability — the domain you are most neglecting?",
+     "note": "What specific physical demand has recently revealed the gap?"
+    },
+    {
+     "q": "Design your minimum viable training week: sessions, domains, format, minimum time investment that addresses all four at a maintenance level.",
+     "note": "Specific enough to actually schedule."
+    },
+    {
+     "q": "Map the vast network available to you now — including stability, postural endurance, eccentric strength, and mobility. List at least 12 specific physical activities available regardless of gym access.",
+     "note": "Circle the three domains the live demonstrations revealed as your personal gaps."
+    },
+    {
+     "q": "What does your physical standard look like in 90 days — in performance terms?",
+     "note": "What will you be able to do, sustain, and recover from that you currently cannot?"
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "17": {
+  "slides": {
+   "opening": "Slide 5",
+   "principles": [
+    "Slides 6–11",
+    "Slides 6–11",
+    "Slides 6–11"
+   ],
+   "turn": "Slides 12–13",
+   "check": "Slides 14–15",
+   "booklet": "Slides 16–17",
+   "scenarios": "Slides 18–21",
+   "almanac": "Slides 22–23",
+   "closing": "Slides 24–26"
+  }
+ },
+ "18": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "Why does the doctrine insist on starting at the lifetime horizon and working backward, rather than starting with a 24-hour action and building up?",
+     "options": [
+      "Because 24-hour actions are less important than long-term planning.",
+      "Because a 24-hour action built in isolation, without connection to the longer arc, is not meaningfully aligned to anything.",
+      "Because the lifetime horizon is easier to define than a 24-hour action.",
+      "Because it's impossible to plan more than one day at a time."
+     ],
+     "answer": 1,
+     "why": "The doctrine's specific claim is that isolated daily action lacks meaning without the connecting arc — not that daily action doesn't matter."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "What is the key difference between forward planning and reverse engineering, according to this doctrine?",
+     "options": [
+      "Forward planning projects from current resources; reverse engineering derives the plan from the intended destination.",
+      "Reverse engineering is only useful for large projects, not personal life.",
+      "Forward planning is faster; reverse engineering takes more time.",
+      "They produce identical plans, just described differently."
+     ],
+     "answer": 0,
+     "why": "The direction of causality is reversed — the plan is derived from where you intend to end up, not projected from where you currently are."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "According to this doctrine, what should replace the question 'what am I trying to achieve'?",
+     "options": [
+      "How do I avoid failure?",
+      "What is the fastest way to succeed?",
+      "What kind of person am I becoming?",
+      "What do other people expect from me?"
+     ],
+     "answer": 2,
+     "why": "The doctrine explicitly reframes destination-thinking into trajectory-thinking, centered on the kind of person the daily behavior is producing."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is the lifetime stack — and why does planning from the outside in produce a fundamentally different plan?",
+    "What is reverse engineering as a life planning method?",
+    "What is the difference between trajectory thinking and destination thinking?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Life Path Architecture",
+   "standard": "a specific, dated 24-hour step — a general intention does not meet standard.",
+   "prompts": [
+    {
+     "q": "Define your 10-year life vision across every major domain: Career, Relationships, Financial, Physical, Purpose and Mission, Location, Impact.",
+     "note": "Specific, present-tense descriptions — as if you are already there."
+    },
+    {
+     "q": "What must be true in 5 years for your 10-year vision to be achievable?",
+     "note": "Name the non-negotiable waypoints for each domain."
+    },
+    {
+     "q": "What must be true in 1 year for your 5-year trajectory to be on course?",
+     "note": "Name specific, measurable outcomes."
+    },
+    {
+     "q": "What is the single most important 14-week focus that moves your 1-year goal forward?",
+     "note": "Name it, define completion, identify the first three actions required to begin."
+    },
+    {
+     "q": "What is your 24-hour aligned step?",
+     "note": "'Tomorrow at [time], I will [specific action] for [duration] in order to [connect to 14-week sprint].' Every participant delivers this aloud with implementation intention specificity."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "19": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 7–8",
+    "Slides 10–11"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [],
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "According to this doctrine, what is the actual mechanism behind most genuine innovation?",
+     "options": [
+      "The application of a principle already known in one field to a problem in another field that has never been approached from that angle.",
+      "The discovery of something completely new that has never existed before.",
+      "Access to more research funding than single-domain specialists.",
+      "Superior intelligence compared to specialists working within a single domain."
+     ],
+     "answer": 0,
+     "why": "The doctrine explicitly frames innovation as transfer, not discovery — moving an existing principle across a domain boundary nobody else has crossed."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Why does the doctrine describe the 'comb shape' as fragile in execution despite looking impressive on paper?",
+     "options": [
+      "Because the comb shape takes longer to build than the T shape.",
+      "Because having multiple interests is inherently a weakness.",
+      "Because none of the multiple vertical bars reaches genuine mastery, so there's no domain where the depth actually holds under real pressure.",
+      "Because comb-shaped people are less intelligent than T-shaped people."
+     ],
+     "answer": 2,
+     "why": "The specific failure mode is the absence of any domain with genuine, deliberate-practice-earned mastery — breadth without a real anchor point."
+    },
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "What distinguishes 'curiosity as infrastructure' from curiosity as a mood?",
+     "options": [
+      "There is no real difference between the two.",
+      "Infrastructure curiosity is deliberately designed, systematically fed, and protected — producing compounding breadth rather than sporadic learning.",
+      "Infrastructure curiosity requires more natural talent than mood-based curiosity.",
+      "Mood-based curiosity is actually more effective for genuine learning."
+     ],
+     "answer": 1,
+     "why": "The doctrine's distinction is about deliberate design and protection versus default, unstructured consumption — not about talent or intensity."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is the polymath advantage — and what specifically makes cross-domain knowledge more valuable than additional depth within a single domain?",
+    "What is T-shaped mastery — and what is the difference between a T-shape and a comb shape?",
+    "What are the three components of curiosity infrastructure?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Polymath Inventory",
+   "standard": "a named source domain, target domain, and specific application — a general sense of being well-rounded does not meet standard.",
+   "prompts": [
+    {
+     "q": "What is your primary domain of deep expertise — your vertical bar? Not your job title — your actual domain of genuine depth.",
+     "note": "Name it precisely."
+    },
+    {
+     "q": "Name five domains outside your primary expertise that genuinely interest you — that you actually return to voluntarily.",
+     "note": "These are your existing horizontal bars."
+    },
+    {
+     "q": "Where have you already noticed cross-domain insights — moments where an idea from one domain unlocked something in another?",
+     "note": "Name at least two specific examples."
+    },
+    {
+     "q": "Design your learning architecture: what specific inputs are you deliberately consuming to build your horizontal bars?",
+     "note": "If nothing structured, design the minimum viable version: one book per month across rotating domains, one podcast per week outside your primary field."
+    },
+    {
+     "q": "Identify one cross-domain synthesis opportunity — a problem in your current professional or personal life that has not been solved by staying within your primary domain.",
+     "note": "Name the domain of the borrowed principle and what application looks like specifically."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "20": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "According to this doctrine, why can none of the three elements (Character, Competence, Communication) be shortcut?",
+     "options": [
+      "Because competence is always the most important of the three.",
+      "Because each missing element produces a specific, named failure mode — mediocrity, distrust, or unbelieved polish — rather than a smaller version of full voluntary followership.",
+      "Because followers only notice one of the three at a time.",
+      "Because all three take exactly the same amount of time to develop."
+     ],
+     "answer": 1,
+     "why": "Each pairing without the third element produces a distinct, named failure — not a partial success at the whole."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "According to this doctrine, why does the Pygmalion effect work — what is the actual mechanism?",
+     "options": [
+      "Because telling someone to perform better always increases motivation.",
+      "Because positive thinking alone changes outcomes regardless of behavior.",
+      "Because a leader's genuinely held belief changes their own behavior toward the person, which recalibrates the other person's self-concept.",
+      "Because subordinates always perform better when praised, regardless of whether the praise is accurate."
+     ],
+     "answer": 2,
+     "why": "The mechanism is behavioral — the leader's real belief changes concrete actions (feedback, assignments, attention), which is what shifts the other person's performance."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "Why does the doctrine describe inconsistent enforcement as more corrosive than no enforcement at all?",
+     "options": [
+      "Because inconsistent enforcement takes more time and energy than no enforcement.",
+      "Because people prefer clear rules to no rules, regardless of consistency.",
+      "There is no meaningful difference between the two.",
+      "Because it communicates that the real standard is whatever the leader decides on a given day, rather than a stable, predictable expectation."
+     ],
+     "answer": 3,
+     "why": "Inconsistency signals arbitrariness, which is worse than a consistently absent standard — people can't predict when the standard will apply."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is voluntary followership — and what three elements combine to produce it?",
+    "What is the Pygmalion Effect — and what specific behaviors produce the belief transmission?",
+    "What is the difference between a stated standard and an enforced standard?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Leadership Conversation Design",
+   "standard": "a specific, evidenced statement of elevated belief — a generic 'I believe in you' does not meet standard.",
+   "prompts": [
+    {
+     "q": "Think of someone you lead or influence. Have you unconsciously lowered your expectation of their capability?",
+     "note": "What specific behavioral evidence — assignments given, feedback delivered, attention allocated — suggests you have been operating from a lower ceiling than they are capable of?"
+    },
+    {
+     "q": "Write the Pygmalion conversation opening — specific, credible, grounded in observable evidence.",
+     "note": "Not 'I believe in you.' The specific, evidenced statement of elevated belief."
+    },
+    {
+     "q": "Identify one standard in your current environment that is stated but not enforced.",
+     "note": "Name the standard, the deviation, the reason you have not enforced it, and what enforcing it this week would specifically require."
+    },
+    {
+     "q": "Design your personal leadership conversation protocol.",
+     "note": "How do you open a significant conversation? How do you listen — what specifically signals full presence? How do you close — what do you ensure has been produced?"
+    },
+    {
+     "q": "Who follows you voluntarily — not because of what you are assigned, but because of who you are?",
+     "note": "Name one person and name specifically what you have done that earned it."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "21": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "According to this doctrine, what is the actual test that distinguishes thought leadership from informed agreement?",
+     "options": [
+      "Whether the idea has been published somewhere formal.",
+      "Whether the idea contradicts existing expert opinion.",
+      "Whether the idea exists because you generated it from your own observation, not because you read it and agreed.",
+      "Whether other people find the idea impressive or novel-sounding."
+     ],
+     "answer": 2,
+     "why": "The test is generative origin, not publication status, impressiveness, or contrarianism."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Why does the doctrine claim that originality is 'novelty of combination' rather than 'novelty of content'?",
+     "options": [
+      "Because content and combination are actually the same thing.",
+      "Because most original, useful frameworks connect existing material in a way specific to the thinker's own experience, rather than requiring an unprecedented discovery.",
+      "Because combination is always easier than discovering new content.",
+      "Because genuinely new content doesn't exist and never has."
+     ],
+     "answer": 1,
+     "why": "The doctrine's specific claim is about what thought leadership actually requires — a genuine, specific connection, not a rare, unprecedented discovery."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "Why does the doctrine claim intellectual assets 'outlast every other form of output'?",
+     "options": [
+      "Because intellectual assets require no maintenance whatsoever once created.",
+      "Because physical contributions have no value at all.",
+      "Because structured, distributed ideas can be applied by others repeatedly and independently, without requiring the original creator's continued involvement.",
+      "Because books are physically more durable than other objects."
+     ],
+     "answer": 2,
+     "why": "The leverage mechanism is scaled, ongoing application independent of the creator's continued presence — not physical durability or the irrelevance of physical work."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is thought leadership — and what is the test that distinguishes original thinking from informed agreement?",
+    "What is the shift from consumer to producer — and what does it require beyond the decision to produce?",
+    "What is an intellectual asset — and why does intellectual production compound in a way that direct contribution cannot?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Framework Builder",
+   "standard": "a complete five-component framework, in full paragraphs — not bullet notes or a summary of something read.",
+   "prompts": [
+    {
+     "q": "Choose one idea you have developed through your AAPEX experience — not one you read about, one you have personally observed, experienced, or synthesized.",
+     "note": "Name it in one sentence."
+    },
+    {
+     "q": "Build the framework across five components: Definition, Mechanism, Example, Application, Failure Mode.",
+     "note": "Write each as a complete paragraph — not bullet notes."
+    },
+    {
+     "q": "If you cannot build the framework — if you get stuck at Definition or cannot articulate the Mechanism — you have identified the gap between encountering an idea and owning it.",
+     "note": "Name exactly where your understanding stops."
+    },
+    {
+     "q": "What original insight have you developed in this program that you have not heard articulated elsewhere?",
+     "note": "A realization that emerged from your personal intersection with the material, particular to you."
+    },
+    {
+     "q": "Design one intellectual asset you will create in the next 30 days.",
+     "note": "A framework document, personal doctrine statement, written teaching, or structured principle list. Name the format, length, audience, and first action required — and when that action happens."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "22": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "According to this doctrine, what does it mean for an elite community to be 'built around standards, not specific individuals'?",
+     "options": [
+      "Only the founding members' standards matter going forward.",
+      "Communities should actively remove all individual personality and variation.",
+      "The community's identity and quality persist through consistent, self-selecting standards rather than depending on any particular individual's continued presence.",
+      "The specific people in the community don't matter at all."
+     ],
+     "answer": 2,
+     "why": "The road metaphor is specific: the standard persists and does the selecting work regardless of who currently occupies the community."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Why does a community of genuine standard 'compound in quality faster than any individual can compound in influence alone'?",
+     "options": [
+      "Because a genuine-standard community attracts dozens of quality people simultaneously, each bringing their own networks and credibility, rather than one relationship at a time.",
+      "Because communities have more money to spend on recruitment.",
+      "Because individuals are incapable of building meaningful relationships.",
+      "Because community members are required to recruit new members."
+     ],
+     "answer": 0,
+     "why": "The compounding mechanism is scale and simultaneity — dozens of quality-detecting people moving toward the standard at once."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "According to the three-layer contribution model, in what order should you give?",
+     "options": [
+      "It doesn't matter what order, as long as you give consistently.",
+      "Only the network layer matters; inner circle and council are already taken care of.",
+      "Network first, since it's the largest group and needs the most support.",
+      "Inner circle first, then council, then network — in that order."
+     ],
+     "answer": 3,
+     "why": "The doctrine explicitly specifies this order — inner circle first, then council, then network."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is the difference between a proximity community and a standard community?",
+    "What is network gravity at scale — and how does community-level gravity compound differently than individual gravity?",
+    "What is service as strategy — and why is contribution-before-extraction the only approach that produces durable community trust?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Community Architecture Design",
+   "standard": "a named gap, mission, and membership — a vague sense that community would be nice does not meet standard.",
+   "prompts": [
+    {
+     "q": "What community do you currently belong to that has the highest standards and most genuine belonging — not most prestigious, most real?",
+     "note": "What specifically makes it standard-driven rather than proximity-driven?"
+    },
+    {
+     "q": "What community should exist — in your team, your town, your professional network, or personal life — that does not currently exist?",
+     "note": "Name the gap, the mission, and the potential membership."
+    },
+    {
+     "q": "What shared language, standards, and mission would define a community worth building?",
+     "note": "Name the three non-negotiable standards that would govern membership."
+    },
+    {
+     "q": "What value could you contribute consistently to a community before extracting anything?",
+     "note": "Specifically, delivered how, on what cadence, that makes the community measurably better because you are in it."
+    },
+    {
+     "q": "Design your community contribution protocol for the next 90 days.",
+     "note": "What do you give, to whom, on what schedule, and what does success look like at Day 90?"
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "23": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "According to this doctrine, why is an explicit, written philosophy 'categorically more durable' than an implicit one?",
+     "options": [
+      "Because writing takes more time and effort than thinking.",
+      "Because most people are naturally better writers than thinkers.",
+      "Because you cannot write a self-contradicting philosophy without noticing the contradiction, while an unexamined philosophy protects its own internal inconsistencies.",
+      "Because written philosophies are legally binding in a way spoken ones are not."
+     ],
+     "answer": 2,
+     "why": "Writing exposes internal contradiction — an unexamined, implicit philosophy can hold inconsistent beliefs without ever being forced to reconcile them."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "What does narrative sovereignty mean, according to this doctrine?",
+     "options": [
+      "Denying that difficult events actually happened.",
+      "Only narrating positive events and ignoring negative ones entirely.",
+      "Waiting for enough time to pass before assigning any meaning to an event.",
+      "Deciding what an event means, what it built into you, and how it fits into the larger story you are authoring — without denying what happened."
+     ],
+     "answer": 3,
+     "why": "Sovereignty is over meaning, explicitly not over the facts of what happened — the doctrine is precise about this distinction."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "Why does the doctrine describe 'what do I want people to say at my funeral' as a vanity question rather than the real legacy question?",
+     "options": [
+      "Because thinking about death at all is inappropriate.",
+      "Because it centers on reputation and sentiment rather than what actually, concretely exists in the world as a result of your choices.",
+      "Because the real question requires no self-reflection at all.",
+      "Because funerals are not an appropriate topic for a professional development program."
+     ],
+     "answer": 1,
+     "why": "The distinction is between a question about how you'll be perceived versus a question about tangible, real-world impact."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is a life philosophy — and what is the difference between an implicit philosophy assembled by default and an explicit one constructed by deliberate authorship?",
+    "What is narrative sovereignty — and what does it mean to narrate adversity with authorial authority?",
+    "What is legacy architecture — and what distinguishes a legacy that is hoped for from one deliberately engineered?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Life Philosophy Builder",
+   "standard": "a five-sentences-or-less governing philosophy — precision over comprehensiveness.",
+   "prompts": [
+    {
+     "q": "What is your definition of a successful life — in your own words, not culture's, not your family's, not an employer's promotion timeline?",
+     "note": "Write it in three to five sentences."
+    },
+    {
+     "q": "What are your non-negotiables — the principles you will not violate regardless of consequence, cost, or social pressure?",
+     "note": "Current commitments, not aspirational standards. Name at least three."
+    },
+    {
+     "q": "(PRIVATE) What suffering are you willing to endure in pursuit of your vision?",
+     "note": "Not what suffering you hope to avoid — what suffering you are willing to accept as the price of the life you are building."
+    },
+    {
+     "q": "Write the first draft of your personal philosophy in five sentences or less.",
+     "note": "The governing architecture. Precision over comprehensiveness."
+    },
+    {
+     "q": "What do you want to be remembered for — not what you accomplished, but what you were?",
+     "note": "Write the first draft of your legacy statement."
+    }
+   ],
+   "slides": "18–20"
+  }
+ },
+ "24": {
+  "slides": {
+   "opening": "Slides 5–6",
+   "principles": [
+    "Slides 7–8",
+    "Slides 10–11",
+    "Slides 13–14"
+   ],
+   "turn": "Between slides 15 and 16",
+   "check": "Between slides 15 and 16",
+   "booklet": "Slide 16",
+   "scenarios": "Between slides 17 and 18",
+   "almanac": "Slides 18–20",
+   "closing": "Slides 23–24"
+  },
+  "checkpoints": [
+   [
+    {
+     "point": 1,
+     "slide": 9,
+     "q": "According to this doctrine, what does the phrase 'embodied authority' actually refer to?",
+     "options": [
+      "The formal authority granted by title or position.",
+      "The congruence between internal identity and its physical expression, felt by others before it is consciously analyzed.",
+      "Following a strict aesthetic-focused fitness regimen.",
+      "Having a large or physically imposing body."
+     ],
+     "answer": 1,
+     "why": "The doctrine explicitly rejects size and aesthetics as the point — the claim is specifically about congruence, echoing Module 9's warmth/competence/congruence signal."
+    }
+   ],
+   [
+    {
+     "point": 2,
+     "slide": 12,
+     "q": "Why does the doctrine describe structural physique investment as 'compound interest calculation applied to biology'?",
+     "options": [
+      "Because biology and finance are governed by identical laws.",
+      "Because gym memberships have measurable financial costs.",
+      "Because muscle mass directly converts into financial wealth.",
+      "Because physical investment made earlier in life compounds differently and produces a larger long-term platform than the same investment made later."
+     ],
+     "answer": 3,
+     "why": "The specific claim is about time and compounding — the same unit of investment produces a larger long-term return the earlier it's made, mirroring compound interest."
+    }
+   ],
+   [
+    {
+     "point": 3,
+     "slide": 15,
+     "q": "According to this doctrine, what is 'visible discipline' actually about, in this module's final integration?",
+     "options": [
+      "Following whichever training regimen produces the fastest visible results.",
+      "Having an aesthetically impressive physique for others to admire.",
+      "The expression of the authored identity through a maintained physical standard, upheld privately and consistently, without audience.",
+      "Achieving a high score on the fitness test."
+     ],
+     "answer": 2,
+     "why": "The doctrine explicitly states this is not about the fitness test or aesthetics — it's about private, consistent maintenance as identity expression."
+    }
+   ]
+  ],
+  "review": {
+   "slide": 22,
+   "questions": [
+    "What is embodied authority — and what does congruence between internal architecture and physical expression produce that incongruence cannot?",
+    "What is the structural physique investment — and why is the compound interest calculation applied to biology relevant to someone in their twenties?",
+    "What is the Physical Asset Declaration — and what makes it the appropriate final commitment of this program?"
+   ]
+  },
+  "fieldWork": {
+   "title": "Physical Asset Declaration",
+   "standard": "a declaration specific enough to be observably true or false — not a general fitness goal.",
+   "prompts": [
+    {
+     "q": "Rate your current physical presence 1–10: does your physical condition currently match the identity you declared in Module 17?",
+     "note": "Not the fitness test standard — the identity standard. What is the gap?"
+    },
+    {
+     "q": "What does your physical standard need to be to match the identity you declared?",
+     "note": "Not aesthetics — posture, structural capacity, visible discipline, physical presence. Define it in behavioral and functional terms."
+    },
+    {
+     "q": "Design your structural training priority for the next 90 days.",
+     "note": "Which of the four domains from Module 16 is your highest-leverage investment? A specific protocol — frequency, modality, progression target."
+    },
+    {
+     "q": "What is one visible discipline you will begin this week that aligns your external physical presence with your internal identity?",
+     "note": "Not eventually — this week. Name the behavior, when it starts, and how it will be sustained."
+    },
+    {
+     "q": "Write your Physical Asset Declaration: what your body will express about your discipline, your identity, and your standard.",
+     "note": "'My physical presence will communicate...' This is the final written commitment of the AAPEX program."
+    }
+   ],
+   "slides": "18–20"
+  }
+ }
+}

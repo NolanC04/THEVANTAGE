@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { currentMember } from "@/lib/auth";
 import { hasPaidAccess, moduleGate } from "@/lib/access";
+import { isAdmin } from "@/lib/auth";
 import { programBySlug, tracklist, purchasesOf, currentCohort, seatsTaken } from "@/lib/content";
 import { store } from "@/lib/store";
 import { phaseFor } from "@/lib/seed";
@@ -35,6 +36,8 @@ export default async function Account() {
   ]);
   // The seal wall: every program in the catalogue (published or in preorder), each with its full module list.
   const [everyProgram, everyModule] = await Promise.all([db.list<Program>("programs", undefined, { column: "word" }), db.list<Module>("modules", undefined, { column: "number" })]);
+  const bought = await db.list<{ program_id: string; status: string }>("preorders", { member_id: member.id, status: "paid" });
+  const has = (id: string) => ({ admin: isAdmin(member), owned: bought.some((b) => b.program_id === id) });
   const sealPrograms: SealProgram[] = everyProgram
     .filter((pr) => pr.status === "published" || pr.preorder_open)
     .map((pr) => ({
@@ -42,7 +45,7 @@ export default async function Account() {
       word: pr.word,
       family: pr.family,
       state: pr.status === "published" ? ("out" as const) : ("preorder" as const),
-      modules: everyModule.filter((m) => m.program_id === pr.id).map((m) => ({ number: m.number, title: m.title, open: pr.status === "published" && m.status === "published" && moduleGate(member, pr, m).open })),
+      modules: everyModule.filter((m) => m.program_id === pr.id).map((m) => ({ number: m.number, title: m.title, open: moduleGate(member, pr, m, has(pr.id)).open })),
       entries: sealed.filter((e) => e.program_slug === pr.slug).map((e) => ({ module_number: e.module_number, question: e.question, answer: e.answer, gene_reply: e.gene_reply, sealed_at: e.sealed_at })),
     }))
     .sort((a, b) => (a.slug === "aapex" ? -1 : b.slug === "aapex" ? 1 : b.entries.length - a.entries.length || a.word.localeCompare(b.word)));
@@ -53,7 +56,7 @@ export default async function Account() {
   const feedbackDue = sealed.filter((e) => !sent.some((f) => f.program_slug === e.program_slug && f.module_number === e.module_number));
   const seats = cohort ? cohort.seats - (await seatsTaken(cohort.id)) : 0;
   const sealedSet = new Set(sealed.filter((s) => s.program_slug === "aapex").map((s) => s.module_number));
-  const current = tracks.find((t) => !sealedSet.has(t.number) && program && moduleGate(member, program, t).open) ?? null;
+  const current = tracks.find((t) => !sealedSet.has(t.number) && program && moduleGate(member, program, t, has(program.id)).open) ?? null;
 
   return (
     <div className="flex flex-wrap pt-[100px] md:pt-14">

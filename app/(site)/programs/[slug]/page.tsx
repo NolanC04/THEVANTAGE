@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { currentMember } from "@/lib/auth";
+import { currentMember, isAdmin } from "@/lib/auth";
+import { hasPaidAccess } from "@/lib/access";
+import { accessFor } from "@/lib/entitlements";
+import { BuyAapex } from "@/components/BuyAapex";
 import type { Metadata } from "next";
 import { programBySlug, tracklist } from "@/lib/content";
 import { PHASES } from "@/lib/seed";
@@ -10,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await programBySlug((await params).slug);
-  if (!p || p.status !== "published") notFound();
+  if (!p || (p.status !== "published" && !isAdmin(await currentMember()))) notFound();
   return { title: p.word, description: p.thesis ?? undefined, openGraph: { images: p.cover_url ? [p.cover_url] : [] } };
 }
 
@@ -44,10 +47,15 @@ function Tile({ slug, m }: { slug: string; m: Module }) {
 /** A program's narrative journey: its modules in order. Programs sit behind sign-in; the modules inside don't ask again. */
 export default async function ProgramJourney({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!(await currentMember())) redirect(`/begin?next=${encodeURIComponent(`/programs/${slug}`)}`);
+  const member = await currentMember();
+  if (!member) redirect(`/begin?next=${encodeURIComponent(`/programs/${slug}`)}`);
   const program = await programBySlug(slug);
-  if (!program || program.status !== "published") notFound();
-  const tracks = await tracklist(program.id);
+  const admin = isAdmin(member);
+  if (!program || (program.status !== "published" && !admin)) notFound();
+  const tracks = await tracklist(program.id, admin);
+  const { owned } = await accessFor(member, program);
+  const service = program.military_free && member.verified_military && member.verification_type !== "military_spouse";
+  const canBuy = program.slug === "aapex" && !admin && !owned && !service && !hasPaidAccess(member);
   const grouped = program.slug === "aapex" ? PHASES.map((ph) => ({ ph, list: tracks.filter((t) => t.phase === ph.key) })) : [{ ph: null, list: tracks }];
 
   return (
@@ -65,8 +73,10 @@ export default async function ProgramJourney({ params }: { params: Promise<{ slu
           {program.tagline && <p className="body mt-4 max-w-[32rem]">{program.tagline}</p>}
           <div className="flex flex-wrap items-center gap-x-10 gap-y-5 mt-10">
             <Link className="btn-gold" href={`/programs/${program.slug}/1`}>Open Module 01</Link>
+            {canBuy && <BuyAapex />}
             <Link href="/launchpad" style={{ color: "var(--color-text)" }}>Join a Launchpad Cohort</Link>
           </div>
+          {admin && <p className="mt-6 mb-0 text-[14px]" style={{ color: "var(--color-muted)" }}>Admin view: every module is open to you, drafts included.</p>}
           {program.military_free && (
             <p className="mt-8 mb-0 text-[14px]" style={{ color: "var(--color-muted)" }}>
               Free for active duty service members and veterans. <Link href="/military">Verify your service</Link>.

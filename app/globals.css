@@ -239,3 +239,30 @@ details summary::-webkit-details-marker { display: none; }
 .lesson .law { font-family: var(--font-display); font-style: italic; font-size: 28px; line-height: 1.45; text-align: center; border-block: 2px solid #C8A97E; padding: 28px 8px; color: var(--color-text); }
 .lesson details.answer summary { cursor: pointer; min-height: 44px; color: #6B1E2A; font-weight: 700; }
 .prose-v.lesson .fig p, .prose-v.lesson .fig .fig-title { color: #F2EEE3; }
+
+/* Module pages: slide tags, questions, resources, worksheet */
+.lesson .slide-tag { margin: -6px 0 22px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-gold); }
+.lesson .quiz { border: 1px solid rgba(0,31,17,.3); padding: 18px; margin: 28px 0; min-width: 0; }
+.lesson .quiz legend { padding: 0 8px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-gold); }
+.lesson .quiz-q { margin-top: 0; font-weight: 600; }
+.lesson .quiz label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; margin-top: 8px; border: 1px solid rgba(0,31,17,.18); cursor: pointer; }
+.lesson .quiz input { margin-top: 6px; flex: none; accent-color: #001F11; }
+.lesson .quiz label:has(input:checked).right { border-color: #2f6b3a; background: rgba(47,107,58,.14); }
+.lesson .quiz label:has(input:checked).wrong { border-color: #9b3324; background: rgba(155,51,36,.1); }
+.lesson .quiz .why { display: none; margin-bottom: 0; }
+.lesson .quiz:has(input:checked) .why { display: block; }
+.resource-list { list-style: none; padding: 0; margin: 24px 0 0; }
+.resource-list li { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 16px 0; border-top: 1px solid rgba(0,31,17,.18); }
+.sheet-prompts { margin-top: 36px; padding-left: 22px; }
+.sheet-prompts li { margin-bottom: 28px; }
+.sheet-prompts .note { font-size: 14px; opacity: .75; margin: 6px 0 0; }
+.sheet-prompts .write { height: 150px; margin-top: 10px; background: repeating-linear-gradient(transparent 0 29px, rgba(128,128,128,.45) 29px 30px); }
+
+@media print {
+  body, main, article, section, .worksheet, .lesson { background: #fff !important; color: #000 !important; }
+  .lesson *, .worksheet * { color: #000 !important; background-color: transparent !important; text-shadow: none !important; }
+  header, nav, footer, video, iframe, button, .btn-line, .btn-gold, .no-print, .lesson-resources, .on-image, section[aria-label="Teaching video"] { display: none !important; }
+  .lesson .quiz, .sheet-prompts li, figure { break-inside: avoid; }
+  .lesson .quiz .why { display: none !important; }
+  .sheet-prompts .write { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
