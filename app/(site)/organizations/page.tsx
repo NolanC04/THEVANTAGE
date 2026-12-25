@@ -44,7 +44,7 @@ export default function Organizations() {
       <section id="licensing" aria-labelledby="lic-h" className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px]">
         <div className="grid md:grid-cols-[1.1fr_1fr] gap-12 md:gap-16 items-start">
           <div className="flex flex-col gap-5">
-            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 02 · VANTAGE LICENSING · OPENS AFTER THE PILOT</p>
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 02 · LICENSING PREORDERS · DELIVERY AFTER THE PILOT</p>
             <h2 id="lic-h" className="m-0 font-medium text-[clamp(44px,5.5vw,64px)] leading-[1.02]">Run it under your own roof.</h2>
             <p className="m-0 text-[22px] leading-[1.5]" style={{ color: "#3A3A38" }}>License the program, the software and the method. Your institution keeps its own name: [Your school], an AAPEX Academy.</p>
             <ol className="grid sm:grid-cols-3 m-0 p-0 list-none" style={{ border: "1px solid #001F11" }}>
@@ -72,15 +72,15 @@ export default function Organizations() {
       <section id="contact" aria-labelledby="contact-h" style={{ borderTop: "1px solid #001F11" }}>
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 grid md:grid-cols-[1fr_1.3fr] gap-12 md:gap-16">
           <div className="flex flex-col gap-4">
-            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 03 · THE WAITLIST</p>
-            <h2 id="contact-h" className="m-0 font-medium text-[clamp(36px,4vw,48px)] leading-[1.05]">Join the licensing waitlist.</h2>
-            <p className="m-0 text-[20px] leading-[1.5]" style={{ color: "#3A3A38" }}>Nolan reads every request. You&apos;ll get the pilot report when it publishes, and a time to talk if it fits.</p>
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 03 · PREORDER</p>
+            <h2 id="contact-h" className="m-0 font-medium text-[clamp(36px,4vw,48px)] leading-[1.05]">Preorder a license.</h2>
+            <p className="m-0 text-[20px] leading-[1.5]" style={{ color: "#3A3A38" }}>Nolan reads every request. A preorder holds your place with no charge today. Nothing about any participant is licensed without their written consent.</p>
           </div>
           <ActionForm
             endpoint="/api/organizations/inquiry"
             columns={2}
-            submit="Join the waitlist"
-            success="Received. Nolan reads every request and will reply."
+            submit="Send preorder"
+            success="Preorder received. No charge today; Nolan will reply."
             fields={[
               { name: "name", label: "Your name", autoComplete: "name" },
               { name: "organization", label: "Organization", autoComplete: "organization" },

@@ -56,6 +56,8 @@
   & .seg [aria-selected="true"], & .seg [aria-current="page"] { background: var(--color-card); color: var(--color-primary); box-shadow: 0 1px 0 var(--color-border); }
   & .tile { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; position: relative; text-decoration: none; color: var(--color-on-primary); background: var(--color-primary); }
   & .tile-locked { background: var(--color-segment); color: var(--color-muted); }
+  & .tile-free { border: 3px solid #C8A13A; box-shadow: 0 0 0 1px #F0D688 inset; }
+  & .free-ribbon { position: absolute; bottom: 14px; right: -34px; width: 118px; transform: rotate(-45deg); text-align: center; background: linear-gradient(180deg, #F0D688, #C8A13A); color: #001F11; font-size: 14px; font-weight: 800; letter-spacing: .2em; padding: 3px 0; }
   & .err { color: #8a2d1c; font-size: 14px; }
   & .table { width: 100%; border-collapse: collapse; font-size: 14px; }
   & .table th, & .table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-rule); vertical-align: top; }

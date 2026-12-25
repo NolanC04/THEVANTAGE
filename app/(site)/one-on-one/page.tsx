@@ -1,8 +1,7 @@
-import { Gap } from "@/components/Gap";
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/ActionForm";
 
-export const metadata: Metadata = { title: "Schedule a 1-on-1", description: "Paideia self-authorship, one to one, by application." };
+export const metadata: Metadata = { title: "Schedule a 1-on-1", description: "One week, one hour a day, one to one with Nolan. $3,800, by application." };
 
 const P = "/images/paintings/";
 
@@ -12,10 +11,10 @@ export default function OneOnOne() {
       <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-14 md:pt-[88px] pb-8">
         <div className="grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-16 items-center">
           <div className="flex flex-col gap-7">
-            <p className="mono text-[13px] tracking-[.12em] m-0" style={{ color: "#3A3A38" }}>PAIDEIA · ONE TO ONE · BY APPLICATION</p>
+            <p className="mono text-[13px] tracking-[.12em] m-0" style={{ color: "#3A3A38" }}>ONE WEEK · ONE TO ONE · BY APPLICATION</p>
             <h1 className="m-0 font-medium text-[clamp(48px,6vw,80px)] leading-[.98]">Author the next chapter, with someone across the table.</h1>
             <p className="m-0 text-[22px] leading-[1.45] max-w-[34ch]" style={{ color: "#3A3A38" }}>A life path projection built on your strengths, values and capabilities. Seats are few, so it starts with an application.</p>
-            <div><a className="btn-gold" href="#apply">Apply</a></div>
+            <div><a className="btn-gold" href="#apply">Apply · $3,800 for the week</a></div>
           </div>
           <div className="plate">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -40,9 +39,8 @@ export default function OneOnOne() {
             </li>
           ))}
         </ol>
-        <p className="body mt-12 text-[15px]">
-          Terms <Gap fallback="are shared when your application is accepted.">[NOLAN: price, session count and cadence]</Gap>
-        </p>
+        <p className="title mt-12 mb-0 text-[30px]">One week. One hour a day. $3,800.</p>
+        <p className="body mt-3 text-[15px]">Nothing is charged with your application.</p>
       </section>
 
       <section id="apply" aria-labelledby="apply-h" style={{ background: "var(--color-surface)" }}>

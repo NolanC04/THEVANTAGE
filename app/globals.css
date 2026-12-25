@@ -84,7 +84,9 @@ img { max-width: 100%; }
   color: var(--color-text) !important; text-decoration: none; border: 1.5px solid var(--color-text); background: transparent;
   padding: 12px 22px; min-height: 48px; white-space: nowrap; font: 600 17px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
 }
+@media (max-width: 480px) { .btn-line { white-space: normal; text-align: center; } }
 .btn-line:hover { background: rgba(0,31,17,.08); }
+.btn-line[aria-pressed="true"] { background: var(--color-text); color: var(--color-ground) !important; }
 
 .field label { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); letter-spacing: .1em; text-transform: uppercase; }
 .field input, .field select, .field textarea {
@@ -206,3 +208,4 @@ details summary::-webkit-details-marker { display: none; }
 .sheet .fav-btn { color: var(--color-ink); }
 .fav-btn:disabled { opacity: .5; }
 }
+.btn-gold.privacy-agree { background: #f2eee3; color: #001f11 !important; border-color: #f2eee3; }

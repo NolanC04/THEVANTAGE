@@ -26,7 +26,7 @@ export default async function Begin({ searchParams }: { searchParams: Promise<{ 
       </div>
       <div>
         {sp.error && ERRORS[sp.error] && <p role="alert" className="error mb-8">{ERRORS[sp.error]}</p>}
-        <SignInForm next={next} dev={devAuth()} google={await googleSignInEnabled()} />
+        <SignInForm next={`/welcome?to=${encodeURIComponent(next)}`} dev={devAuth()} google={await googleSignInEnabled()} />
       </div>
     </section>
   );

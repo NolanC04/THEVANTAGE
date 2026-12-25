@@ -12,20 +12,18 @@ import { AlmanacSeals, type SealProgram } from "@/components/almanac/AlmanacSeal
 import { PostButton } from "@/components/PostButton";
 import { salesOpen } from "@/lib/sales";
 import { NotifyForm } from "@/components/NotifyForm";
-import { memberFrameworkEntries } from "@/lib/frameworks/entries";
-import { frameworkById } from "@/lib/frameworks/registry";
 
 export const metadata: Metadata = { title: "Your library", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-const TIER_LABEL = { free: "Begin (free)", library: "The Vantage Library", cohort: "The Vantage Cohort", military: "Military and veteran access" } as const;
+const TIER_LABEL = { free: "Begin (free)", library: "The Vantage Library", cohort: "Launchpad Cohort", military: "Military and veteran access" } as const;
 
 export default async function Account() {
   const member = await currentMember();
   if (!member) redirect("/begin?next=/account");
   const db = store();
   const program = await programBySlug("aapex");
-  const [intake, tracks, sealed, domeRow, purchases, cohort, frameworks] = await Promise.all([
+  const [intake, tracks, sealed, domeRow, purchases, cohort] = await Promise.all([
     db.get("intake", { member_id: member.id }),
     // (feedback rows are read below, beside the sealed entries they follow)
     program ? tracklist(program.id) : Promise.resolve([]),
@@ -34,7 +32,6 @@ export default async function Account() {
     db.get<DomeRow>("dome", { member_id: member.id }),
     purchasesOf(member.id),
     currentCohort(),
-    memberFrameworkEntries(member.id),
   ]);
   // The seal wall: every program in the catalogue (published or in preorder), each with its full module list.
   const [everyProgram, everyModule] = await Promise.all([db.list<Program>("programs", undefined, { column: "word" }), db.list<Module>("modules", undefined, { column: "number" })]);
@@ -62,7 +59,7 @@ export default async function Account() {
     <div className="flex flex-wrap pt-[100px] md:pt-14">
       <aside className="flex-[1_1_220px] md:max-w-[280px] md:border-r border-[var(--color-rule-faint)] px-5 md:px-9 py-6 md:py-10">
         <nav aria-label="Library" className="flex md:flex-col flex-wrap gap-x-6 gap-y-1 text-[15px]">
-          {[["#today", "Today"], ["/programs", "Programs"], ["#almanac", "My Almanac"], ["#dome", "The Dome"], ["/cohort", "Cohorts"], ["#membership", "Membership"]].map(([h, l]) => (
+          {[["#today", "Today"], ["/programs", "Programs"], ["#almanac", "My Almanac"], ["#dome", "The Dome"], ["/launchpad", "Launchpad Cohorts"], ["#membership", "Account"]].map(([h, l]) => (
             <Link key={h} href={h} className="py-2.5 no-underline" style={{ color: "var(--color-muted)" }}>{l}</Link>
           ))}
         </nav>
@@ -90,10 +87,10 @@ export default async function Account() {
               <>
                 <p className="eyebrow">Today</p>
                 <h1 id="today-h" className="title font-light text-[clamp(36px,4vw,56px)] leading-tight mt-5 mb-0 max-w-[20ch]">
-                  {hasPaidAccess(member) || member.verified_military ? "Every open module is sealed." : "Module 01 is yours. The rest opens with the Library."}
+                  {hasPaidAccess(member) || member.verified_military ? "Every open module is sealed." : "Module 01 is yours. The rest opens with a Launchpad Cohort seat."}
                 </h1>
-                <Link href={hasPaidAccess(member) || member.verified_military ? "/programs" : "/join"} className="btn-gold mt-8">
-                  {hasPaidAccess(member) || member.verified_military ? "See all programs" : "Join the library"}
+                <Link href={hasPaidAccess(member) || member.verified_military ? "/programs" : "/launchpad"} className="btn-gold mt-8">
+                  {hasPaidAccess(member) || member.verified_military ? "See all programs" : "Join a Launchpad Cohort"}
                 </Link>
               </>
             )}
@@ -118,25 +115,6 @@ export default async function Account() {
             <p className="m-0 text-[14px]" style={{ color: "var(--color-muted)" }}>{totalSealed} of {totalModules} modules sealed across {sealPrograms.length} programs</p>
           </div>
           <AlmanacSeals programs={sealPrograms} />
-          {frameworks.length > 0 && (
-            <div className="mt-14">
-              <p className="eyebrow">Catalyst studies you&apos;ve worked</p>
-              <ol className="mt-4 p-0 list-none">
-                {frameworks.map((e) => {
-                  const f = frameworkById(e.framework_id);
-                  if (!f) return null;
-                  const href = e.module_number ? `/programs/aapex/${e.module_number}#${f.id}` : `/library/frameworks/${f.id}`;
-                  return (
-                    <li key={e.framework_id} className="rule-top py-6">
-                      <p className="eyebrow text-[11px]">{e.module_number ? `Module ${e.module_number} · ` : ""}saved {new Date(e.saved_at).toLocaleDateString()}</p>
-                      <p className="title text-[22px] mt-3 mb-0"><Link href={href} className="no-underline" style={{ color: "var(--color-text)" }}>{f.title}</Link></p>
-                      {e.summary && <p className="body mt-2 mb-0 text-[15px]">{e.summary}</p>}
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          )}
           <p className="mt-8 text-[13px]" style={{ color: "var(--color-dim)" }}>Your Almanac is private. No one else can read it.</p>
         </section>
 
@@ -151,7 +129,7 @@ export default async function Account() {
         </section>
 
         <section id="membership" aria-labelledby="mem-h" className="px-5 md:px-[72px] pb-20 md:pb-[120px]">
-          <div className="rule-top pt-7"><h2 id="mem-h" className="h2-sm">Membership</h2></div>
+          <div className="rule-top pt-7"><h2 id="mem-h" className="h2-sm">Account</h2></div>
           <dl className="mt-8 grid md:grid-cols-[220px_1fr] gap-x-8 gap-y-4 text-[15px]">
             <dt style={{ color: "var(--color-dim)" }}>Tier</dt>
             <dd className="m-0">{TIER_LABEL[member.tier]}{member.subscription_status && member.tier === "library" ? ` · ${member.subscription_status}` : ""}</dd>
@@ -161,7 +139,6 @@ export default async function Account() {
             </dd>
           </dl>
           <div className="flex flex-wrap gap-6 mt-10">
-            {!hasPaidAccess(member) && (salesOpen("library") ? <PostButton endpoint="/api/checkout" body={{ plan: "library" }} label="Join the library, $29 a month" /> : <NotifyForm offer="library" email={member.email} />)}
             {member.stripe_customer_id && <PostButton endpoint="/api/billing/portal" label="Manage billing" variant="line" />}
           </div>
           {cohort && member.tier !== "cohort" && (
@@ -181,7 +158,7 @@ export default async function Account() {
               <ul className="mt-4 p-0 list-none text-[15px]">
                 {purchases.map((p) => (
                   <li key={p.id} className="rule-top py-3 flex justify-between gap-4">
-                    <span>{p.kind === "library" ? "The Vantage Library" : "The Vantage Cohort"}{p.status === "refunded" ? " · refunded" : ""}</span>
+                    <span>{p.kind === "library" ? "The Vantage Library" : "Launchpad Cohort"}{p.status === "refunded" ? " · refunded" : ""}</span>
                     <span style={{ color: "var(--color-dim)" }}>{p.amount_cents != null ? `$${(p.amount_cents / 100).toFixed(2)}` : ""} · {new Date(p.created_at).toLocaleDateString()}</span>
                   </li>
                 ))}

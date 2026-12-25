@@ -25,7 +25,7 @@ export default async function LibraryItemPage({ params }: { params: Promise<{ sl
       ) : (
         <div className="mt-12 rule-top pt-8">
           <p className="body">{gate.reason === "sign_in" ? "Sign in with your email to read this." : "This piece is part of The Vantage Library."}</p>
-          <Link className="btn-gold mt-6" href={gate.reason === "sign_in" ? `/begin?next=/library/${item.slug}` : "/join"}>
+          <Link className="btn-gold mt-6" href={gate.reason === "sign_in" ? `/begin?next=/library/${item.slug}` : "/launchpad"}>
             {gate.reason === "sign_in" ? "Begin with your email" : "Join the library"}
           </Link>
         </div>

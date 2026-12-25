@@ -2,9 +2,10 @@ import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { programBySlug, tracklist, stationOf } from "@/lib/content";
+import { programBySlug, tracklist, stationOf, publicText } from "@/lib/content";
 import { currentMember } from "@/lib/auth";
 import { store } from "@/lib/store";
+import { UnderDevelopment } from "@/components/UnderDevelopment";
 import { PostButton } from "@/components/PostButton";
 
 export const dynamic = "force-dynamic";
@@ -13,8 +14,7 @@ async function load(slug: string) {
   const p = await programBySlug(slug);
   if (!p) notFound();
   if (p.status === "published") redirect(`/programs/${p.slug}`); // out now: no preorder
-  if (!p.preorder_open) notFound();
-  return p;
+  return { ...p, thesis: publicText(p.thesis, p.slug), tagline: publicText(p.tagline, p.slug) };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -50,6 +50,7 @@ export default async function Preorder({ params, searchParams }: { params: Promi
         </ol>
       </div>
       <div className="md:sticky md:top-[120px]">
+        <div className="mb-6"><UnderDevelopment /></div>
         <p className="eyebrow">{stationOf(p.slug) ? `Station ${String(stationOf(p.slug)).padStart(2, "0")} · ` : ""}{p.family} · Preorder</p>
         <h1 className="display mt-5 leading-none" style={{ fontSize: "clamp(52px,7vw,96px)" }}>{p.word}</h1>
         {p.tagline && <p className="title italic text-[22px] mt-5 mb-0" style={{ color: "var(--color-gold)" }}>{p.tagline}</p>}

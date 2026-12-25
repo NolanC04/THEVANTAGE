@@ -131,9 +131,9 @@ export default async function Modules({ searchParams }: { searchParams: Promise<
             </>
           );
           return open ? (
-            <Link key={m.id} href={`/airman/app/m/${m.number}`} className="tile">{inner}</Link>
+            <Link key={m.id} href={`/airman/app/m/${m.number}`} className="tile tile-free">{inner}<span className="free-ribbon">FREE</span></Link>
           ) : (
-            <div key={m.id} className="tile tile-locked" aria-disabled="true">{inner}</div>
+            <div key={m.id} className="tile tile-locked tile-free" aria-disabled="true">{inner}<span className="free-ribbon">FREE</span></div>
           );
         })}
       </div>

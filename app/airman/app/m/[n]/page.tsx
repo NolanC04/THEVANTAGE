@@ -1,14 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { currentProfile, isAdmin } from "@/lib/airman/auth";
+import { currentProfile } from "@/lib/airman/auth";
 import { moduleRow, canRead, ensureEntry } from "@/lib/airman/data";
 import { store } from "@/lib/airman/store";
 import { buildSlides, visibleSlides } from "@/lib/airman/slides";
 import { code, phaseOf, sessionOf, LEARNER_FIELDS, type ModuleContent } from "@/lib/airman/program";
 import { Player } from "./Player";
-import { FrameworkShelf } from "@/components/frameworks/FrameworkCard";
-import { frameworksForModule } from "@/lib/frameworks/registry";
-import { airmanSaved } from "@/lib/frameworks/entries";
 import { ShiftForm } from "@/components/feedback/ShiftForm";
 import { Booklet } from "@/components/airman/Booklet";
 import { ModuleVideo } from "@/components/ModuleVideo";
@@ -17,8 +14,6 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
   const n = Number((await params).n);
   if (!Number.isInteger(n) || n < 1 || n > 24) notFound();
   const p = (await currentProfile())!;
-  const practiceFw = frameworksForModule(n, isAdmin(p));
-  const savedFw = practiceFw.length ? await airmanSaved(p.id) : {};
   const m = await moduleRow(n);
   if (!m) notFound();
   if (!(await canRead(p, n)))
@@ -52,7 +47,6 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
       content={learner}
       entry={{ bridge: entry.bridge, bridge_at: entry.bridge_at, remix: entry.remix, quick_check: entry.quick_check, gene: entry.gene, sealed_at: entry.sealed_at, shared: entry.shared, dilemmas: (entry.dilemmas ?? []).map(({ i, choice, why }) => ({ i, choice, why })), check_answers: entry.check_answers?.answers ?? null, framework_data: entry.framework_data ?? null }}
       closingLaw={law?.approved ? law.text : null}
-      practice={<FrameworkShelf frameworks={practiceFw} admin={isAdmin(p)} eyebrowClass="k" title="PRACTICE · ON YOUR OWN" saved={savedFw} save={{ endpoint: "/api/airman/frameworks/save", moduleNumber: n }} />}
     />
   );
   const booklet = n !== 1 && learner.booklet ? <Booklet code={code(n)} title={learner.title ?? m.content.title ?? code(n)} booklet={learner.booklet} /> : null;

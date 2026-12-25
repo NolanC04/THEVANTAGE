@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { UnderDevelopment } from "./UnderDevelopment";
 import type { CircuitCard } from "@/lib/content";
 
 /** Each track carries the same four materials (Program Asset Pack, native flow). */
@@ -112,6 +113,7 @@ export function ProgramCircuit({ cards }: { cards: CircuitCard[] }) {
       <div className="sheet mt-14">
       <article className="wrap py-16 md:py-24 grid md:grid-cols-[1fr_1fr] gap-12 md:gap-20" aria-live="polite">
         <div>
+          {card.state !== "out" && <div className="mb-5"><UnderDevelopment /></div>}
           <p className="sheet-label">{card.station ? `Station ${String(card.station).padStart(2, "0")} · ` : ""}{card.family ?? "Flagship"} · {card.state === "out" ? "Out now" : "Preorder"}</p>
           <h2 className="title text-[clamp(48px,6vw,84px)] font-light m-0 mt-4 leading-none">{card.word}</h2>
           {card.tagline && <p className="title italic text-[22px] mt-5 mb-0" style={{ color: "var(--color-ink)" }}>{card.tagline}</p>}
@@ -169,6 +171,7 @@ function Face({ c }: { c: CircuitCard }) {
           <span className="title text-[40px]" style={{ color: "var(--color-gold)" }}>{c.word.slice(0, 1)}</span>
         )}
       </span>
+      {c.state !== "out" && <UnderDevelopment />}
       <span className="circuit-label">
         <span className="grid gap-1.5">
           <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".14em", color: "var(--color-kraft)" }}>{c.station ? `STATION ${String(c.station).padStart(2, "0")}` : "FLAGSHIP"}</span>

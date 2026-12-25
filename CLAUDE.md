@@ -12,7 +12,8 @@ Read `.github/copilot-instructions.md` (project context), `.github/instructions/
 - Loud failure: one silent retry, then a visible error with a Retry button. A failed load never shows as empty data.
 - Nonpartisan. No military branding or rank; no implied DoD/Air Force endorsement.
 - AAPEX is named publicly on Home (keystone advert, approved 8 Dec 2026), Organizations (licensed program), the military/veteran tier, and its own album. Every other published piece is checked by `lib/rules.ts`.
-- No clinical language. Footer keeps the non-clinical disclaimer and the 988 line.
+- No clinical language. Footer carries no disclaimer or 988 line (removed by Nolan, 24 Dec 2026); the military segment keeps the Military Crisis Line on its request screens.
+- "Launchpad Cohorts" is the one name for civilian cohorts (`/launchpad`). No membership offer.
 - The Almanac is private to the member (RLS: owner only, no facilitator/admin policy).
 - Locked prompts live in NolanC04/SIGNETOPS. GENE's prompt is fetched at runtime (`lib/model-door.ts`); never copy prompt text here.
 
@@ -38,7 +39,7 @@ The facilitated, free military segment, merged from the Airman Apex repo on 24 N
 | `lib/publish.ts` | Draft → published, with author of record |
 | `lib/model-door.ts` | The only Claude caller; sealed-lane block; locked prompt fetch |
 | `lib/stripe.ts`, `app/api/stripe/webhook` | Tiers come from Stripe webhooks only |
-| `lib/idme.ts` | ID.me group verification; stores outcome only |
+| `app/api/verify/service` | Government email + last 4 of DoD ID; admin approves in `/admin/members` |
 | `supabase/migrations/` | Schema + RLS |
 
 ## Checks before a PR

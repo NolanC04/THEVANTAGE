@@ -2,16 +2,13 @@ import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { programBySlug, moduleOf } from "@/lib/content";
-import { currentMember, isAdmin } from "@/lib/auth";
+import { currentMember } from "@/lib/auth";
 import { moduleGate } from "@/lib/access";
 import { phaseFor } from "@/lib/seed";
 import { renderMarkdown } from "@/lib/markdown";
 import { store } from "@/lib/store";
 import type { AlmanacEntry } from "@/lib/types";
 import { GeneAsks } from "@/components/GeneAsks";
-import { FrameworkShelf } from "@/components/frameworks/FrameworkCard";
-import { frameworksForModule } from "@/lib/frameworks/registry";
-import { memberSaved } from "@/lib/frameworks/entries";
 import { ShiftForm } from "@/components/feedback/ShiftForm";
 import { ModuleVideo } from "@/components/ModuleVideo";
 
@@ -46,7 +43,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           <>
             <p className="body mt-8">This module is part of The Vantage Library.</p>
             <div className="flex flex-wrap gap-6 mt-8 items-center">
-              <Link className="btn-gold" href="/join">Join the library, $29 a month</Link>
+              <Link className="btn-gold" href="/launchpad">Join a Launchpad Cohort</Link>
               {program.military_free && <Link href="/military">Serving or a veteran? It&apos;s free.</Link>}
             </div>
           </>
@@ -55,9 +52,6 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
     );
   }
 
-  const admin = isAdmin(member);
-  const practice = slug === "aapex" ? frameworksForModule(number, admin) : [];
-  const savedFw = member && practice.length ? await memberSaved(member.id) : {};
   const sealed = await store().get<AlmanacEntry>("almanac_entries", { member_id: member.id, program_slug: slug, module_number: number });
   const [intake, sentFeedback] = sealed
     ? await Promise.all([store().get("intake", { member_id: member.id }), store().get("feedback", { member_id: member.id, program_slug: slug, module_number: number })])
@@ -87,11 +81,6 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           <p><Gap fallback="This lesson arrives in an upcoming release.">[NOLAN: Module {number} lesson arrives as an approved Studiolo release]</Gap></p>
         )}
       </article>
-      {practice.length > 0 && (
-        <section className="wrap max-w-[920px] pb-20" aria-label="Practice">
-          <FrameworkShelf frameworks={practice} admin={admin} eyebrowClass="eyebrow" saved={savedFw} save={member ? { endpoint: "/api/frameworks/save", moduleNumber: number } : undefined} />
-        </section>
-      )}
       <section className="wrap max-w-[920px] pb-[var(--section)]">
         <GeneAsks
           programSlug={slug}

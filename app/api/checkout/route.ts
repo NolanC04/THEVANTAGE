@@ -21,21 +21,6 @@ export async function POST(req: Request) {
     const customer = await customerFor(member);
     const discounts = member.spouse_discount && env.couponSpouse ? [{ coupon: env.couponSpouse }] : undefined;
 
-    if (plan === "library") {
-      if (!env.priceLibrary) throw new ConfigError("STRIPE_PRICE_LIBRARY_MONTHLY");
-      const s = await stripe().checkout.sessions.create({
-        mode: "subscription",
-        customer,
-        line_items: [{ price: env.priceLibrary, quantity: 1 }],
-        discounts,
-        success_url: `${env.siteUrl}/account?joined=library`,
-        cancel_url: `${env.siteUrl}/join`,
-        metadata: { member_id: member.id, kind: "library" },
-        subscription_data: { metadata: { member_id: member.id } },
-      });
-      return ok({ url: s.url });
-    }
-
     if (plan === "cohort" || plan === "cohort_founding") {
       const price = plan === "cohort_founding" ? env.priceCohortFounding : env.priceCohort;
       if (!price) throw new ConfigError(plan === "cohort_founding" ? "STRIPE_PRICE_COHORT_FOUNDING" : "STRIPE_PRICE_COHORT");
@@ -48,7 +33,7 @@ export async function POST(req: Request) {
         line_items: [{ price, quantity: 1 }],
         discounts,
         success_url: `${env.siteUrl}/account?joined=cohort`,
-        cancel_url: `${env.siteUrl}/cohort`,
+        cancel_url: `${env.siteUrl}/launchpad`,
         metadata: { member_id: member.id, kind: "cohort", cohort_id: cohort.id },
         expires_at: Math.floor(Date.now() / 1000) + 30 * 60,
       });

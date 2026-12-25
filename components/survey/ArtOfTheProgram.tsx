@@ -15,10 +15,9 @@ const PACKAGE = [
   ["The Almanac", "Private to you. Your reading opens when you finish the program."],
   ["The Dome", "Your profile: the circumstances you were handed and the vision you chose."],
   ["Before and after", "A baseline when you start and a two-minute check after every module, so you can see what moved."],
-  ["The Catalyst Catalogue", "The frameworks and philosophy behind it all, open as quick standalone studies."],
 ];
 const WAYS = [
-  ["Self-paced", "In the Library, one module or a whole journey.", "/library"],
+  ["Self-paced", "In the Program Library, one module or a whole journey.", "/programs"],
   ["Live", "In a ten-week cohort with a small group.", "/cohort"],
   ["Facilitated", "Licensed for your people, run by your facilitators.", "/organizations"],
 ];
