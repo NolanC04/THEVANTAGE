@@ -14,8 +14,12 @@ export default function Shelf() {
         {WORKS.map((w) => {
           const book = (
             <span className="flex flex-col justify-between" style={{ aspectRatio: "2 / 3", background: "#001F11", color: "#F2EEE3", border: "1px solid #C8A97E" }}>
-              <span className="title text-[30px] leading-tight p-6">{w.title}</span>
+              <span aria-hidden="true" />
               <UnderDevelopment label={w.status} />
+              <span className="flex items-baseline justify-between gap-3 px-6">
+                <span className="title text-[30px] leading-tight">{w.title}</span>
+                {w.price && <span className="title text-[24px]" style={{ color: "#C8A97E" }}>${w.price}</span>}
+              </span>
               <span className="mono text-[12px] p-6">NOLAN LANGFORD</span>
             </span>
           );

@@ -7,7 +7,7 @@ import { calendarEntries, monthsAhead } from "@/lib/cohort-calendar";
 import lineupsJson from "@/content/aapex/lineups.json";
 import bookletsJson from "@/content/aapex/booklets.json";
 
-export const metadata: Metadata = { title: "Launchpad Cohorts", description: "Do the hard work among people. Ten weeks, live, twenty seats." };
+export const metadata: Metadata = { title: "Launchpad Cohorts", description: "Building community from better perspective. Three weeks, live, in a group." };
 export const dynamic = "force-dynamic";
 
 const P = "/images/paintings/";
@@ -24,12 +24,12 @@ export default async function LaunchpadPage() {
     <>
       <section className="relative min-h-[100svh] md:min-h-[860px] flex flex-col overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero-img absolute inset-0 w-full h-full object-cover" src={P + "circle-planting-seedling.jpg"} alt="A circle of people kneeling together around a seedling in the earth" />
+        <img className="hero-img absolute inset-0 w-full h-full object-cover" src={P + "hands-cupped-warm-glow.jpg"} alt="Oil painting of several hands cupped together around a warm light" />
         <div className="scrim" />
         <div className="hero-copy wrap relative mt-auto pb-16 md:pb-28 flex flex-wrap items-end justify-between gap-10">
           <div>
-            <p className="eyebrow">Launchpad Cohorts · Twenty seats</p>
-            <h1 className="display mt-6">Do the hard work among people.</h1>
+            <p className="eyebrow">Launchpad Cohorts · Three weeks · Up to 30 seats</p>
+            <h1 className="display mt-6">Building community from better perspective.</h1>
           </div>
           <div>
             <p className="title text-[48px] font-light m-0">$1,200</p>
@@ -43,12 +43,13 @@ export default async function LaunchpadPage() {
       </section>
 
       <section aria-labelledby="arc" className="wrap section">
-        <h2 id="arc" className="h2">Ten weeks, three movements</h2>
+        <h2 id="arc" className="h2">Three weeks, one lineup</h2>
+        <p className="body mt-6 max-w-[40rem]">Each Launchpad Cohort walks through one of the eight AAPEX lineups, three modules, as a group. AAPEX is the program on the floor now; other programs join as they&apos;re developed.</p>
         <ol className="grid gap-10 mt-16 p-0 list-none" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
           {[
-            ["Weeks 1 – 3", "Hold steady", "Find where you stand, name what pulled you off course, set the standard you'll keep."],
-            ["Weeks 4 – 7", "Act with intent", "Decisions under pressure, difficult conversations, small trials you can win."],
-            ["Weeks 8 – 10", "Build across your life", "A real project shipped, and your Almanac sealed at graduation."],
+            ["Week 1", "First module", "Take stock: the lesson, the scenarios and your first practice, worked through together."],
+            ["Week 2", "Second module", "Put it to use between sessions, then bring back what happened."],
+            ["Week 3", "Third module", "Join the three into one standard you keep, and seal it in your Almanac."],
           ].map(([w, t, d]) => (
             <li key={w} className="rule-top pt-8">
               <p className="eyebrow">{w}</p>
@@ -57,13 +58,19 @@ export default async function LaunchpadPage() {
             </li>
           ))}
         </ol>
+        <div className="rule-top mt-16 pt-8 max-w-[40rem]">
+          <p className="eyebrow">For workplaces and groups</p>
+          <p className="title text-[32px] mt-4 mb-0">Buy a cohort for your people</p>
+          <p className="body mt-3 text-[16px]">A service and a product: we run the three weeks for your group, and each person keeps the program materials and their private Almanac.</p>
+          <Link className="btn-line mt-6" href="/organizations#contact">Ask about a group cohort</Link>
+        </div>
         <p className="mt-16 text-[16px]" style={{ color: "var(--color-muted)" }}>
           Not sure yet? Join a free 30-minute info session, {fmt(cohort?.info_session_on ?? null) ?? <span className="bracket">[next date]</span>}. <a href="#apply">Save a spot</a>
         </p>
       </section>
 
       <section aria-labelledby="lineups" className="wrap section" style={{ paddingTop: 0 }}>
-        <h2 id="lineups" className="h2">Eight lineups, three modules each</h2>
+        <h2 id="lineups" className="h2">Choose from eight lineups</h2>
         <p className="body mt-6 max-w-[36rem]">What a Launchpad Cohort works through together. Have a code from your facilitator? <Link href="/cohort/join">Enter it here</Link>.</p>
         <ol className="list-none p-0 mt-12 grid gap-10" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
           {LINEUPS.map((l) => (
@@ -111,6 +118,7 @@ export default async function LaunchpadPage() {
               { name: "service", label: "Service status", type: "select", options: ["Choose one", "Active duty", "Guard / Reserve", "Civilian"] },
               { name: "where_now", label: "Where you are now", type: "select", options: ["Separating from the military within a year", "Veteran", "Civilian, building something", "Between chapters"] },
               { name: "intends_to_build", label: "What you intend to build", type: "textarea" },
+              { name: "news", label: "Email me the newsletter and updates", type: "select", options: ["No", "Yes"] },
             ]}
           />
         </div>

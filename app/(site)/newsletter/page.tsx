@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 const day = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
-export default async function Newsletter({ searchParams }: { searchParams: Promise<{ confirmed?: string; invalid?: string }> }) {
+export default async function Newsletter({ searchParams }: { searchParams: Promise<{ confirmed?: string; invalid?: string; unsubscribed?: string }> }) {
   const sp = await searchParams;
   const issues = (await publishedLibrary()).filter((i) => i.kind === "newsletter");
   return (
@@ -26,7 +26,8 @@ export default async function Newsletter({ searchParams }: { searchParams: Promi
       <div className="rule-top mt-16 pt-10">
         <h2 className="h2-sm">Get it by email</h2>
         {sp.confirmed && <p role="status" className="title text-[24px] mt-6">Confirmed. You&apos;re on the list.</p>}
-        {sp.invalid && <p role="alert" className="error mt-6">That confirmation link is no longer valid. Sign up again below.</p>}
+        {sp.unsubscribed && <p role="status" className="title text-[24px] mt-6">You&apos;re off the list.</p>}
+        {sp.invalid && <p role="alert" className="error mt-6">That link is no longer valid.</p>}
         <div className="mt-8">
           <ActionForm endpoint="/api/subscribe" submit="Subscribe" success="Check your inbox to confirm." fields={[{ name: "email", label: "Email", type: "email", autoComplete: "email" }]} />
         </div>

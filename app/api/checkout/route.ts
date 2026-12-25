@@ -26,7 +26,7 @@ export async function POST(req: Request) {
       if (!price) throw new ConfigError(plan === "cohort_founding" ? "STRIPE_PRICE_COHORT_FOUNDING" : "STRIPE_PRICE_COHORT");
       const cohort = await currentCohort();
       if (!cohort) return bad("No cohort is open right now.", 409);
-      if ((await seatsTaken(cohort.id)) >= cohort.seats) return bad("All twenty seats are taken. Apply for the next cohort.", 409);
+      if ((await seatsTaken(cohort.id)) >= cohort.seats) return bad("Every seat in this cohort is taken. Apply for the next one.", 409);
       const s = await stripe().checkout.sessions.create({
         mode: "payment",
         customer,

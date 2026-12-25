@@ -2,6 +2,14 @@ import "server-only";
 import { store } from "./store";
 import { PASSPHRASE } from "./cohort-rules";
 
+/** No cohort takes more than this many members. */
+export const COHORT_CAP = 30;
+
+export async function cohortFull(classId: string) {
+  const rows = await store().list<{ role?: string }>("class_members", { class_id: classId });
+  return rows.filter((r) => r.role !== "comparison").length >= COHORT_CAP;
+}
+
 /** A cohort code is the cohort's public label: letters, digits and dashes, 4 to 12 characters. */
 export const COHORT_CODE = PASSPHRASE;
 
@@ -24,6 +32,7 @@ export async function cohortForCode(raw: string | undefined | null): Promise<{ c
 export async function addToCohort(userId: string, classId: string) {
   const db = store();
   if (await db.get("class_members", { class_id: classId, user_id: userId })) return false;
+  if (await cohortFull(classId)) return false;
   try {
     await db.insert("class_members", { class_id: classId, user_id: userId, role: "cohort" });
   } catch (e) {

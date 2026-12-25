@@ -1,3 +1,4 @@
+import { randomBytes } from "crypto";
 import { store } from "@/lib/store";
 import { currentCohort } from "@/lib/content";
 import { sendEmail, emailConfigured } from "@/lib/email";
@@ -24,6 +25,12 @@ export async function POST(req: Request) {
     } catch (e) {
       if (!missingServiceColumn(e)) throw e;
       await store().insert("cohort_applications", { ...row, intends_to_build: `[${SERVICE.find(([k]) => k === service)![1]}] ${intends_to_build}` });
+    }
+    // The newsletter is a separate yes, confirmed from the inbox so no one can sign up someone else.
+    if (b.news === "Yes" && emailConfigured() && !(await store().get("subscribers", { email: row.email }))) {
+      const token = randomBytes(24).toString("base64url");
+      await store().insert("subscribers", { email: row.email, status: "pending", token });
+      await sendEmail(row.email, "Confirm your subscription to The Vantage", `Confirm you want The Vantage newsletter:\n\n${env.siteUrl}/api/subscribe/confirm?token=${token}`).catch(() => {});
     }
     // Routes to Nolan only. No auto-reply or sales sequence to the applicant.
     if (emailConfigured() && env.inquiryTo) await sendEmail(env.inquiryTo, "New cohort application", `A new cohort application is waiting in the admin queue.\n\n${env.siteUrl}/admin`);

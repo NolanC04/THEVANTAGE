@@ -61,7 +61,7 @@ export default async function Home() {
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 md:py-24 flex flex-col gap-10">
           <div className="flex flex-col gap-3 max-w-[860px]">
             <p className={mono} style={{ color: "#C8A97E" }}>SHEET 02 · EDUCATION FOR THE MASSES</p>
-            <h2 id="shift-h" className="m-0 font-medium text-[clamp(38px,4.8vw,58px)] leading-[1.05]">When the facts are free, the education that&apos;s left is how to live.</h2>
+            <h2 id="shift-h" className="m-0 font-medium text-[clamp(38px,4.8vw,58px)] leading-[1.05]">When the facts are free, the information left is how to apply them.</h2>
           </div>
           <ol className="list-none m-0 p-0 grid gap-6 md:grid-cols-3">
             {([
@@ -90,7 +90,7 @@ export default async function Home() {
           {([
             ["Meaning, no capacity", "You know what matters, and you're worn down. You burn out, then drift into distraction.", "We build the capacity to carry it."],
             ["Capacity, no meaning", "You can outwork anyone. You act endlessly, and none of it adds up to a reason.", "We give the work a reason."],
-            ["Neither, yet", "You're capable and you're aimless. No one has shown you where your path could lead.", "We project the pathway."],
+            ["Neither, yet", "You're untrained and aimless. No one has shown you where your path could lead.", "We project the pathway."],
           ] as const).map(([t, d, a]) => (
             <div key={t} className="p-7 flex flex-col gap-3" style={{ border: "1.5px solid #001F11", background: "#FBF8F1" }}>
               <span className="label text-[24px] tracking-[.05em]">{t}</span>
@@ -248,7 +248,7 @@ export default async function Home() {
           <div className="flex flex-col gap-5">
             <p className={mono} style={{ color: "#A8A8A8" }}>FROM THE VANTAGE IMPRINT</p>
             <h2 id="nocturnes-h" className="m-0 font-medium text-[clamp(52px,6vw,72px)] leading-none">The Nocturnes</h2>
-            <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Short stories drawn from dreams. Prose first, with black-and-white plates of the places and artifacts in them.</p>
+            <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Thrillers and mystery embodying the Vantage philosophies through narratives.</p>
             <p className="m-0 mono text-[13px]" style={{ color: "#A8A8A8" }}>VOLUME ONE · NINE STORIES · <Gap className="" fallback="COMING SOON">[NOLAN: release date]</Gap></p>
             <Link href="/nocturnes" className="self-start no-underline label text-[19px] px-[26px] min-h-[48px] inline-flex items-center" style={{ color: "#EDEDED", border: "1.5px solid #EDEDED" }}>See Volume One</Link>
           </div>

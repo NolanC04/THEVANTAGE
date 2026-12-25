@@ -31,6 +31,7 @@ export default function Privacy() {
       </ul>
       <h2 className="h2-sm mt-12">Your choices</h2>
       <ul className="body mt-5 pl-5">
+        <li>{"We email newsletters and updates only if you say yes. Every one has an unsubscribe link."}</li>
         <li>{"We do not sell your information. Nothing about you is licensed to anyone without your written consent."}</li>
         <li>{"To see, correct or delete your information, contact the address below. The military segment also lets you export or delete your Almanac yourself."}</li>
       </ul>

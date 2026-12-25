@@ -55,7 +55,7 @@ function DomeCitadel({ uid }: { uid: string }) {
           <path d="M150 270 V225 A30 30 0 0 1 210 225 V270" className="f-pp s-ln" strokeWidth="2" />
           <g opacity={op(1)}>{[[80, 170], [256, 170], [80, 246], [256, 246]].map(([x, y]) => <rect key={`${x}${y}`} x={x} y={y} width="24" height="24" className="f-g" />)}</g>
           <g opacity={op(2)}><path d="M172 191 L188 191 L185 205 L175 205 Z" className="f-au" /></g>
-          <g opacity={op(3)}><rect x="170" y="52" width="20" height="14" className="f-au" /><path d="M168 52 L192 52 L180 40 Z" className="f-au" /></g>
+          <g opacity={op(3)}><rect x="170" y="156" width="20" height="14" className="f-au" /><path d="M168 156 L192 156 L180 144 Z" className="f-au" /></g>
           <text x="180" y="292" textAnchor="middle" fontSize="11" className="t-mu">CIRCUMSTANCE ABOVE · STRUCTURE BELOW</text>
         </svg>
         <div className="fw-row">

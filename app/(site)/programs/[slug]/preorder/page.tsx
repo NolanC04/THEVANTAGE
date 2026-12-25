@@ -1,4 +1,3 @@
-import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -6,6 +5,7 @@ import { programBySlug, tracklist, stationOf, publicText } from "@/lib/content";
 import { currentMember } from "@/lib/auth";
 import { store } from "@/lib/store";
 import { UnderDevelopment } from "@/components/UnderDevelopment";
+import { programPrice } from "@/lib/prices";
 import { PostButton } from "@/components/PostButton";
 
 export const dynamic = "force-dynamic";
@@ -29,6 +29,7 @@ export default async function Preorder({ params, searchParams }: { params: Promi
   const [tracks, member, { done }] = await Promise.all([tracklist(p.id, true), currentMember(), searchParams]);
   const mine = member ? await store().get<{ status: string }>("preorders", { program_id: p.id, member_id: member.id }) : null;
   const priced = Boolean(p.preorder_price_id);
+  const price = programPrice(p.slug, tracks.length);
 
   return (
     <section className="wrap pt-14 md:pt-20 pb-[var(--section)] grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 md:gap-20 items-start">
@@ -52,14 +53,17 @@ export default async function Preorder({ params, searchParams }: { params: Promi
       <div className="md:sticky md:top-[120px]">
         <div className="mb-6"><UnderDevelopment /></div>
         <p className="eyebrow">{stationOf(p.slug) ? `Station ${String(stationOf(p.slug)).padStart(2, "0")} · ` : ""}{p.family} · Preorder</p>
-        <h1 className="display mt-5 leading-none" style={{ fontSize: "clamp(52px,7vw,96px)" }}>{p.word}</h1>
+        <div className="flex flex-wrap items-baseline justify-between gap-4 mt-5">
+          <h1 className="display m-0 leading-none" style={{ fontSize: "clamp(52px,7vw,96px)" }}>{p.word}</h1>
+          {price && <span className="title text-[40px]">${price}</span>}
+        </div>
         {p.tagline && <p className="title italic text-[22px] mt-5 mb-0" style={{ color: "var(--color-gold)" }}>{p.tagline}</p>}
         {p.thesis && <p className="body mt-6">{/[.!?]$/.test(p.thesis) ? p.thesis : `${p.thesis}.`}</p>}
 
         <div className="sheet mt-10 border border-[var(--color-ink)]">
           <div className="flex flex-wrap items-baseline justify-between gap-4 px-6 md:px-8 py-5 border-b border-[var(--color-ink)]">
             <p className="sheet-label">Order sheet · {p.word}</p>
-            <p className="title text-[28px] m-0"><Gap className="" fallback="Price announced before release">[NOLAN: preorder price]</Gap></p>
+            <p className="title text-[28px] m-0">{price ? `$${price}` : "Price announced before release"}</p>
           </div>
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 m-0 px-6 md:px-8 py-6 text-[15px]">
             <dt className="sheet-label pt-1">Modules</dt><dd className="m-0">{tracks.length}, self-paced</dd>
@@ -77,7 +81,7 @@ export default async function Preorder({ params, searchParams }: { params: Promi
                 {(done || mine) && (
                   <p className="m-0 text-[16px]" role="status">
                     <span className="stamp mr-3" style={{ color: "var(--color-field)" }}>Reserved</span>
-                    Your place in {p.word} is held. {priced ? "Pay now or when it opens." : "No charge today; we'll email you when the price is set."}
+                    Your place in {p.word} is held. {priced ? "Pay now or when it opens." : "No charge today; we'll email you when checkout opens."}
                   </p>
                 )}
                 {priced && <PostButton endpoint="/api/preorder" body={{ slug: p.slug, mode: "pay" }} label="Preorder and pay" variant="ink" />}
