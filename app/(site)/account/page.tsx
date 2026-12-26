@@ -12,6 +12,7 @@ import { DomeCitadel } from "@/components/dome/DomeCitadel";
 import { AlmanacSeals, type SealProgram } from "@/components/almanac/AlmanacSeals";
 import { PostButton } from "@/components/PostButton";
 import { salesOpen } from "@/lib/sales";
+import { COHORT_PRICE, COHORT_FOUNDING_PRICE } from "@/lib/prices";
 import { NotifyForm } from "@/components/NotifyForm";
 
 export const metadata: Metadata = { title: "Your library", robots: { index: false } };
@@ -150,8 +151,8 @@ export default async function Account() {
               <p className="title text-[28px] mt-3 mb-2">Do the hard modules live, with people.</p>
               <p className="text-[14px] mb-6" style={{ color: "var(--color-muted)" }}>{seats} of {cohort.seats} seats open. Accepted applicants reserve here.</p>
               <div className="flex flex-wrap gap-6">
-                {salesOpen("cohort") ? <PostButton endpoint="/api/checkout" body={{ plan: "cohort" }} label="Reserve a seat, $1,200" variant="line" /> : <NotifyForm offer="cohort" email={member.email} />}
-                {salesOpen("cohort_founding") && <PostButton endpoint="/api/checkout" body={{ plan: "cohort_founding" }} label="Founding member, $900" variant="line" />}
+                {salesOpen("cohort") ? <PostButton endpoint="/api/checkout" body={{ plan: "cohort" }} label={`Reserve a seat, $${COHORT_PRICE.toLocaleString("en-US")}`} variant="line" /> : <NotifyForm offer="cohort" email={member.email} />}
+                {salesOpen("cohort_founding") && <PostButton endpoint="/api/checkout" body={{ plan: "cohort_founding" }} label={`Founding member, $${COHORT_FOUNDING_PRICE}`} variant="line" />}
               </div>
             </div>
           )}

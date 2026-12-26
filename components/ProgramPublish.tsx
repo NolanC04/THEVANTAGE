@@ -25,7 +25,7 @@ export function ProgramPublish({ slug, published, priceId = null }: { slug: stri
   const preorderControls = (
     <div className="flex flex-wrap items-end gap-4 w-full">
       <div className="field w-[240px]">
-        <label htmlFor={`price-${slug}`}>Preorder price (Stripe; blank = free)</label>
+        <label htmlFor={`price-${slug}`}>Stripe price override (blank = advertised price)</label>
         <input id={`price-${slug}`} value={price} placeholder="price_…" onChange={(e) => setPrice(e.target.value)} />
       </div>
       <button className="btn-line" disabled={busy} onClick={() => act("preorder_price")}>Save price</button>

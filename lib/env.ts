@@ -12,8 +12,6 @@ export const env = {
   stripeSecret: process.env.STRIPE_SECRET_KEY ?? "",
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET ?? "",
   priceLibrary: process.env.STRIPE_PRICE_LIBRARY_MONTHLY ?? "",
-  priceCohort: process.env.STRIPE_PRICE_COHORT ?? "",
-  priceCohortFounding: process.env.STRIPE_PRICE_COHORT_FOUNDING ?? "",
   couponSpouse: process.env.STRIPE_COUPON_MILITARY_SPOUSE ?? "",
   resendKey: process.env.RESEND_API_KEY ?? "",
   emailFrom: process.env.EMAIL_FROM ?? "",

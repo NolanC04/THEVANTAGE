@@ -6,6 +6,7 @@ import { currentMember } from "@/lib/auth";
 import { store } from "@/lib/store";
 import { UnderDevelopment } from "@/components/UnderDevelopment";
 import { programPrice } from "@/lib/prices";
+import { env } from "@/lib/env";
 import { PostButton } from "@/components/PostButton";
 
 export const dynamic = "force-dynamic";
@@ -22,14 +23,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: `Preorder ${p.word}`, description: p.thesis ?? undefined, openGraph: { images: p.cover_url ? [p.cover_url] : [] } };
 }
 
-/** The program's paywall while it's in preorder. With a Stripe price set it charges; without one it takes a reservation, no charge. */
+/** The program's paywall while it's in preorder. With payments on it charges the advertised price; without them it takes a reservation, no charge. */
 export default async function Preorder({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ done?: string }> }) {
   const { slug } = await params;
   const p = await load(slug);
   const [tracks, member, { done }] = await Promise.all([tracklist(p.id, true), currentMember(), searchParams]);
   const mine = member ? await store().get<{ status: string }>("preorders", { program_id: p.id, member_id: member.id }) : null;
-  const priced = Boolean(p.preorder_price_id);
   const price = programPrice(p.slug, tracks.length);
+  const priced = Boolean(env.stripeSecret && (p.preorder_price_id || price));
 
   return (
     <section className="wrap pt-14 md:pt-20 pb-[var(--section)] grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 md:gap-20 items-start">
@@ -90,7 +91,7 @@ export default async function Preorder({ params, searchParams }: { params: Promi
                 )}
               </>
             )}
-            {!priced && !mine && <p className="m-0 text-[13px]" style={{ color: "var(--color-ink-muted)" }}>Reservations are free and hold your place until the price is set.</p>}
+            {!priced && !mine && <p className="m-0 text-[13px]" style={{ color: "var(--color-ink-muted)" }}>Reservations are free and hold your place until checkout opens.</p>}
           </div>
         </div>
         <Link href="/programs" className="inline-block mt-10 text-[14px]">← All programs</Link>

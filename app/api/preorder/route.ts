@@ -1,7 +1,8 @@
 import { currentMember } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
 import { store } from "@/lib/store";
-import { programBySlug } from "@/lib/content";
+import { programBySlug, tracklist } from "@/lib/content";
+import { programPrice } from "@/lib/prices";
 import { env } from "@/lib/env";
 import { ok, bad, fail, str } from "@/lib/api";
 import type { Member } from "@/lib/types";
@@ -14,8 +15,8 @@ async function customerFor(m: Member) {
 }
 
 /**
- * Preorder a program. mode "reserve" (or no price set): a free reservation that holds a place.
- * mode "pay" with a Stripe price on the album: checkout, recorded by the webhook; a reserved member can pay later the same way.
+ * Preorder a program. mode "reserve" (or payments off): a free reservation that holds a place.
+ * mode "pay": checkout at the advertised price, recorded by the webhook; a reserved member can pay later the same way.
  */
 export async function POST(req: Request) {
   try {
@@ -25,12 +26,16 @@ export async function POST(req: Request) {
     const p = await programBySlug(str(body.slug, 80));
     if (!p || p.status === "published") return bad("This program isn't open for preorder.", 404);
     // "reserve": hold a place now, no charge (always allowed). "pay": Stripe checkout, only once the album has a price.
-    const price = body.mode === "reserve" ? null : p.preorder_price_id;
     const db = store();
     const done = { url: `${env.siteUrl}/programs/${p.slug}/preorder?done=1` };
     const existing = await db.get<{ status: string }>("preorders", { program_id: p.id, member_id: member.id });
     if (existing?.status === "paid") return ok(done);
-    if (!price) {
+    // Charge the advertised price. A Stripe price saved on the album in /admin overrides it.
+    const amount = programPrice(p.slug, (await tracklist(p.id, true)).length);
+    const item = p.preorder_price_id
+      ? { price: p.preorder_price_id, quantity: 1 }
+      : amount ? { price_data: { currency: "usd", unit_amount: amount * 100, product_data: { name: `${p.word} · preorder` } }, quantity: 1 } : null;
+    if (body.mode === "reserve" || !env.stripeSecret || !item) {
       if (existing && existing.status !== "cancelled") return ok(done);
       await db.upsert("preorders", { program_id: p.id, member_id: member.id, status: "reserved" }, "program_id,member_id");
       return ok(done);
@@ -39,7 +44,7 @@ export async function POST(req: Request) {
     const s = await stripe().checkout.sessions.create({
       mode: "payment",
       customer: await customerFor(member),
-      line_items: [{ price, quantity: 1 }],
+      line_items: [item],
       discounts,
       success_url: done.url,
       cancel_url: `${env.siteUrl}/programs/${p.slug}/preorder`,
