@@ -1,6 +1,9 @@
 import { currentMember } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
-import { currentCohort, seatsTaken } from "@/lib/content";
+import { currentCohort, programBySlug, seatsTaken } from "@/lib/content";
+import { accessFor } from "@/lib/entitlements";
+import { hasPaidAccess } from "@/lib/access";
+import { AAPEX_PRICE } from "@/lib/prices";
 import { store } from "@/lib/store";
 import { env, ConfigError } from "@/lib/env";
 import { ok, bad, fail } from "@/lib/api";
@@ -36,6 +39,22 @@ export async function POST(req: Request) {
         cancel_url: `${env.siteUrl}/launchpad`,
         metadata: { member_id: member.id, kind: "cohort", cohort_id: cohort.id },
         expires_at: Math.floor(Date.now() / 1000) + 30 * 60,
+      });
+      return ok({ url: s.url });
+    }
+    if (plan === "aapex") {
+      const program = await programBySlug("aapex");
+      if (!program || program.status !== "published") return bad("AAPEX is not open for purchase.", 409);
+      const { owned } = await accessFor(member, program);
+      if (owned || hasPaidAccess(member)) return bad("You already have AAPEX. Reload the page.", 409);
+      const s = await stripe().checkout.sessions.create({
+        mode: "payment",
+        customer,
+        line_items: [{ price_data: { currency: "usd", unit_amount: AAPEX_PRICE * 100, product_data: { name: "AAPEX · all 24 modules" } }, quantity: 1 }],
+        discounts,
+        success_url: `${env.siteUrl}/programs/aapex?joined=aapex`,
+        cancel_url: `${env.siteUrl}/programs/aapex/2`,
+        metadata: { member_id: member.id, kind: "preorder", program_id: program.id },
       });
       return ok({ url: s.url });
     }

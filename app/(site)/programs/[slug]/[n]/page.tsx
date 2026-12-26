@@ -4,6 +4,10 @@ import { notFound, redirect } from "next/navigation";
 import { programBySlug, moduleOf } from "@/lib/content";
 import { currentMember } from "@/lib/auth";
 import { moduleGate } from "@/lib/access";
+import { accessFor } from "@/lib/entitlements";
+import { applyGuide, guideFor } from "@/lib/module-guide";
+import { BuyAapex } from "@/components/BuyAapex";
+import { PrintButton } from "@/components/PrintButton";
 import { phaseFor } from "@/lib/seed";
 import { renderLesson } from "@/lib/lesson";
 import { store } from "@/lib/store";
@@ -23,7 +27,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
   const member = await currentMember();
   // Programs sit behind sign-in; modules inside them don't ask again.
   if (!member) redirect(`/begin?next=${encodeURIComponent(`/programs/${slug}/${number}`)}`);
-  const gate = moduleGate(member, program, mod);
+  const gate = moduleGate(member, program, mod, await accessFor(member, program));
   if (!gate.open && gate.reason === "draft") notFound();
   const ph = program.slug === "aapex" ? phaseFor(number) : null;
   const eyebrow = `${ph ? `${ph.label} · ` : ""}Module ${String(number).padStart(2, "0")}`;
@@ -40,9 +44,10 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           </>
         ) : (
           <>
-            <p className="body mt-8">This module is part of The Vantage Library.</p>
+            <p className="body mt-8">{slug === "aapex" ? "Module 1 is free. Buy AAPEX to open the other modules." : "This module is part of The Vantage Library."}</p>
             <div className="flex flex-wrap gap-6 mt-8 items-center">
-              <Link className="btn-gold" href="/launchpad">Join a Launchpad Cohort</Link>
+              {slug === "aapex" && <BuyAapex />}
+              <Link className={slug === "aapex" ? "btn-line" : "btn-gold"} href="/launchpad">Join a Launchpad Cohort</Link>
               {program.military_free && <Link href="/military">Serving or a veteran? It&apos;s free.</Link>}
             </div>
           </>
@@ -55,6 +60,10 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
   const [intake, sentFeedback] = sealed
     ? await Promise.all([store().get("intake", { member_id: member.id }), store().get("feedback", { member_id: member.id, program_slug: slug, module_number: number })])
     : [null, null];
+
+  const guide = guideFor(slug, number);
+  const html = mod.body_md ? applyGuide(renderLesson(mod.body_md, `${slug}/${number}`, mod.title), guide) : null;
+  const artwork = [...new Set([...(html ?? "").matchAll(/<img src="(\/images\/paintings\/[^"]+)" alt="([^"]*)"/g)].map((m) => `${m[1]}|${m[2]}`))].map((x) => x.split("|"));
 
   return (
     <>
@@ -74,13 +83,46 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
         <ModuleVideo video={mod.video} poster={mod.cover_url} code={`Module ${String(number).padStart(2, "0")}`} eyebrowClass="eyebrow" />
       </section>
       <article className="wrap max-w-[920px] py-20 prose-v lesson">
-        {mod.body_md ? (
-          <div dangerouslySetInnerHTML={{ __html: renderLesson(mod.body_md, `${slug}/${number}`, mod.title) }} />
+        {html ? (
+          <div dangerouslySetInnerHTML={{ __html: html }} />
         ) : (
           <p><Gap fallback="This lesson arrives in an upcoming release.">[NOLAN: Module {number} lesson arrives as an approved Studiolo release]</Gap></p>
         )}
       </article>
-      <section className="wrap max-w-[920px] pb-[var(--section)]">
+      {guide?.review && (
+        <section className="wrap max-w-[920px] pb-16 prose-v lesson" aria-labelledby="review">
+          <h3 id="review">Review</h3>
+          <p className="slide-tag">Slide {guide.review.slide}</p>
+          <p>Answer out loud or on paper before you move on.</p>
+          <ol>{guide.review.questions.map((q) => <li key={q}>{q}</li>)}</ol>
+        </section>
+      )}
+      {html && (
+        <section className="wrap max-w-[920px] pb-16 lesson-resources" aria-labelledby="resources">
+          <div className="rule-top pt-10">
+            <h2 id="resources" className="title text-[30px] m-0">Take it with you</h2>
+            <ul className="resource-list">
+              <li>
+                <span>This reading, on paper or as a PDF</span>
+                <PrintButton label="Print the reading" />
+              </li>
+              {guide?.fieldWork && (
+                <li>
+                  <span>Worksheet: {guide.fieldWork.title} · Slides {guide.fieldWork.slides}</span>
+                  <Link className="btn-line" href={`/programs/${slug}/${number}/worksheet`}>Open the worksheet</Link>
+                </li>
+              )}
+              {artwork.map(([src, alt]) => (
+                <li key={src}>
+                  <span>{alt.replace("Oil painting: ", "Painting: ")}</span>
+                  <a className="btn-line" href={src} download>Download</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+      <section className="wrap max-w-[920px] pb-[var(--section)] no-print">
         {(
           <div id="feedback" className="sheet mt-16 p-6 md:p-10 border border-[var(--color-ink)]" style={{ ["--fb-on" as string]: "var(--color-paper)", ["--fb-inset" as string]: "var(--color-paper-2)" }}>
             <p className="sheet-label">After this module · Two minutes</p>

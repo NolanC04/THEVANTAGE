@@ -58,3 +58,10 @@ test("gate: module 1 needs only email; paid and verified tiers unlock the rest",
   assert.equal(moduleGate(member({ verified_military: true, verification_type: "veteran" }), program, mod(24)).open, true);
   assert.equal(moduleGate(member({ verified_military: false, verification_type: "military_spouse" }), program, mod(2)).open, false);
 });
+
+test("Admin opens every module, drafts included; a bought program opens without a subscription", () => {
+  assert.equal(moduleGate(member({}), program, mod(24), { admin: true }).open, true);
+  assert.equal(moduleGate(member({}), { status: "draft", military_free: true } as never, mod(2), { admin: true }).open, true);
+  assert.equal(moduleGate(member({}), program, mod(2), { owned: true }).open, true);
+  assert.equal(moduleGate(null, program, mod(2), { admin: true }).open, false);
+});

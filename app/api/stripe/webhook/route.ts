@@ -47,7 +47,11 @@ export async function POST(req: Request) {
       if (ch.payment_intent) {
         const sessions = await stripe().checkout.sessions.list({ payment_intent: String(ch.payment_intent), limit: 1 });
         const sid = sessions.data[0]?.id;
-        if (sid) await db.update("purchases", { stripe_session_id: sid }, { status: "refunded" });
+        if (sid) {
+          await db.update("purchases", { stripe_session_id: sid }, { status: "refunded" });
+          // A program bought on its own closes again when refunded.
+          await db.update("preorders", { stripe_session_id: sid }, { status: "refunded" });
+        }
       }
     }
     return ok({ received: true });
