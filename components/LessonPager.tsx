@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { LessonPage } from "@/lib/lesson-pages";
 
 /** One page of the lesson at a time. Every page stays in the DOM, so answers hold and printing shows all. */
-export function LessonPager({ pages }: { pages: LessonPage[] }) {
+export function LessonPager({ pages, after }: { pages: LessonPage[]; after?: React.ReactNode }) {
   const [page, setPage] = useState(0);
   const top = useRef<HTMLDivElement>(null);
 
@@ -17,7 +17,7 @@ export function LessonPager({ pages }: { pages: LessonPage[] }) {
     return () => window.removeEventListener("hashchange", read);
   }, [pages.length]);
 
-  if (pages.length < 2) return <div dangerouslySetInnerHTML={{ __html: pages[0]?.html ?? "" }} />;
+  if (pages.length < 2) return (<><div dangerouslySetInnerHTML={{ __html: pages[0]?.html ?? "" }} />{after}</>);
 
   const go = (i: number) => {
     setPage(i);
@@ -42,6 +42,8 @@ export function LessonPager({ pages }: { pages: LessonPage[] }) {
         <span>Page {page + 1} of {pages.length}</span>
         {page < pages.length - 1 ? <button type="button" className="btn-gold" onClick={() => go(page + 1)}>Next: {pages[page + 1].title}</button> : <span />}
       </div>
+      {/* The survey opens with the final page. It stays mounted so typed answers hold while paging back. */}
+      <div className={page === pages.length - 1 ? "no-print" : "lesson-page off no-print"}>{after}</div>
     </div>
   );
 }

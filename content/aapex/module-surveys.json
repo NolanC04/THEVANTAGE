@@ -1,0 +1,18 @@
+{
+  "1": {
+    "growth": [
+      { "id": "attention", "q": "What did naming something specific, rather than something general, show you about where your attention has been going?" },
+      { "id": "pattern", "q": "Name a threat or lack your attention went to that you had not named before." },
+      { "id": "commitment", "q": "Which practice will you do, on what day, at what time, and where?" },
+      { "id": "thanks", "q": "Who will you thank this week, and for what exactly?" }
+    ],
+    "faqs": [
+      { "q": "Is this just thinking positive?", "a": "No. Positivity says things are good. Gratitude says what is here and what of it has value, while you look straight at the rest." },
+      { "q": "What if nothing went right?", "a": "Start smaller: one thing your body did without trouble, or one thing you used that someone else built. If things are heavier than a practice can carry, talk to someone, or call or text 988." },
+      { "q": "How often should I do it?", "a": "Regularly, not routinely. In one six-week student study, counting blessings once a week helped and three times a week did not." },
+      { "q": "What if it feels forced?", "a": "You can dislike the format and still say something true. Name one specific thing a specific person did." },
+      { "q": "Do I have to journal or pray?", "a": "No. Pick one to three ways that fit you: a journal, prayer, self-talk, a sent message, a change in your wording or a small gift." },
+      { "q": "How much can this actually change?", "a": "The research shows a real but small effect. It helps most as one practice among several, not as a cure." }
+    ]
+  }
+}

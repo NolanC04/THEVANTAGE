@@ -57,6 +57,7 @@ export interface FeedbackRow {
   worth: number | null;
   change_text: string | null;
   fix_text: string | null;
+  answers?: Record<string, string> | null;
   at: string;
 }
 
@@ -104,6 +105,8 @@ export interface ModuleImpact {
   /** Mean change from each person's own baseline, per item, for people with a baseline. null when n < MIN_GROUP. */
   shift: (number | null)[] | null;
   fixes: string[];
+  /** Written survey answers by question id, shuffled and unattributed. Empty when n < MIN_GROUP. */
+  answers: Record<string, string[]>;
 }
 
 /** Group numbers per module. Below MIN_GROUP responses a module shows only its count. Text is shuffled and unattributed. */
@@ -124,6 +127,7 @@ export function impactByModule(baselines: Map<string, number[]>, rows: (Feedback
         shift: open && withBase.length >= MIN_GROUP
           ? SHIFT_ITEMS.map((_, i) => mean(withBase.map((r) => r.ratings[i] - baselines.get(r.who)![i])))
           : null,
+        answers: open ? Object.fromEntries([...new Set(g.flatMap((r) => Object.keys(r.answers ?? {})))].map((id) => [id, g.map((r) => r.answers?.[id]).filter((t): t is string => Boolean(t)).sort(() => Math.random() - 0.5)])) : {},
         fixes: open ? g.map((r) => r.fix_text).filter((t): t is string => Boolean(t)).sort(() => Math.random() - 0.5) : [],
       };
     })

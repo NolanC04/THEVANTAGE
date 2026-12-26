@@ -13,7 +13,8 @@ import { PrintButton } from "@/components/PrintButton";
 import { phaseFor } from "@/lib/seed";
 import { renderLesson } from "@/lib/lesson";
 import { store } from "@/lib/store";
-import type { AlmanacEntry } from "@/lib/types";
+import type { Intake } from "@/lib/feedback";
+import { surveyFor } from "@/lib/module-survey";
 import { ShiftForm } from "@/components/feedback/ShiftForm";
 import { ModuleVideo } from "@/components/ModuleVideo";
 
@@ -58,14 +59,41 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
     );
   }
 
-  const sealed = await store().get<AlmanacEntry>("almanac_entries", { member_id: member.id, program_slug: slug, module_number: number });
-  const [intake, sentFeedback] = sealed
-    ? await Promise.all([store().get("intake", { member_id: member.id }), store().get("feedback", { member_id: member.id, program_slug: slug, module_number: number })])
-    : [null, null];
+  const [intake, sentFeedback] = await Promise.all([
+    store().get<Intake>("intake", { member_id: member.id }),
+    store().get("feedback", { member_id: member.id, program_slug: slug, module_number: number }),
+  ]);
+  const survey = surveyFor(slug, number, intake);
 
   const guide = guideFor(slug, number);
   const html = mod.body_md ? applyGuide(renderLesson(mod.body_md, `${slug}/${number}`, mod.title), guide) : null;
   const artwork = [...new Set([...(html ?? "").matchAll(/<img src="(\/images\/paintings\/[^"]+)" alt="([^"]*)"/g)].map((m) => `${m[1]}|${m[2]}`))].map((x) => x.split("|"));
+
+  const surveySheet = (
+          <div id="feedback" className="sheet mt-16 p-6 md:p-10 border border-[var(--color-ink)]" style={{ ["--fb-on" as string]: "var(--color-paper)", ["--fb-inset" as string]: "var(--color-paper-2)" }}>
+            <p className="sheet-label">After this module · Two minutes</p>
+            <h2 className="title text-[30px] mt-3 mb-0">How did it land?</h2>
+            {sentFeedback ? (
+              <p className="mt-4 mb-0">Sent. Thank you; it shapes the next version of this module.</p>
+            ) : (
+              <>
+                <p className="mt-3 mb-6 text-[15px]" style={{ color: "var(--color-ink-muted)" }}>
+                  The same five statements as your baseline, so the shift shows. Then a few optional questions about your growth, read only in groups of five or more, never with your name.{" "}
+                  {!intake && <>You haven&apos;t set a baseline yet: <Link href={`/onboarding?next=/programs/${slug}/${number}`}>start here</Link> first, or answer now and set it after.</>}
+                </p>
+                <ShiftForm endpoint="/api/feedback" mode="after" questions={survey.questions} extra={{ program: slug, module: number }} done="Sent. Thank you; it shapes the next version of this module." />
+              </>
+            )}
+            {survey.faqs.length > 0 && (
+              <div className="mt-10">
+                <h3 className="title text-[24px] m-0">Common questions</h3>
+                {survey.faqs.map((f) => (
+                  <details key={f.q} className="answer"><summary>{f.q}</summary><p>{f.a}</p></details>
+                ))}
+              </div>
+            )}
+          </div>
+  );
 
   return (
     <>
@@ -86,7 +114,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
       </section>
       <article className="wrap max-w-[920px] py-20 prose-v lesson">
         {html ? (
-          <LessonPager pages={lessonPages(html)} />
+          <LessonPager pages={lessonPages(html)} after={surveySheet} />
         ) : (
           <p><Gap fallback="This lesson arrives in an upcoming release.">[NOLAN: Module {number} lesson arrives as an approved Studiolo release]</Gap></p>
         )}
@@ -125,23 +153,6 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
         </section>
       )}
       <section className="wrap max-w-[920px] pb-[var(--section)] no-print">
-        {(
-          <div id="feedback" className="sheet mt-16 p-6 md:p-10 border border-[var(--color-ink)]" style={{ ["--fb-on" as string]: "var(--color-paper)", ["--fb-inset" as string]: "var(--color-paper-2)" }}>
-            <p className="sheet-label">After this module · Two minutes</p>
-            <h2 className="title text-[30px] mt-3 mb-0">How did it land?</h2>
-            {sentFeedback ? (
-              <p className="mt-4 mb-0">Sent. Thank you; it shapes the next version of this module.</p>
-            ) : (
-              <>
-                <p className="mt-3 mb-6 text-[15px]" style={{ color: "var(--color-ink-muted)" }}>
-                  The same five statements as your baseline, so the shift shows.{" "}
-                  {!intake && <>You haven&apos;t set a baseline yet: <Link href={`/onboarding?next=/programs/${slug}/${number}`}>start here</Link> first, or answer now and set it after.</>}
-                </p>
-                <ShiftForm endpoint="/api/feedback" mode="after" extra={{ program: slug, module: number }} done="Sent. Thank you; it shapes the next version of this module." />
-              </>
-            )}
-          </div>
-        )}
         <div className="rule-top mt-20 pt-8 flex justify-between text-[15px]">
           {number > 1 ? <Link href={`/programs/${slug}/${number - 1}`}>← Module {number - 1}</Link> : <span />}
           <Link href={`/programs/${slug}`}>All modules</Link>
