@@ -12,6 +12,15 @@ const SHOWN_TRACKS = 8;
 const hrefFor = (c: CircuitCard) => (c.state === "out" ? `/programs/${c.slug}` : `/programs/${c.slug}/preorder`);
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
 
+/** AAPEX's first five outcomes in plain speech, in module order (the stored aims read as lesson-plan objectives). */
+const AAPEX_PLAIN = [
+  "Notice what's working in your life, not just what's wrong.",
+  "Make decisions from your own values, not pressure, rank or habit.",
+  "Know your real strengths and use them on purpose.",
+  "Catch your automatic negative read of a setback and rebuild it so you can still move.",
+  "Spot the distortions in your own thinking before they run what you feel and do.",
+];
+
 /**
  * The program circuit: narrative-journey covers on a revolving ring. Scroll, swipe, the arrows or the arrow keys turn it;
  * the card in front is selected and its title, description, outcomes and lineup show below.
@@ -119,6 +128,7 @@ export function ProgramCircuit({ cards }: { cards: CircuitCard[] }) {
             <h2 className="title text-[clamp(48px,6vw,84px)] font-light m-0 leading-none">{card.word}</h2>
             {card.price && <span className="title text-[36px]">${card.price}</span>}
           </div>
+          {card.slug === "aapex" && <p className="title text-[24px] mt-5 mb-0">Start here. Every other program is built on it.</p>}
           {card.tagline && <p className="title italic text-[22px] mt-5 mb-0" style={{ color: "var(--color-ink)" }}>{card.tagline}</p>}
           {card.thesis && <p className="body mt-6 mb-0">{/[.!?]$/.test(card.thesis) ? card.thesis : `${card.thesis}.`}</p>}
           {card.pain_line && <p className="body mt-4 mb-0 text-[16px]" >For you if: {card.pain_line}</p>}
@@ -127,7 +137,7 @@ export function ProgramCircuit({ cards }: { cards: CircuitCard[] }) {
             <>
               <h3 className="sheet-label mt-12 mb-0">What you&apos;ll be able to do</h3>
               <ul className="mt-4 p-0 list-none grid gap-3">
-                {outcomes.slice(0, SHOWN_OUTCOMES).map((o, i) => (
+                {(card.slug === "aapex" ? AAPEX_PLAIN : outcomes).slice(0, SHOWN_OUTCOMES).map((o, i) => (
                   <li key={`${card.slug}-${i}`} className="body text-[16px] pl-5 relative m-0"><span className="absolute left-0" style={{ color: "var(--color-ink)" }}>·</span>{o}</li>
                 ))}
               </ul>

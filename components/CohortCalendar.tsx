@@ -22,7 +22,7 @@ export function CohortCalendar({ months, entries, tone = "paper" }: { months: st
               {here.map((e) => (
                 <Link key={e.label + e.month} href={e.href} className="no-underline flex flex-col px-2 py-1.5 text-[14px] leading-[1.25]" style={e.track === "military" ? { background: "#0B2E1F", color: "#F2EEE3" } : { background: "#6B1E2A", color: "#F2EEE3" }}>
                   <span>{e.label}</span>
-                  <span className="mono text-[11px] tracking-[.08em]" style={{ color: "#C8A97E" }}>{e.track === "military" ? `${e.date ? `${day(e.date).toUpperCase()} · ` : ""}FREE` : e.date ? `STARTS ${day(e.date).toUpperCase()}` : "CIVILIAN"}</span>
+                  <span className="mono text-[11px] tracking-[.08em]" style={{ color: "#C8A97E" }}>{e.track === "military" ? `${e.date ? `${day(e.date).toUpperCase()} · ` : ""}MILITARY ONLY · FREE` : e.date ? `CIVILIAN · STARTS ${day(e.date).toUpperCase()}` : "CIVILIAN"}</span>
                 </Link>
               ))}
             </div>
@@ -30,7 +30,7 @@ export function CohortCalendar({ months, entries, tone = "paper" }: { months: st
         })}
       </div>
       <figcaption className="flex flex-wrap gap-x-5 gap-y-1.5 items-center mono text-[12px] tracking-[.08em]">
-        <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="inline-block w-3 h-3" style={{ background: "#0B2E1F" }} />MILITARY AND VETERANS · FREE</span>
+        <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="inline-block w-3 h-3" style={{ background: "#0B2E1F" }} />MILITARY AND VETERANS ONLY · FREE</span>
         <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="inline-block w-3 h-3" style={{ background: "#6B1E2A" }} />CIVILIAN COHORT</span>
         {!civilian && <span><Gap className="bracket" fallback={<>CIVILIAN DATES ANNOUNCED SOON · <Link href="/cohort#apply">APPLY TO HEAR FIRST</Link></>}>[NOLAN: add civilian cohort dates on /admin]</Gap></span>}
       </figcaption>

@@ -92,7 +92,7 @@ export default async function LaunchpadPage() {
         <div className="grid md:grid-cols-[1fr_2.2fr] gap-10 md:gap-16 items-start">
           <div className="flex flex-col gap-5">
             <h2 id="when-h" className="h2-sm m-0">When you can join</h2>
-            <p className="body m-0">Every Launchpad Cohort start for the next twelve months. Pick the month that fits, then apply below.</p>
+            <p className="body m-0">Launchpad Cohort starts for the next twelve months, marked military or civilian. Military dates are for service members and veterans only.</p>
             <div className="p-6 flex flex-col gap-2.5" style={{ background: "#0B2E1F", color: "#F2EEE3" }}>
               <span className="label text-[22px] tracking-[.05em]">Military and veterans: free</span>
               <span className="text-[17px] leading-[1.5]" style={{ color: "#D9D3C2" }}>Serving, Guard and Reserve, and veterans join their own facilitated Launchpad Cohorts at no cost.</span>

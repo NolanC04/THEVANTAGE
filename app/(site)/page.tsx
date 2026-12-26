@@ -148,7 +148,7 @@ export default async function Home() {
               </div>
               <div className="p-5 flex flex-col gap-1.5">
                 <span className="label text-[20px]">Everyone else</span>
-                <Gap className="text-[30px] leading-[1.1] bracket" fallback={<span className="text-[24px] leading-[1.1]">Price announced at launch</span>}>[NOLAN: price]</Gap>
+                <span className="text-[30px] leading-[1.1]">{usd((await prices()).aapex)}</span>
                 <span className="mono text-[12px]" style={{ color: "#3A3A38" }}>SAME PROGRAM, SAME RECORD</span>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default async function Home() {
           <div className="flex flex-col gap-2.5 max-w-[760px]">
             <p className={mono}>SHEET 07 · LAUNCHPAD COHORTS · MILITARY AND CIVILIAN</p>
             <h2 id="cohort-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Join a Launchpad Cohort.</h2>
-            <p className="m-0 text-[21px] leading-[1.5]">Lifelong education works better among people. Here&apos;s the year at a glance. Military and veteran Launchpad Cohorts are free.</p>
+            <p className="m-0 text-[21px] leading-[1.5]">Lifelong education works better among people. Here&apos;s the year at a glance, marked military or civilian. Military dates are for service members and veterans only, and they&apos;re free.</p>
           </div>
           <CohortCalendar months={monthsAhead()} entries={entries} tone="tan" />
           <div className="grid md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr] gap-6 items-stretch">
