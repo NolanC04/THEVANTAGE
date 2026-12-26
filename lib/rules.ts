@@ -1,6 +1,6 @@
 // Public rules, re-run on every publish. Pure functions so they are testable.
 export interface Finding {
-  rule: "aapex_name" | "military_branding" | "clinical_language" | "partisan_language" | "author_of_record" | "placeholder";
+  rule: "aapex_name" | "military_branding" | "clinical_language" | "partisan_language" | "author_of_record" | "placeholder" | "shorter_than_lesson";
   field: string;
   match: string;
   message: string;

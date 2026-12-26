@@ -35,11 +35,14 @@ export default async function Admin() {
           return (
             <li key={pr.id} className="rule-top py-6 grid gap-4">
               <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <p className="title text-[26px] m-0">{pr.word} <span className="text-[14px]" style={{ color: "var(--color-dim)" }}>{pr.family ?? "Flagship"}</span></p>
+                <p className="title text-[26px] m-0"><Link href={`/programs/${pr.slug}`}>{pr.word}</Link> <span className="text-[14px]" style={{ color: "var(--color-dim)" }}>{pr.family ?? "Flagship"}</span></p>
                 <span className="text-[13px]" style={{ color: pr.status === "published" ? "var(--color-gold)" : "var(--color-dim)" }}>
                   Narrative journey {pr.status} · {live}/{tracks.length} modules live · {pending} lesson draft{pending === 1 ? "" : "s"} waiting
                 </span>
               </div>
+              <p className="m-0 flex flex-wrap gap-x-4 gap-y-2 text-[14px]">
+                {[...tracks].sort((a, b) => a.number - b.number).map((mo) => <Link key={mo.id} href={`/programs/${pr.slug}/${mo.number}`}>{String(mo.number).padStart(2, "0")} {mo.title}</Link>)}
+              </p>
               {pr.slug !== "aapex" && <ProgramPublish slug={pr.slug} published={pr.status === "published"} priceId={pr.preorder_price_id ?? null} />}
             </li>
           );

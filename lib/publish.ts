@@ -20,7 +20,18 @@ export async function previewChecks(draft: ImportDraft): Promise<{ findings: Fin
   // AAPEX may be named inside its own album (approved canvas). Elsewhere it is flagged.
   const aapexAllowed = t.table === "modules" && p.piece.program?.toUpperCase() === "AAPEX";
   const findings = checkPublic({ title: p.piece.title, one_line: p.piece.one_line, gene_question: p.piece.gene_question, body_md: p.body_md }, { aapexAllowed, authorOfRecord: p.author_of_record });
+  if (t.table === "modules" && p.piece.program) {
+    const db = store();
+    const program = await db.get<Program>("programs", { word: p.piece.program.toUpperCase() });
+    const existing = program ? await db.get<Module>("modules", { program_id: program.id, number: p.piece.module_number! }) : null;
+    if (isMuchShorter(p.body_md, existing?.body_md)) findings.push({ rule: "shorter_than_lesson", field: "body_md", match: "", message: "This draft is less than half the length of the lesson already stored. Publishing it would replace the full lesson." });
+  }
   return { findings, target: t.table === "modules" ? `Module ${p.piece.module_number} of ${p.piece.program}` : `Library · ${t.kind}` };
+}
+
+/** True when a draft would replace a lesson more than twice its length, such as an early outline over a finished lesson. */
+export function isMuchShorter(draft: string | null | undefined, lesson: string | null | undefined) {
+  return !!lesson && (draft ?? "").length < lesson.length / 2;
 }
 
 /** Publish requires the admin, a confirmation, a named author of record, and zero findings. */
