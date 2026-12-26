@@ -15,6 +15,10 @@
 .vshelf .faces{display:flex;justify-content:center;gap:6px}
 .vshelf .faces button{min-height:44px;padding:0 18px;border:1px solid #b3a48a;border-radius:30px;background:none;color:inherit;font:14px Georgia,serif;cursor:pointer}
 .vshelf .tail{margin-top:30px}
+.vshelf .ordered{padding:16px 4%;background:#122d27;color:#f6ecd2}
+.vshelf .set{padding:22px 4%;border-bottom:1px solid #bfa978}
+.vshelf .set p{margin:0 0 10px}
+.vshelf .words button{margin-top:4px}
 
 .vshelf .book3d{--w:min(62vw,270px);--h:calc(var(--w)*1.5);--d:calc(var(--h)*var(--depth));width:var(--w);height:var(--h);margin:30px auto;perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .vshelf .book3d:active{cursor:grabbing}

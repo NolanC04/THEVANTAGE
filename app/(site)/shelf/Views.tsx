@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Book3D } from "./Book3D";
 import { COPY, TITLES } from "./copy";
-import { NOCTURNES, WORKS } from "./works";
+import { PostButton } from "@/components/PostButton";
+import { BOOK_PRICE, SET_PRICE, WORKS } from "./works";
 import "./shelf.css";
 
-const PAGES = [["/shelf", "Together"], ["/shelf/books", "The books"], ["/shelf/nocturnes", "Nocturnes"]] as const;
+const PAGES = [["/shelf", "Together"], ["/shelf/books", "The Narrative Vantage"], ["/shelf/nocturnes", "Nocturnes"]] as const;
 const FACES = [["Front", 0], ["Spine", 90], ["Back", 180]] as const;
 
 function Masthead({ here }: { here: string }) {
@@ -24,10 +25,16 @@ function Masthead({ here }: { here: string }) {
   );
 }
 
+/** Shown when Stripe sends the buyer back after paying. */
+function Ordered() {
+  const [done, setDone] = useState(false);
+  useEffect(() => setDone(new URLSearchParams(window.location.search).has("ordered")), []);
+  return done ? <p role="status" className="ordered">Your preorder is in. It ships when released.</p> : null;
+}
+
 function Single({ n }: { n: number }) {
   const [angle, setAngle] = useState(28);
   const [head, ...body] = COPY[n];
-  const work = n < 4 ? WORKS[n] : null;
   return (
     <article>
       <div>
@@ -43,7 +50,8 @@ function Single({ n }: { n: number }) {
         <h2>{TITLES[n]}</h2>
         <h3>{head}</h3>
         {body.map((t) => <p key={t}>{t}</p>)}
-        {work && <p className="status">{work.status}{work.price ? ` · $${work.price}` : ""}</p>}
+        <p className="status">{WORKS[n]} · ${BOOK_PRICE}</p>
+        <PostButton endpoint="/api/books" body={{ item: n }} label={`Preorder, $${BOOK_PRICE}`} variant="ink" />
       </div>
     </article>
   );
@@ -54,14 +62,14 @@ export function OnePager({ set }: { set: "books" | "nocturnes" }) {
   return (
     <div className={`vshelf ${set}`}>
       <Masthead here={`/shelf/${set}`} />
+      <Ordered />
+      <div className="set">
+        <p className="status">All four volumes · ${SET_PRICE}</p>
+        <PostButton endpoint="/api/books" body={{ item: set === "books" ? "narrative" : "nocturnes" }} label={`Preorder the set, $${SET_PRICE}`} variant="ink" />
+      </div>
       <p className="hint">Drag a book to turn it.</p>
       {[0, 1, 2, 3].map((i) => <Single key={i} n={first + i} />)}
-      {set === "nocturnes" && (
-        <p className="tail">
-          <span className="status">{NOCTURNES.status} · ${NOCTURNES.price}</span><br />
-          <Link href={NOCTURNES.href}>Nocturnes formats →</Link>
-        </p>
-      )}
+      {set === "nocturnes" && <p className="tail"><Link href="/nocturnes">Nocturnes formats →</Link></p>}
     </div>
   );
 }

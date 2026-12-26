@@ -34,13 +34,13 @@ export default function Nocturnes() {
             <p className="mono text-[13px] tracking-[.12em] m-0" style={{ color: "#A8A8A8" }}>NOCTURNES · VOLUME ONE</p>
             <div className="flex items-baseline justify-between gap-4 flex-wrap">
               <h1 className="m-0 font-medium text-[clamp(48px,6vw,72px)] leading-none">Nocturnes.</h1>
-              <span className="title text-[36px]">$22</span>
+              <span className="title text-[36px]">$28</span>
             </div>
             <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Thrillers and mystery embodying the Vantage philosophies through narratives.</p>
           </div>
           <Formats />
           <div className="flex flex-col gap-3">
-            <p className="m-0 text-[18px]" style={{ color: "#CFCFCF" }}>Ordering opens at release. Leave your email and we&apos;ll tell you the day it does.</p>
+            <p className="m-0 text-[18px]" style={{ color: "#CFCFCF" }}><a href="/shelf/nocturnes" style={{ color: "#EDEDED" }}>Preorder on the Shelf</a>, or leave your email and we&apos;ll tell you the day it&apos;s out.</p>
             <ActionForm endpoint="/api/subscribe" submit="Tell me when it's out" success="Check your inbox to confirm." fields={[{ name: "email", label: "Email", type: "email", autoComplete: "email" }]} />
           </div>
           <div className="flex gap-3.5 items-start pt-6" style={{ borderTop: "1px solid #3A3A3A" }}>
