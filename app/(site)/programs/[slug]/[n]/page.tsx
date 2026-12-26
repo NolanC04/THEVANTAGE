@@ -1,3 +1,5 @@
+import { LessonPager } from "@/components/LessonPager";
+import { lessonPages } from "@/lib/lesson-pages";
 import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -84,7 +86,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
       </section>
       <article className="wrap max-w-[920px] py-20 prose-v lesson">
         {html ? (
-          <div dangerouslySetInnerHTML={{ __html: html }} />
+          <LessonPager pages={lessonPages(html)} />
         ) : (
           <p><Gap fallback="This lesson arrives in an upcoming release.">[NOLAN: Module {number} lesson arrives as an approved Studiolo release]</Gap></p>
         )}
