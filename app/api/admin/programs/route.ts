@@ -28,12 +28,6 @@ export async function POST(req: Request) {
       await db.update("programs", { id: program.id }, { preorder_open: false });
       return ok();
     }
-    if (b.action === "preorder_price") {
-      const price = str(b.price_id, 120).trim();
-      if (price && !/^price_[A-Za-z0-9]+$/.test(price)) return bad("A Stripe price id starts with price_.");
-      await db.update("programs", { id: program.id }, { preorder_price_id: price || null });
-      return ok();
-    }
     if (b.action === "preorder_open") {
       // Opening for preorder shows the album card publicly, so the album's own fields pass the same rules as a publish.
       const findings = checkPublic(

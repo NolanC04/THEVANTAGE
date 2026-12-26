@@ -1,11 +1,16 @@
+import { prices } from "@/lib/price-book";
+import { usd } from "@/lib/prices";
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/ActionForm";
 
-export const metadata: Metadata = { title: "Schedule a 1-on-1", description: "One week, one hour a day, one to one with Nolan. $3,800, by application." };
+export const metadata: Metadata = { title: "Schedule a 1-on-1", description: "One week, one hour a day, one to one with Nolan. By application." };
 
 const P = "/images/paintings/";
 
-export default function OneOnOne() {
+export const dynamic = "force-dynamic";
+
+export default async function OneOnOne() {
+  const price = usd((await prices()).one_on_one);
   return (
     <>
       <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-14 md:pt-[88px] pb-8">
@@ -14,7 +19,7 @@ export default function OneOnOne() {
             <p className="mono text-[13px] tracking-[.12em] m-0" style={{ color: "#3A3A38" }}>ONE WEEK · ONE TO ONE · BY APPLICATION</p>
             <h1 className="m-0 font-medium text-[clamp(48px,6vw,80px)] leading-[.98]">Author the next chapter, with someone across the table.</h1>
             <p className="m-0 text-[22px] leading-[1.45] max-w-[34ch]" style={{ color: "#3A3A38" }}>A life path projection built on your strengths, values and capabilities. Seats are few, so it starts with an application.</p>
-            <div><a className="btn-gold" href="#apply">Apply · $3,800 for the week</a></div>
+            <div><a className="btn-gold" href="#apply">Apply · {price} for the week</a></div>
           </div>
           <div className="plate">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -39,7 +44,7 @@ export default function OneOnOne() {
             </li>
           ))}
         </ol>
-        <p className="title mt-12 mb-0 text-[30px]">One week. One hour a day. $3,800.</p>
+        <p className="title mt-12 mb-0 text-[30px]">One week. One hour a day. {price}.</p>
         <p className="body mt-3 text-[15px]">Nothing is charged with your application.</p>
       </section>
 

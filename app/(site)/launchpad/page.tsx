@@ -1,3 +1,5 @@
+import { prices } from "@/lib/price-book";
+import { usd } from "@/lib/prices";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { currentCohort, seatsTaken } from "@/lib/content";
@@ -32,9 +34,9 @@ export default async function LaunchpadPage() {
             <h1 className="display mt-6">Building community from better perspective.</h1>
           </div>
           <div>
-            <p className="title text-[48px] font-light m-0">$1,200</p>
+            <p className="title text-[48px] font-light m-0">{usd((await prices()).cohort)}</p>
             <p className="mt-2 text-[15px]" style={{ color: "var(--color-muted)" }}>
-              Founding members $900 · Starts {fmt(cohort?.starts_on ?? null) ?? <span className="bracket">[date]</span>}
+              Founding members {usd((await prices()).cohort_founding)} · Starts {fmt(cohort?.starts_on ?? null) ?? <span className="bracket">[date]</span>}
             </p>
             {cohort && <p className="mt-1 text-[14px]" style={{ color: "var(--color-dim)" }}>{left} of {cohort.seats} seats open</p>}
             <a className="btn-gold mt-6" href="#apply">Apply for a seat</a>

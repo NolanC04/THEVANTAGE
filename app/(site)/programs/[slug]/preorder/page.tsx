@@ -6,6 +6,7 @@ import { currentMember } from "@/lib/auth";
 import { store } from "@/lib/store";
 import { UnderDevelopment } from "@/components/UnderDevelopment";
 import { programPrice } from "@/lib/prices";
+import { prices } from "@/lib/price-book";
 import { env } from "@/lib/env";
 import { PostButton } from "@/components/PostButton";
 
@@ -29,8 +30,8 @@ export default async function Preorder({ params, searchParams }: { params: Promi
   const p = await load(slug);
   const [tracks, member, { done }] = await Promise.all([tracklist(p.id, true), currentMember(), searchParams]);
   const mine = member ? await store().get<{ status: string }>("preorders", { program_id: p.id, member_id: member.id }) : null;
-  const price = programPrice(p.slug, tracks.length);
-  const priced = Boolean(env.stripeSecret && (p.preorder_price_id || price));
+  const price = programPrice(await prices(), p.slug, tracks.length);
+  const priced = Boolean(env.stripeSecret && price);
 
   return (
     <section className="wrap pt-14 md:pt-20 pb-[var(--section)] grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 md:gap-20 items-start">

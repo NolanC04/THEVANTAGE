@@ -3,6 +3,7 @@ import { stripe } from "@/lib/stripe";
 import { store } from "@/lib/store";
 import { programBySlug, tracklist } from "@/lib/content";
 import { programPrice } from "@/lib/prices";
+import { prices } from "@/lib/price-book";
 import { env } from "@/lib/env";
 import { ok, bad, fail, str } from "@/lib/api";
 import type { Member } from "@/lib/types";
@@ -30,11 +31,9 @@ export async function POST(req: Request) {
     const done = { url: `${env.siteUrl}/programs/${p.slug}/preorder?done=1` };
     const existing = await db.get<{ status: string }>("preorders", { program_id: p.id, member_id: member.id });
     if (existing?.status === "paid") return ok(done);
-    // Charge the advertised price. A Stripe price saved on the album in /admin overrides it.
-    const amount = programPrice(p.slug, (await tracklist(p.id, true)).length);
-    const item = p.preorder_price_id
-      ? { price: p.preorder_price_id, quantity: 1 }
-      : amount ? { price_data: { currency: "usd", unit_amount: amount * 100, product_data: { name: `${p.word} · preorder` } }, quantity: 1 } : null;
+    // Charge the advertised price, including any change saved in /admin.
+    const amount = programPrice(await prices(), p.slug, (await tracklist(p.id, true)).length);
+    const item = amount ? { price_data: { currency: "usd", unit_amount: amount * 100, product_data: { name: `${p.word} · preorder` } }, quantity: 1 } : null;
     if (body.mode === "reserve" || !env.stripeSecret || !item) {
       if (existing && existing.status !== "cancelled") return ok(done);
       await db.upsert("preorders", { program_id: p.id, member_id: member.id, status: "reserved" }, "program_id,member_id");

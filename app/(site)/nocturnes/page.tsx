@@ -1,3 +1,5 @@
+import { prices } from "@/lib/price-book";
+import { usd } from "@/lib/prices";
 import { Gap } from "@/components/Gap";
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/ActionForm";
@@ -6,7 +8,9 @@ import { Formats } from "./Formats";
 
 export const metadata: Metadata = { title: "Nocturnes, Volume One", description: "Thrillers and mystery embodying the Vantage philosophies through narratives." };
 
-export default function Nocturnes() {
+export const dynamic = "force-dynamic";
+
+export default async function Nocturnes() {
   return (
     <section className="on-image" style={{ background: "#111111", color: "#EDEDED" }}>
       <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-16 md:py-24 grid grid-cols-1 md:grid-cols-[1fr_1.1fr] gap-14 md:gap-20 items-start">
@@ -34,7 +38,7 @@ export default function Nocturnes() {
             <p className="mono text-[13px] tracking-[.12em] m-0" style={{ color: "#A8A8A8" }}>NOCTURNES · VOLUME ONE</p>
             <div className="flex items-baseline justify-between gap-4 flex-wrap">
               <h1 className="m-0 font-medium text-[clamp(48px,6vw,72px)] leading-none">Nocturnes.</h1>
-              <span className="title text-[36px]">$22</span>
+              <span className="title text-[36px]">{usd((await prices()).nocturnes)}</span>
             </div>
             <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Thrillers and mystery embodying the Vantage philosophies through narratives.</p>
           </div>
