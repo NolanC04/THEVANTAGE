@@ -148,7 +148,7 @@ export default async function Home() {
               </div>
               <div className="p-5 flex flex-col gap-1.5">
                 <span className="label text-[20px]">Everyone else</span>
-                <Gap className="text-[30px] leading-[1.1] bracket" fallback={<span className="text-[24px] leading-[1.1]">Price announced at launch</span>}>[NOLAN: price]</Gap>
+                <span className="text-[30px] leading-[1.1]">{usd((await prices()).aapex)}. The full program.</span>
                 <span className="mono text-[12px]" style={{ color: "#3A3A38" }}>SAME PROGRAM, SAME RECORD</span>
               </div>
             </div>
