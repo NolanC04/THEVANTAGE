@@ -1,7 +1,7 @@
 import { stripe } from "@/lib/stripe";
 import { ok, bad, fail } from "@/lib/api";
 import { TITLES } from "@/app/(site)/shelf/copy";
-import { BOOK_PRICE, SET_PRICE, SETS, WORKS } from "@/app/(site)/shelf/works";
+import { BOOK_PRICE, SET_PRICE, SETS, WORKS, underDevelopment } from "@/app/(site)/shelf/works";
 
 /**
  * Book preorders. No sign-in: Stripe collects the email and shipping address, and the order lives in Stripe.
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     if (!set && n === null) return bad("Unknown book.");
     const name = set ? set.name : TITLES[n!];
     const page = `${new URL(req.url).origin}/shelf/${(set ? set.books[0] : n!) < 4 ? "books" : "nocturnes"}`;
-    const release = set ? "Each volume ships when it is released." : WORKS[n!] === "Under Development" ? "No release date yet. It ships when released." : `${WORKS[n!]}. It ships when released.`;
+    const release = set ? "Each volume ships when it is released." : underDevelopment(n!) ? "Under development, with no release date yet. It ships when released." : [WORKS[n!], "It ships when released."].filter(Boolean).join(". ");
 
     const s = await stripe().checkout.sessions.create({
       mode: "payment",

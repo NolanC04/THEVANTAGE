@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import { Book3D } from "./Book3D";
 import { COPY, TITLES } from "./copy";
 import { PostButton } from "@/components/PostButton";
-import { BOOK_PRICE, SET_PRICE, WORKS } from "./works";
+import { BOOK_PRICE, SET_PRICE, WORKS, underDevelopment } from "./works";
 import "./shelf.css";
 
-const PAGES = [["/shelf", "Together"], ["/shelf/books", "The Narrative Vantage"], ["/shelf/nocturnes", "Nocturnes"]] as const;
+const PAGES = [["/shelf", "Together"], ["/shelf/books", "The Narrative Vantage"], ["/shelf/nocturnes", "Nocturnes"], ["/shelf/workbooks", "Free Workbooks"]] as const;
 const FACES = [["Front", 0], ["Spine", 90], ["Back", 180]] as const;
 
 function Masthead({ here }: { here: string }) {
@@ -32,12 +32,15 @@ function Ordered() {
   return done ? <p role="status" className="ordered">Your preorder is in. It ships when released.</p> : null;
 }
 
+const Label = ({ n }: { n: number }) => (underDevelopment(n) ? <p className="dev">Under Development</p> : null);
+
 function Single({ n }: { n: number }) {
   const [angle, setAngle] = useState(28);
   const [head, ...body] = COPY[n];
   return (
     <article>
       <div>
+        <Label n={n} />
         <Book3D n={n} angle={angle} onTurn={(d) => setAngle((a) => a + d)} />
         <div className="faces">
           {FACES.map(([label, to]) => (
@@ -50,7 +53,7 @@ function Single({ n }: { n: number }) {
         <h2>{TITLES[n]}</h2>
         <h3>{head}</h3>
         {body.map((t) => <p key={t}>{t}</p>)}
-        <p className="status">{WORKS[n]} · ${BOOK_PRICE}</p>
+        <p className="status">{underDevelopment(n) || !WORKS[n] ? "" : `${WORKS[n]} · `}${BOOK_PRICE}</p>
         <PostButton endpoint="/api/books" body={{ item: n }} label={`Preorder, $${BOOK_PRICE}`} variant="ink" />
       </div>
     </article>
@@ -80,8 +83,8 @@ function Pair({ n }: { n: number }) {
   const turn = (d: number) => setAngle((a) => a + d);
   return (
     <div className="pair">
-      <Book3D n={n} angle={angle} onTurn={turn} />
-      <Book3D n={n + 4} angle={angle} onTurn={turn} mirrored />
+      <div><Label n={n} /><Book3D n={n} angle={angle} onTurn={turn} /></div>
+      <div><Label n={n + 4} /><Book3D n={n + 4} angle={angle} onTurn={turn} mirrored /></div>
     </div>
   );
 }
@@ -91,6 +94,15 @@ export function Together() {
     <div className="vshelf joint">
       <Masthead here="/shelf" />
       {[0, 1, 2, 3].map((n) => <Pair key={n} n={n} />)}
+    </div>
+  );
+}
+
+export function Workbooks() {
+  return (
+    <div className="vshelf">
+      <Masthead here="/shelf/workbooks" />
+      <p className="empty">[NOLAN: add the first free workbook (the file, its title and which book it goes with)]</p>
     </div>
   );
 }
