@@ -28,7 +28,7 @@ type Mode = "intake" | "after";
  * "after": the same five statements after a piece of material, plus worth, one change and one fix.
  * Styled with currentColor and the surrounding theme, so it sits on a Vantage sheet or the military parchment.
  */
-export function ShiftForm({ endpoint, mode, extra, initial, done }: { endpoint: string; mode: Mode; extra?: Record<string, unknown>; initial?: Record<string, string | number | null>; done?: string }) {
+export function ShiftForm({ endpoint, mode, extra, initial, done, questions }: { questions?: { id: string; label: string; note?: string }[]; endpoint: string; mode: Mode; extra?: Record<string, unknown>; initial?: Record<string, string | number | null>; done?: string }) {
   const [v, setV] = useState<Record<string, string>>(() => Object.fromEntries(Object.entries(initial ?? {}).map(([k, x]) => [k, x == null ? "" : String(x)])));
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [msg, setMsg] = useState("");
@@ -101,6 +101,13 @@ export function ShiftForm({ endpoint, mode, extra, initial, done }: { endpoint: 
       <div>{SHIFT_ITEMS.map((it) => scale(`r_${it.id}`, it.text))}</div>
       {mode === "after" && (
         <>
+          {questions?.map((q) => (
+            <div key={q.id}>
+              <label style={label} htmlFor={`fb-q-${q.id}`}>{q.label}</label>
+              <textarea id={`fb-q-${q.id}`} rows={2} style={{ ...field, resize: "vertical" }} value={v[`q_${q.id}`] ?? ""} onChange={(e) => set(`q_${q.id}`, e.target.value)} />
+              {q.note && <p style={help}>{q.note}</p>}
+            </div>
+          ))}
           {scale("worth", "This was worth my time.")}
           <div><label style={label} htmlFor="fb-change">What will you do differently this week?</label><textarea id="fb-change" rows={2} style={{ ...field, resize: "vertical" }} value={v.change_text ?? ""} onChange={(e) => set("change_text", e.target.value)} /></div>
           <div><label style={label} htmlFor="fb-fix">What should change in this material?</label><textarea id="fb-fix" rows={2} style={{ ...field, resize: "vertical" }} value={v.fix_text ?? ""} onChange={(e) => set("fix_text", e.target.value)} /><p style={help}>Read only in groups of five or more, never with your name.</p></div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentMember, isAdmin } from "@/lib/auth";
 import { store } from "@/lib/store";
+import { surveyFor } from "@/lib/module-survey";
 import { SHIFT_ITEMS, MIN_GROUP, impactByModule, audience, type Intake, type FeedbackRow } from "@/lib/feedback";
 
 export const metadata = { title: "Insights", robots: { index: false } };
@@ -61,6 +62,18 @@ export default async function Insights() {
               </div>
             )}
           </div>
+          {impact.some((r) => Object.keys(r.answers).length) && (
+            <div><p className="sheet-label">Sheet D · Growth answers and open questions</p>
+              {impact.filter((r) => Object.keys(r.answers).length).map((r) => {
+                const asked = surveyFor(r.program_slug, r.module_number).questions;
+                return (
+                  <div key={`${r.program_slug}-${r.module_number}`} className="mt-4"><p className="title text-[20px] m-0">{r.program_slug.toUpperCase()} {String(r.module_number).padStart(2, "0")}</p>
+                    {asked.filter((q) => r.answers[q.id]?.length).map((q) => <div key={q.id} className="mt-3"><p className="m-0 font-medium">{q.label}</p><ul className="mt-1 pl-5">{r.answers[q.id].map((t, i) => <li key={i}>{t}</li>)}</ul></div>)}
+                  </div>
+                );
+              })}
+            </div>
+          )}
           {impact.some((r) => r.fixes.length) && (
             <div><p className="sheet-label">Sheet C · What members would change</p>
               {impact.filter((r) => r.fixes.length).map((r) => <div key={`${r.program_slug}-${r.module_number}`} className="mt-4"><p className="title text-[20px] m-0">{r.program_slug.toUpperCase()} {String(r.module_number).padStart(2, "0")}</p><ul className="mt-2 pl-5">{r.fixes.map((t, i) => <li key={i}>{t}</li>)}</ul></div>)}
