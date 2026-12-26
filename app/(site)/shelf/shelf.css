@@ -1,0 +1,85 @@
+/* Ported from Nolan's Vantage Collection design file, scoped to the Shelf. */
+.vshelf h2,.vshelf h3{font-family:Georgia,serif;font-weight:400}
+.vshelf ol{list-style:decimal;padding-left:1.4em}
+.vshelf hr{margin:2em 0;border:0;border-top:1px solid #caba99}
+.vshelf .masthead h1{font:400 26px Georgia,serif;margin:0;color:inherit}
+.vshelf .status{font:12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#84643c}
+.vshelf *{box-sizing:border-box}
+.vshelf{margin:0;background:#f5efe3;color:#252b22;font:16px Georgia;text-align:center}
+.vshelf .masthead{padding:24px 10px 15px;font-size:26px}
+.vshelf small{display:block;font:10px Arial;letter-spacing:.26em;margin-bottom:8px;color:#84643c}
+.vshelf nav{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:20px}
+.vshelf button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:9px 15px;border-radius:30px}
+.vshelf button:hover,.vshelf button[aria-pressed=true]{background:#203a31;color:#fff9eb}
+.vshelf .stage{max-width:1150px;margin:auto;padding:0 3vw 32px}
+.vshelf .row{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-bottom:22px}
+.vshelf .row button,.vshelf .rack button{padding:0;border-radius:2px;font-size:14px}
+.vshelf .face{display:block;background-repeat:no-repeat;box-shadow:1px 6px 10px #21130538;border-radius:3px;margin-bottom:11px;transition:transform .25s}
+.vshelf .row button:hover,.vshelf .rack button:hover{color:#694924;background:none}
+.vshelf .row button:hover .face,.vshelf .rack button:hover .face{transform:translateY(-5px)}
+.vshelf .rack,.vshelf .wrap{display:flex;align-items:center;justify-content:center}
+.vshelf .rack{margin:4vh auto;max-width:100%}
+.vshelf .rack button{flex:1}
+.vshelf .wrap .face{height:100%;margin:0}
+.vshelf .rack .face{width:100%;aspect-ratio: .185!important;margin:0}
+.vshelf .row .face{width:100%;aspect-ratio:2/3!important}
+.vshelf .rack button{min-width:0}
+.vshelf .wrap{height:min(58vh,55vw);margin:24px auto}
+.vshelf .wrap .face{border-radius:1px}
+.vshelf h2{font-weight:400;font-size:22px}
+.vshelf p{font-size:14px;color:#66583e}
+.vshelf .pick{font:14px Georgia;padding:9px;background:transparent;border:1px solid #b3a48a;border-radius:4px;max-width:68vw}
+@media(max-width:660px){
+.vshelf .row{grid-template-columns:repeat(2,1fr);gap:18px}
+.vshelf .rack{display:grid;grid-template-columns:repeat(4,1fr);row-gap:12px}
+.vshelf button{padding:8px 10px}
+}
+.vshelf section{max-width:640px;margin:auto;text-align:left;line-height:1.6}
+.vshelf section p,.vshelf li{font-size:17px;margin:1em 0}
+.vshelf section h3{margin:2em 0 .25em}
+.vshelf section h2{font-size:30px;line-height:1.15}
+.vshelf section em{color:#876030}
+.vshelf .wrap .face{flex:none}
+.vshelf .f1{position:relative;container-type:inline-size;color:#fff2d7}
+.vshelf .blurb{position:absolute;top:6.5%;left:11%;width:78%;text-align:left;font:4.02cqw/1.27 Georgia,'Times New Roman',serif;display:block;text-wrap:pretty}
+.vshelf .blurb b{display:block;text-align:center;color:#ffda91;font:italic 5.55cqw/1.08 Georgia,serif;text-wrap:balance}
+.vshelf .blurb b:after{content:'';display:block;margin:3cqw auto;width:20%;border-bottom:.28cqw solid currentColor}
+.vshelf .blurb span{display:block;margin-top:2.3cqw}
+.vshelf .iv,.vshelf .iv b{color:#372008}
+.vshelf .wrap .f1{width:min(38.5vh,36.5vw)}
+.vshelf .backs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;max-width:970px;margin:auto}
+.vshelf .backs button{padding:0;border-radius:0;min-width:0}
+.vshelf .backs button:hover{background:none;color:#745123}
+.vshelf .backs .face{width:100%;aspect-ratio:2/3!important}
+@media(max-width:760px){
+.vshelf .backs{grid-template-columns:1fr}
+}
+.vshelf .read{max-width:600px;text-align:left;margin:0 auto;line-height:1.55}
+.vshelf .read p{font-size:18px;color:inherit}
+.vshelf{background:#faf6ec}
+.vshelf .masthead{background:#122d25;color:#f7e9cb;padding:24px}
+.vshelf .masthead small{color:#d3b67e}
+.vshelf #tabs{padding:12px 2%;border-bottom:1px solid #caba99}
+.vshelf .journey{max-width:990px;margin:0 auto 32px}
+.vshelf .journey article{display:grid;grid-template-columns:37% 1fr;gap:7%;text-align:left;align-items:center;padding:38px 4%;border-bottom:1px solid #bfa978}
+.vshelf .journey article:nth-child(even){grid-template-columns:1fr 37%}
+.vshelf .journey article:nth-child(even) .leaf{order:2}
+.vshelf .leaf{width:100%;padding:0;border-radius:4px}
+.vshelf .leaf .face{width:100%;margin:0;box-shadow:0 14px 23px #35260630}
+.vshelf .leaf:hover{background:transparent;transform:translateY(-3px)}
+.vshelf .journey h2{font:normal clamp(26px,3.3vw,41px)/1.1 Georgia;margin:12px 0 18px;letter-spacing:-.03em;color:#163629}
+.vshelf .journey h3{font:italic 23px/1.26 Georgia;color:#735324;margin:0 0 14px}
+.vshelf .journey p{font:18px/1.53 Georgia;color:#302c23;margin:12px 0}
+.vshelf .journey .action{border:1px solid #977c4e;margin-top:8px;font-size:15px}
+.vshelf .journey .steps{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.vshelf .steps a{color:#71532d;text-underline-offset:5px;padding:4px;font-size:15px}
+@media(max-width:700px){
+.vshelf .journey article,.vshelf .journey article:nth-child(even){display:flex;flex-direction:column;gap:28px}
+.vshelf .journey article:nth-child(even) .leaf{order:0}
+.vshelf .leaf{max-width:280px}
+.vshelf .journey p{font-size:17px}
+.vshelf .pick{max-width:52vw}
+}
+.vshelf .f0{background-image:url(/images/shelf/fronts.webp)}
+.vshelf .f1{background-image:url(/images/shelf/backs.webp)}
+.vshelf .f2{background-image:url(/images/shelf/spines.webp)}
