@@ -3,7 +3,8 @@ import { stripe } from "@/lib/stripe";
 import { currentCohort, programBySlug, seatsTaken } from "@/lib/content";
 import { accessFor } from "@/lib/entitlements";
 import { hasPaidAccess } from "@/lib/access";
-import { AAPEX_PRICE } from "@/lib/prices";
+import { prices } from "@/lib/price-book";
+import { salesOpen } from "@/lib/sales";
 import { store } from "@/lib/store";
 import { env, ConfigError } from "@/lib/env";
 import { ok, bad, fail } from "@/lib/api";
@@ -25,15 +26,16 @@ export async function POST(req: Request) {
     const discounts = member.spouse_discount && env.couponSpouse ? [{ coupon: env.couponSpouse }] : undefined;
 
     if (plan === "cohort" || plan === "cohort_founding") {
-      const price = plan === "cohort_founding" ? env.priceCohortFounding : env.priceCohort;
-      if (!price) throw new ConfigError(plan === "cohort_founding" ? "STRIPE_PRICE_COHORT_FOUNDING" : "STRIPE_PRICE_COHORT");
+      const founding = plan === "cohort_founding";
+      if (!env.stripeSecret) throw new ConfigError("STRIPE_SECRET_KEY");
+      if (!(await salesOpen(plan))) return bad("Founding seats aren't open.", 409);
       const cohort = await currentCohort();
       if (!cohort) return bad("No cohort is open right now.", 409);
       if ((await seatsTaken(cohort.id)) >= cohort.seats) return bad("Every seat in this cohort is taken. Apply for the next one.", 409);
       const s = await stripe().checkout.sessions.create({
         mode: "payment",
         customer,
-        line_items: [{ price, quantity: 1 }],
+        line_items: [{ price_data: { currency: "usd", unit_amount: (await prices())[plan] * 100, product_data: { name: founding ? "Launchpad Cohort · founding seat" : "Launchpad Cohort · one seat" } }, quantity: 1 }],
         discounts,
         success_url: `${env.siteUrl}/account?joined=cohort`,
         cancel_url: `${env.siteUrl}/launchpad`,
@@ -50,7 +52,7 @@ export async function POST(req: Request) {
       const s = await stripe().checkout.sessions.create({
         mode: "payment",
         customer,
-        line_items: [{ price_data: { currency: "usd", unit_amount: AAPEX_PRICE * 100, product_data: { name: "AAPEX · all 24 modules" } }, quantity: 1 }],
+        line_items: [{ price_data: { currency: "usd", unit_amount: (await prices()).aapex * 100, product_data: { name: "AAPEX · all 24 modules" } }, quantity: 1 }],
         discounts,
         success_url: `${env.siteUrl}/programs/aapex?joined=aapex`,
         cancel_url: `${env.siteUrl}/programs/aapex/2`,

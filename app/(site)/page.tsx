@@ -1,4 +1,5 @@
-import { NOCTURNES_PRICE } from "@/lib/prices";
+import { prices } from "@/lib/price-book";
+import { usd } from "@/lib/prices";
 import { Gap } from "@/components/Gap";
 import Link from "next/link";
 import lineupsJson from "@/content/aapex/lineups.json";
@@ -250,7 +251,7 @@ export default async function Home() {
             <p className={mono} style={{ color: "#A8A8A8" }}>FROM THE VANTAGE IMPRINT</p>
             <h2 id="nocturnes-h" className="m-0 font-medium text-[clamp(52px,6vw,72px)] leading-none">The Nocturnes</h2>
             <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Thrillers and mystery embodying the Vantage philosophies through narratives.</p>
-            <p className="m-0 mono text-[13px]" style={{ color: "#A8A8A8" }}>VOLUME ONE · NINE STORIES · ${NOCTURNES_PRICE} · <Gap className="" fallback="COMING SOON">[NOLAN: release date]</Gap></p>
+            <p className="m-0 mono text-[13px]" style={{ color: "#A8A8A8" }}>VOLUME ONE · NINE STORIES · {usd((await prices()).nocturnes)} · <Gap className="" fallback="COMING SOON">[NOLAN: release date]</Gap></p>
             <Link href="/nocturnes" className="self-start no-underline label text-[19px] px-[26px] min-h-[48px] inline-flex items-center" style={{ color: "#EDEDED", border: "1.5px solid #EDEDED" }}>See Volume One</Link>
           </div>
         </div>

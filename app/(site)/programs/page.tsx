@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { circuitPrograms } from "@/lib/content";
+import { prices } from "@/lib/price-book";
+import { programPrice } from "@/lib/prices";
 import { ProgramCircuit } from "@/components/ProgramCircuit";
 
 export const metadata: Metadata = { title: "Program Library", description: "Every program is a narrative journey: one word, its modules in order, and an Almanac that carries across all of them." };
 export const dynamic = "force-dynamic";
 
 export default async function ProgramsIndex() {
-  const cards = await circuitPrograms();
+  const [all, book] = await Promise.all([circuitPrograms(), prices()]);
+  const cards = all.map((c) => ({ ...c, price: programPrice(book, c.slug, c.tracks.length) }));
   return (
     <div className="pt-14 md:pt-20 pb-[var(--section)]">
       <section className="wrap">

@@ -46,6 +46,8 @@ export interface CircuitCard {
   cover_url: string | null; cover_alt: string | null; state: "out" | "preorder";
   /** Station number: the program's place in the Studiolo catalogue (null for the flagship). */
   station: number | null;
+  /** The advertised preorder price in dollars. */
+  price?: number | null;
   tracks: { number: number; title: string; aim: string | null }[];
 }
 
