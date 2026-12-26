@@ -6,3 +6,5 @@ create table if not exists site_prices (
 );
 -- Service role only.
 alter table site_prices enable row level security;
+grant all on table site_prices to service_role;
+revoke all on table site_prices from anon, authenticated;
