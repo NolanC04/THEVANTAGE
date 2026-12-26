@@ -262,7 +262,7 @@ details summary::-webkit-details-marker { display: none; }
 .pager-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
 .pager-step { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; }
 .lesson-page.off { display: none; }
-@media print { .lesson-page.off { display: block; } }
+@media print { .lesson-page.off:not(.no-print) { display: block; } }
 
 @media print {
   body, main, article, section, .worksheet, .lesson { background: #fff !important; color: #000 !important; }
