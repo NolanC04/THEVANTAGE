@@ -26,7 +26,7 @@ function Masthead({ here }: { here: string }) {
 
 function Single({ n }: { n: number }) {
   const [angle, setAngle] = useState(28);
-  const [head, hook, about] = COPY[n];
+  const [head, ...body] = COPY[n];
   const work = n < 4 ? WORKS[n] : null;
   return (
     <article>
@@ -42,8 +42,7 @@ function Single({ n }: { n: number }) {
       <div className="words">
         <h2>{TITLES[n]}</h2>
         <h3>{head}</h3>
-        <p>{hook}</p>
-        <p>{about}</p>
+        {body.map((t) => <p key={t}>{t}</p>)}
         {work && <p className="status">{work.status}{work.price ? ` · $${work.price}` : ""}</p>}
       </div>
     </article>

@@ -30,6 +30,8 @@
 .vshelf .top{transform:rotateX(90deg) translateZ(calc(var(--h)/2 - 2px))}
 .vshelf .bottom{transform:rotateX(-90deg) translateZ(calc(var(--h)/2 - 2px))}
 
+/* Night volumes carry longer text, so the art is dimmed beneath it. */
+.vshelf .night:before{content:'';position:absolute;inset:3% 5%;background:linear-gradient(#08090bd9 0 62%,#08090b73 88%,transparent)}
 .vshelf .blurb{position:absolute;top:6.5%;left:11%;width:78%;display:block;text-align:left;font:4.02cqw/1.27 Georgia,'Times New Roman',serif;text-wrap:pretty}
 .vshelf .blurb b{display:block;text-align:center;color:#ffda91;font:italic 5.55cqw/1.08 Georgia,serif;text-wrap:balance}
 .vshelf .blurb b:after{content:'';display:block;margin:3cqw auto;width:20%;border-bottom:.28cqw solid currentColor}

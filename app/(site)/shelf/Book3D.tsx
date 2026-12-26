@@ -28,14 +28,15 @@ export function Book3D({ n, angle, onTurn, mirrored = false }: { n: number; angl
   const sign = mirrored ? -1 : 1;
   const [, , , spines] = SHEETS[2];
   const [x, y, r, b] = spines[n];
-  const [head, hook, about] = COPY[n];
+  const [head, ...body] = COPY[n];
+  const night = n >= 4;
 
   // Shrinks back-jacket text until it clears the artwork.
   useEffect(() => {
     const fit = () => {
       const el = root.current?.querySelector<HTMLElement>(".blurb");
       if (!el) return;
-      const limit = el.parentElement!.clientHeight * 0.485;
+      const limit = el.parentElement!.clientHeight * (n >= 4 ? 0.88 : 0.485);
       let size = 4.15;
       el.style.fontSize = `${size}cqw`;
       while (el.offsetHeight > limit && size > 2.5) el.style.fontSize = `${(size -= 0.08)}cqw`;
@@ -65,14 +66,14 @@ export function Book3D({ n, angle, onTurn, mirrored = false }: { n: number; angl
       className="book3d"
       role="group"
       tabIndex={0}
-      aria-label={`${TITLES[n]}. Drag sideways or use the arrow keys to turn it. ${head} ${hook} ${about}`}
+      aria-label={`${TITLES[n]}. Drag sideways or use the arrow keys to turn it. ${head} ${body.join(" ")}`}
       style={{ "--depth": (b - y ? (r - x) / (b - y) : 0.2) } as CSSProperties}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key}
     >
       <div className="box" style={{ transform: `rotateX(-6deg) rotateY(${angle * sign}deg)` }} aria-hidden="true">
         <span className="side front" style={crop(0, n)} />
-        <span className="side back" style={crop(1, n)}>
-          <span className={n === 3 ? "blurb iv" : "blurb"}><b>{head}</b><span>{hook}</span><span>{about}</span></span>
+        <span className={night ? "side back night" : "side back"} style={crop(1, n)}>
+          <span className={n === 3 ? "blurb iv" : "blurb"}><b>{head}</b>{body.map((t) => <span key={t}>{t}</span>)}</span>
         </span>
         <span className="side spine" style={crop(2, n)} />
         <span className="side edge" />
