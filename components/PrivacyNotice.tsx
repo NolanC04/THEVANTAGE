@@ -26,10 +26,10 @@ export function PrivacyNotice() {
   }, []);
   if (!show) return null;
   return (
-    <div role="dialog" aria-label="Privacy" className="fixed bottom-0 left-0 right-0 z-50 p-5" style={{ background: "#001F11", color: "#F2EEE3", borderTop: "2px solid #C8A97E" }}>
-      <div className="mx-auto max-w-[900px] flex flex-wrap items-center gap-4 justify-between">
+    <div role="dialog" aria-label="Privacy" className="fixed bottom-0 left-0 right-0 z-50 px-4 py-2 md:p-4" style={{ background: "#001F11", color: "#F2EEE3", borderTop: "2px solid #C8A97E" }}>
+      <div className="mx-auto max-w-[900px] flex flex-wrap items-center gap-x-2 gap-y-1 justify-between">
         <p className="m-0 text-[15px] max-w-[60ch]">We store your email and what you enter so your account works. Read the <Link href="/privacy" style={{ color: "#C8A97E" }}>privacy policy</Link>.</p>
-        <label className="flex items-center gap-3 text-[15px] min-h-[44px]"><input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} /> Email me the newsletter and updates (optional)</label>
+        <label className="flex items-center gap-2 flex-1 min-w-[135px] text-[14px] min-h-[44px]"><input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} /> Email updates (optional)</label>
         <button type="button" className="btn-gold privacy-agree" onClick={() => { try { localStorage.setItem(KEY, PRIVACY_VERSION); if (news) localStorage.setItem(NEWS, "1"); } catch {} record(); setShow(false); }}>I agree</button>
       </div>
     </div>

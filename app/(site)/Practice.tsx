@@ -34,10 +34,10 @@ export function Practice() {
   const [index, select] = useState(0);
   const item = prompts[index];
   return (
-    <section id="practice" aria-labelledby="practice-title" className="bg-[#001F11] text-[#F2EEE3]">
+    <section aria-labelledby="practice-title" className="bg-[#001F11] text-[#F2EEE3]">
       <div className="wrap grid lg:grid-cols-2 items-center gap-10 lg:gap-16 py-16 md:py-24">
         <div>
-          <p className="mono text-[13px] tracking-widest text-[#E0C294] m-0">SHEET 02 · TRY A SCENARIO</p>
+          <p className="mono text-[13px] tracking-widest text-[#E0C294] m-0">WORKED EXAMPLE</p>
           <h2 id="practice-title" className="title text-[clamp(38px,4vw,60px)] leading-[1.05] my-6">You didn’t get the promotion. What do you do tomorrow?</h2>
           <p className="text-[21px]">Choose a skill to see how you could turn the same setback into a different next step.</p>
           <div role="group" aria-label="Choose a skill" className="grid gap-2 mt-6">

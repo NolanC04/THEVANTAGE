@@ -1,12 +1,10 @@
 import { Community } from "@/components/Community";
+import { FieldGuide } from "./FieldGuide";
 import { Practice } from "./Practice";
 import { StoneCover, stoneTitle } from "./shelf/StoneCover";
 import { prices } from "@/lib/price-book";
 import { usd } from "@/lib/prices";
-import { Gap } from "@/components/Gap";
 import Link from "next/link";
-import lineupsJson from "@/content/aapex/lineups.json";
-import { currentCohort } from "@/lib/content";
 import { Lockup } from "@/components/brand/Brand";
 import { CohortCalendar } from "@/components/CohortCalendar";
 import { WORKS } from "./shelf/works";
@@ -17,49 +15,27 @@ export const dynamic = "force-dynamic";
 const P = "/images/paintings/";
 const C = "/images/covers/";
 const COVERS = ["IDENTITY", "VALUES", "CHARACTER", "EVOLUTION", "CRAFT"];
-const LINEUPS = (lineupsJson as { lineups: { n: number; name: string }[] }).lineups.slice(0, 3);
 
 const mono = "mono text-[13px] tracking-[.12em] m-0";
-const fmt = (d: string | null | undefined) => (d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" }).toUpperCase() : null);
 
 export default async function Home() {
-  const [cohort, book] = await Promise.all([currentCohort(), prices()]);
-  const starts = fmt(cohort?.starts_on);
+  const book = await prices();
   const entries = await calendarEntries();
   return (
     <div style={{ color: "#001F11" }}>
-      {/* Sheet 01: hero */}
-      <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-8 md:pt-[88px] pb-24">
-        <div className="grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-16 items-center">
-          <div className="flex flex-col gap-5 md:gap-7">
-            <p className={mono}>SHEET 01 · PRACTICAL EDUCATION</p>
-            <h1 className="m-0 font-medium text-[clamp(42px,5.6vw,76px)] leading-[1.02] tracking-[-.01em]">The education you <em className="text-[#6B1E2A]">can’t outsource.</em></h1>
-            <p className="m-0 text-[20px] md:text-[24px] leading-[1.4] max-w-[36ch]">
-              Learn how to respond to setbacks and make decisions you can stand behind. Practice with a scenario, try one change this week and track what works in your private Almanac.
-            </p>
-            <div className="flex gap-3 flex-wrap">
-              <Link className="btn-gold" href="/programs/aapex">Start my first module free</Link>
-              <Link className="btn-line" href="#practice">Try a sample exercise</Link>
-            </div>
-
-          </div>
-          <div className="plate">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={P + "mountain-path-golden-peaks.jpg"} alt="Oil painting: a mountain path winding toward golden peaks" style={{ aspectRatio: "13 / 10" }} fetchPriority="high" />
-            <div className="plate-caption" style={{ borderTop: "1px solid #001F11", paddingTop: 10 }}><span>WHERE YOU STAND</span><span>WHERE YOU&apos;RE GOING</span></div>
-          </div>
-        </div>
-      </section>
-
-      <Practice />
+      <FieldGuide />
+      <details id="practice" className="wrap mb-12">
+        <summary className="cursor-pointer text-[23px] border-y border-[#a8842c] py-4">See a worked example and the research behind it</summary>
+        <Practice />
+      </details>
 
       {/* Program Library entry */}
       <section aria-label="Program library" className="mx-auto max-w-[1280px] px-5 md:px-10 pt-24 md:pt-[104px]">
         <Link href="/programs" className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-8 items-center no-underline p-7 md:p-9" style={{ background: "#001F11", color: "#F2EEE3", border: "1.5px solid #001F11", boxShadow: "8px 8px 0 #C8A97E" }}>
           <span className="flex flex-col gap-3.5 min-w-0">
             <span className={mono} style={{ color: "#C8A97E" }}>SHEET 03 · THE PROGRAM LIBRARY</span>
-            <span className="label font-bold text-[clamp(36px,5vw,56px)] leading-none tracking-[.05em]">Enter the Program Library</span>
-            <span className="text-[21px] leading-[1.45]" style={{ color: "#D9D3C2" }}>Start with AAPEX, the keystone. Then keep going: Identity, Values, Character and the rest of the circuit.</span>
+            <span className="label font-bold text-[clamp(36px,5vw,56px)] leading-none tracking-[.05em]">Browse the programs</span>
+            <span className="text-[21px] leading-[1.45]" style={{ color: "#D9D3C2" }}>Choose a skill to work on. Compare lesson topics, outcomes and prices before you enroll.</span>
             <span className="flex gap-2 flex-wrap">
               {COVERS.map((c) => (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -82,7 +58,7 @@ export default async function Home() {
           </div>
           <div className="flex flex-col gap-5">
             <p className={mono} style={{ color: "#3A3A38" }}>SHEET 04 · THE KEYSTONE</p>
-            <h2 id="aapex-h" className="m-0 font-medium text-[clamp(44px,5.5vw,64px)] leading-[1.02]">AAPEX. The keystone program.</h2>
+            <h2 id="aapex-h" className="m-0 font-medium text-[clamp(44px,5.5vw,64px)] leading-[1.02]">Start with AAPEX.</h2>
             <p className="m-0 text-[22px] leading-[1.5]" style={{ color: "#3A3A38" }}>
               Across 24 self-paced modules, turn your values into goals, put your strengths to work and plan how to recover from a setback. Start with a free lesson on gratitude.
             </p>
@@ -99,7 +75,7 @@ export default async function Home() {
               </div>
             </div>
             <div className="flex gap-4 flex-wrap">
-              <Link className="btn-gold" href="/programs/aapex">Start AAPEX</Link>
+              <Link className="btn-gold" href="/programs/aapex">Try the free lesson</Link>
               <Link className="btn-line" href="/military">Serving or a veteran? Verify</Link>
             </div>
           </div>
@@ -133,50 +109,17 @@ export default async function Home() {
           <div className="flex flex-col gap-2.5 max-w-[760px]">
             <p className={mono}>SHEET 06 · LAUNCHPAD COHORTS · MILITARY AND CIVILIAN</p>
             <h2 id="cohort-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Join a Launchpad Cohort.</h2>
-            <p className="m-0 text-[21px] leading-[1.5]">Lifelong education works better among people. Here&apos;s the year at a glance, marked military or civilian. Military dates are for service members and veterans only, and they&apos;re free.</p>
+            <p className="m-0 text-[21px] leading-[1.5]">Three weeks, three AAPEX modules and up to 30 people. Civilian seats are {usd(book.cohort)}. Military cohorts are free for service members and veterans.</p>
           </div>
-          <CohortCalendar months={monthsAhead()} entries={entries} tone="tan" />
-          <div className="grid md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr] gap-6 items-stretch">
-            <div className="p-7 flex flex-col gap-3.5" style={{ background: "#0B2E1F", color: "#F2EEE3", border: "1.5px solid #0B2E1F" }}>
-              <span className="label text-[26px] tracking-[.06em]">Serving or served?</span>
-              <span className="text-[34px] leading-[1.05]">Free.</span>
-              <p className="m-0 text-[19px] leading-[1.5]" style={{ color: "#D9D3C2" }}>Military and veteran Launchpad Cohorts cost nothing. Voluntary, off duty, facilitated. Apply for a seat in the next one.</p>
-              <div className="flex gap-3 flex-wrap mt-auto">
-                <Link href="/airman/apply" className="no-underline label text-[18px] px-6 min-h-[48px] inline-flex items-center" style={{ background: "#C8A97E", color: "#001F11" }}>Apply free</Link>
-                <Link href="/military" className="no-underline label text-[18px] px-6 min-h-[48px] inline-flex items-center" style={{ color: "#F2EEE3", border: "1.5px solid #F2EEE3" }}>How it works</Link>
-              </div>
-            </div>
-            <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #001F11" }}>
-              <span className="label text-[26px] tracking-[.06em]">I have a code</span>
-              <p className="m-0 text-[19px] leading-[1.5]">Your facilitator gave you one. Enter it to start Launchpad Cohort onboarding: profile, seat and calendar, saved.</p>
-              <form method="get" action="/cohort/join" className="flex gap-3 flex-wrap items-end">
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="cohort-code" className="mono text-[12px] tracking-[.1em]">COHORT CODE</label>
-                  <input id="cohort-code" name="code" required autoCapitalize="characters" autoComplete="off" spellCheck={false} className="mono text-[18px] w-[220px] min-h-[48px] box-border px-3.5 py-3 uppercase" style={{ border: "1.5px solid #001F11", background: "#F2EEE3" }} />
-                </div>
-                <button type="submit" className="btn-gold">Join</button>
-              </form>
-            </div>
-            <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #001F11" }}>
-              <span className="label text-[26px] tracking-[.06em]">No code yet? Pick a date</span>
-              <p className="m-0 text-[19px] leading-[1.5]">Explore a lineup and apply for a group that fits your goals. Check Launchpad for eligibility and pricing.</p>
-              <ol className="list-none m-0 p-0" style={{ borderTop: "1px solid #001F11" }}>
-                {LINEUPS.map((l) => (
-                  <li key={l.n} className="grid grid-cols-[44px_minmax(0,1fr)_auto] gap-2.5 items-center py-2.5" style={{ borderBottom: "1px solid #CFC7B3" }}>
-                    <span className="mono text-[12px]">L{String(l.n).padStart(2, "0")}</span>
-                    <span className="text-[18px] leading-[1.25]">{l.name}</span>
-                    <Link href="/launchpad#apply" className="mono text-[12px] no-underline px-2.5 min-h-[44px] inline-flex items-center" style={{ border: "1px solid #001F11" }}>
-                      {l.n === 1 && starts ? starts : <Gap className="" fallback="Dates soon">[DATE]</Gap>}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-              <div className="flex justify-between items-center gap-3 flex-wrap">
-                <Link href="/launchpad" className="label text-[17px]">See all 8 lineups on Launchpad Cohorts</Link>
-                <span className="mono text-[12px]">MILITARY COHORTS FREE</span>
-              </div>
-            </div>
+          <div className="flex flex-wrap gap-4">
+            <Link className="btn-gold" href="/launchpad#apply">Apply for a seat</Link>
+            <Link className="btn-line" href="/airman/apply">Military application</Link>
+            <Link className="btn-line" href="/cohort/join">Enter a cohort code</Link>
           </div>
+          <details>
+            <summary className="cursor-pointer text-2xl py-4 border-y">View the cohort calendar</summary>
+            <CohortCalendar months={monthsAhead()} entries={entries} tone="tan" />
+          </details>
         </div>
       </section>
 
@@ -208,9 +151,9 @@ export default async function Home() {
 
       <section className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px] flex flex-col items-center gap-5 text-center">
         <Lockup layout="stacked" height={150} />
-        <h2 className="m-0 mt-4 label font-bold text-[clamp(40px,6vw,64px)] tracking-[.06em]">Builders, not spectators.</h2>
-        <p className="m-0 text-[22px] leading-[1.5] max-w-[40ch]" style={{ color: "#3A3A38" }}>The education you can&apos;t outsource, cheat or be replaced in.</p>
-        <Link href="/programs" className="no-underline label text-[19px] px-7 min-h-[48px] inline-flex items-center" style={{ background: "#6B1E2A", color: "#F2EEE3" }}>See the programs</Link>
+        <h2 className="m-0 mt-4 label font-bold text-[clamp(40px,6vw,64px)] tracking-[.06em]">The education you can’t outsource.</h2>
+        <p className="m-0 text-[22px] leading-[1.5] max-w-[40ch]" style={{ color: "#3A3A38" }}>Start with one exercise you can put to work today.</p>
+        <Link href="#guide" className="no-underline label text-[19px] px-7 min-h-[48px] inline-flex items-center" style={{ background: "#6B1E2A", color: "#F2EEE3" }}>Build a plan</Link>
       </section>
     </div>
   );

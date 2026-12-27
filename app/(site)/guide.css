@@ -1,0 +1,19 @@
+.field-hero {
+  background: linear-gradient(90deg,#00170f 3%,rgba(0,23,15,.92) 29%,transparent 78%),url(/images/paintings/ridge-first-light.jpg) right center / max(78%, 1120px) auto no-repeat,#00170f;
+  color:#fff8e9;
+  padding:clamp(48px,6vw,94px) 0;
+}
+.field-hero h1 {font-size:clamp(48px,6.2vw,96px);line-height:.99;letter-spacing:-.035em;font-weight:400;margin:28px 0 20px}
+.field-hero em {color:#f2ca87}
+.field-hero p {font-size:23px;line-height:1.35;max-width:34ch;margin:0 0 26px}
+.field-hero button {display:flex;align-items:center;gap:20px;background:#001f11bb;border:1px solid #c7a76e99;cursor:pointer;color:inherit;font-size:23px;padding:12px 20px;text-align:left}
+.field-hero button:hover,.field-hero button:focus-visible {background:#67401e;border-color:#ffdda0}
+.field-hero a {display:inline-block;color:#fff2d9;font-size:19px;margin-top:22px;text-underline-offset:5px;text-decoration:underline}
+.field-hero :focus-visible {outline:2px solid #ffdda0}
+.field-paper {align-self:start;background:#fffaf0;border:1px solid #b09666;box-shadow:4px 5px #e1d4b9,5px 6px #b09666,0 12px 38px #30240e11;padding:clamp(20px,3vw,46px);overflow-wrap:anywhere;min-width:0}
+@media(max-width:1000px){
+ .field-hero {background:linear-gradient(180deg,#00170f22,#00170f88 145px,#00170f 350px),url(/images/paintings/ridge-first-light.jpg) center top / 100% auto no-repeat,#00170f;padding:110px 0 36px;text-shadow:0 2px 10px #000}
+ .field-hero h1 {font-size:clamp(36px,9.5vw,68px);margin:18px 0 14px}
+ .field-hero p {font-size:19px;margin-bottom:18px}
+ .field-hero button {font-size:20px;gap:12px;padding:10px 14px}
+}
