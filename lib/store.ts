@@ -31,7 +31,8 @@ export type TableName =
   | "cohort_sessions"
   | "service_submissions"
   | "privacy_consents"
-  | "site_prices";
+  | "site_prices"
+  | "letter_drafts";
 
 type Row = Record<string, unknown>;
 type Match = Record<string, string | number | boolean | null>;

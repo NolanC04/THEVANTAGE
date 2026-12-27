@@ -107,6 +107,7 @@ export function seedData() {
     org_inquiries: [],
     one_on_one_applications: [],
     subscribers: [],
+    letter_drafts: [],
     import_drafts: [],
     publish_log: [],
   };
