@@ -13,7 +13,7 @@ export class SealedLaneError extends Error {
   }
 }
 
-export async function callClaude(opts: { system: string; messages: { role: "user" | "assistant"; content: string }[]; maxTokens?: number }) {
+export async function callClaude(opts: { system: string; messages: { role: "user" | "assistant"; content: string }[]; maxTokens?: number; requireComplete?: boolean }) {
   const all = [opts.system, ...opts.messages.map((m) => m.content)].join("\n");
   if (/hurried\s+heart/i.test(all)) throw new SealedLaneError();
   if (!env.anthropicKey) throw new ConfigError("ANTHROPIC_API_KEY");
@@ -27,8 +27,9 @@ export async function callClaude(opts: { system: string; messages: { role: "user
     body: JSON.stringify({ model: env.anthropicModel, max_tokens: opts.maxTokens ?? 800, system: opts.system, messages: opts.messages }),
   });
   if (!res.ok) throw new Error(`Model call failed (${res.status}).`);
-  const body = (await res.json()) as { content: { type: string; text?: string }[]; usage?: { input_tokens: number; output_tokens: number }; model: string };
+  const body = (await res.json()) as { content: { type: string; text?: string }[]; usage?: { input_tokens: number; output_tokens: number }; model: string; stop_reason?: string };
   console.info(JSON.stringify({ at: "model-door", model: body.model, in: body.usage?.input_tokens, out: body.usage?.output_tokens }));
+  if (opts.requireComplete && body.stop_reason === "max_tokens") throw new Error("The draft was cut off before it finished. Try again.");
   return body.content.filter((c) => c.type === "text").map((c) => c.text).join("").trim();
 }
 

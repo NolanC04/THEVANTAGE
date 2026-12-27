@@ -23,6 +23,10 @@ export const env = {
   signetopsRawBase:
     process.env.SIGNETOPS_RAW_BASE ?? "https://raw.githubusercontent.com/NolanC04/SIGNETOPS/main",
   githubToken: process.env.GITHUB_TOKEN ?? "",
+  // Nolan's Narrative Vantage: the weekly draft. Default source is the A+V "Video - Article Builds" page.
+  notionToken: process.env.NOTION_TOKEN ?? "",
+  notionSourcePages: (process.env.NOTION_SOURCE_PAGES || "3df49eca208f80f6ab3ffc3f0e513e34").split(",").map((s) => s.trim()).filter(Boolean),
+  cronSecret: process.env.CRON_SECRET ?? "",
 };
 
 export const supabaseConfigured = () =>
