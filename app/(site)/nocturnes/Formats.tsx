@@ -1,5 +1,4 @@
 "use client";
-import { Gap } from "@/components/Gap";
 import { useState } from "react";
 
 const FORMATS = [
@@ -7,8 +6,8 @@ const FORMATS = [
   { name: "Print + digital", desc: "Bound paperback, plus the app edition" },
 ];
 
-/** Format choice. Prices and checkout wait on Nolan; nothing here takes payment yet. */
-export function Formats() {
+/** Format choice. One price, set by Nolan (26 Dec 2026). Checkout is not open yet. */
+export function Formats({ price }: { price: string }) {
   const [f, setF] = useState(0);
   return (
     <div className="flex flex-col gap-2.5" role="group" aria-label="Format">
@@ -25,7 +24,7 @@ export function Formats() {
             <span className="label text-[20px]">{x.name}</span>
             <span className="text-[17px]" style={{ color: "#BDBDBD" }}>{x.desc}</span>
           </span>
-          <span className="mono text-[14px]"><Gap className="" fallback="Price soon">[NOLAN: price]</Gap></span>
+          <span className="mono text-[14px]">{price}</span>
         </button>
       ))}
     </div>

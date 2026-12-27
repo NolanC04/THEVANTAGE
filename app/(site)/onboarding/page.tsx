@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { currentMember } from "@/lib/auth";
 import { store } from "@/lib/store";
-import { ShiftForm } from "@/components/feedback/ShiftForm";
+import { IntakeSteps } from "@/components/feedback/IntakeSteps";
 import type { Intake } from "@/lib/feedback";
 
 export const metadata: Metadata = { title: "Start here" };
@@ -23,11 +23,11 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
           <p className="sheet-label">Start here · Your baseline</p>
           <h1 id="ob-h" className="h2 mt-5">Where you stand before you begin.</h1>
           <p className="body mt-5 mb-0">
-            About five minutes. After every module you answer the same five statements, so you can see what moved. Everything but the five statements is optional, and reports only ever show group numbers.
+            About five minutes, one question at a time. Your answers are your starting point: after each module you answer the same five statements, so you can see your before and after. Everything but those five is optional, and reports only ever show group numbers.
           </p>
           {prev && <p className="mt-4 mb-0 text-[14px]" style={{ color: "var(--color-ink-muted)" }}>Baseline saved {new Date(prev.at).toLocaleDateString()}. You can update your profile; the baseline stays as first recorded.</p>}
           <div className="mt-10 sheet-rule pt-8">
-            <ShiftForm endpoint="/api/feedback/intake" mode="intake" initial={init} extra={{ next: safeNext }} />
+            <IntakeSteps initial={init} next={safeNext} />
           </div>
         </div>
       </section>

@@ -104,6 +104,8 @@ img { max-width: 100%; }
 /* Text set over a painting keeps light ink: the tokens flip inside any section that holds a scrim. */
 section:has(> .scrim), .on-image { color: #f2eee3; --color-text: #f2eee3; --color-muted: #d9d3c2; --color-dim: #c8c0ad; --color-gold: #c8a97e; --color-rule: #f2eee3; }
 section:has(> .scrim) .btn-gold, .on-image .btn-gold { background: #f2eee3; color: #001F11 !important; border-color: #f2eee3; }
+/* Inside the layer: a layered !important beats an unlayered one, which left this button's text invisible. */
+.btn-gold.privacy-agree { background: #f2eee3; color: #001f11 !important; border-color: #f2eee3; }
 .band-tan { background: var(--color-tan); }
 .band-ink { background: var(--color-text); color: var(--color-ground); --color-text: #f2eee3; --color-muted: #d9d3c2; --color-gold: #c8a97e; }
 
@@ -208,7 +210,6 @@ details summary::-webkit-details-marker { display: none; }
 .sheet .fav-btn { color: var(--color-ink); }
 .fav-btn:disabled { opacity: .5; }
 }
-.btn-gold.privacy-agree { background: #f2eee3; color: #001f11 !important; border-color: #f2eee3; }
 
 /* Lesson reading template */
 .prose-v.lesson h2, .prose-v.prose-v.lesson h3 { text-align: center; font-weight: 700; line-height: 1.05; margin: 72px 0 28px; }

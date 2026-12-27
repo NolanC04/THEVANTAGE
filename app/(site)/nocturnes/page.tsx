@@ -42,7 +42,7 @@ export default async function Nocturnes() {
             </div>
             <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Thrillers and mystery embodying the Vantage philosophies through narratives.</p>
           </div>
-          <Formats />
+          <Formats price={usd((await prices()).nocturnes)} />
           <div className="flex flex-col gap-3">
             <p className="m-0 text-[18px]" style={{ color: "#CFCFCF" }}>Ordering opens at release. Leave your email and we&apos;ll tell you the day it does.</p>
             <ActionForm endpoint="/api/subscribe" submit="Tell me when it's out" success="Check your inbox to confirm." fields={[{ name: "email", label: "Email", type: "email", autoComplete: "email" }]} />

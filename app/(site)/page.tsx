@@ -63,7 +63,7 @@ export default async function Home() {
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 md:py-24 flex flex-col gap-10">
           <div className="flex flex-col gap-3 max-w-[860px]">
             <p className={mono} style={{ color: "#C8A97E" }}>SHEET 02 · EDUCATION FOR THE MASSES</p>
-            <h2 id="shift-h" className="m-0 font-medium text-[clamp(38px,4.8vw,58px)] leading-[1.05]">When the facts are free, the information left is how to apply them.</h2>
+            <h2 id="shift-h" className="m-0 font-medium text-[clamp(38px,4.8vw,58px)] leading-[1.05]">When the facts are free, what&apos;s left is knowing how to apply them.</h2>
           </div>
           <ol className="list-none m-0 p-0 grid gap-6 md:grid-cols-3">
             {([

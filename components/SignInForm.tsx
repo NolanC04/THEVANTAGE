@@ -18,7 +18,7 @@ export function SignInForm({ next, dev, google }: { next: string; dev: boolean; 
     }
   }
   if (state === "sent")
-    return <p role="status" className="title text-[28px] leading-snug">Check your email. The link opens your library.</p>;
+    return <p role="status" className="title text-[28px] leading-snug">Check your email and open the link we sent. New here? You&apos;ll answer a few questions, about five minutes, so you can see your progress later.</p>;
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); go(); }} className="grid gap-8">
       <div className="field">
