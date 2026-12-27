@@ -1,3 +1,4 @@
+import { Practice } from "./Practice";
 import { StoneCover, stoneTitle } from "./shelf/StoneCover";
 import { prices } from "@/lib/price-book";
 import { usd } from "@/lib/prices";
@@ -21,7 +22,7 @@ const mono = "mono text-[13px] tracking-[.12em] m-0";
 const fmt = (d: string | null | undefined) => (d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" }).toUpperCase() : null);
 
 export default async function Home() {
-  const cohort = await currentCohort();
+  const [cohort, book] = await Promise.all([currentCohort(), prices()]);
   const starts = fmt(cohort?.starts_on);
   const entries = await calendarEntries();
   return (
@@ -33,11 +34,11 @@ export default async function Home() {
             <p className={mono}>SHEET 01 · PRACTICAL EDUCATION</p>
             <h1 className="m-0 font-medium text-[clamp(42px,5.6vw,76px)] leading-[1.02] tracking-[-.01em]">The education you <em className="text-[#6B1E2A]">can’t outsource.</em></h1>
             <p className="m-0 text-[20px] md:text-[24px] leading-[1.4] max-w-[36ch]">
-              Practice hard decisions in real-world scenarios. Try one change in your own life and keep a private record of what worked in your Almanac.
+              Learn how to respond to setbacks and make decisions you can stand behind. Practice with a scenario, try one change this week and track what works in your private Almanac.
             </p>
             <div className="flex gap-3 flex-wrap">
               <Link className="btn-gold" href="/programs/aapex">Start my first module free</Link>
-              <Link className="btn-line" href="/launchpad">Learn with a cohort</Link>
+              <Link className="btn-line" href="#practice">Try a sample exercise</Link>
             </div>
 
           </div>
@@ -49,28 +50,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Sheet 02: the shift */}
-      <section aria-labelledby="shift-h" style={{ background: "#001F11", color: "#F2EEE3" }}>
-        <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 md:py-24 flex flex-col gap-10">
-          <div className="flex flex-col gap-3 max-w-[860px]">
-            <p className={mono} style={{ color: "#C8A97E" }}>SHEET 02 · A PRACTICE EXERCISE</p>
-            <h2 id="shift-h" className="m-0 font-medium text-[clamp(38px,4.8vw,58px)] leading-[1.05]">Would you take the promotion?</h2>
-          </div>
-          <ol className="list-none m-0 p-0 grid gap-6 md:grid-cols-3">
-            {([
-              ["I", "Make the call", "A promotion pays more but takes you away from home. Which commitment would you protect? Write down what you would choose and why."],
-              ["II", "Try it this week", "Put that choice on your calendar. If family time came first, block one evening and tell your team when you’ll be offline."],
-              ["III", "Keep the evidence", "Use your private Almanac to compare what you intended with what happened. Return to it when the next offer comes."],
-            ] as const).map(([n, t, d]) => (
-              <li key={n} className="flex flex-col gap-3 pt-5" style={{ borderTop: "1.5px solid #C8A97E" }}>
-                <span className="mono text-[13px]" style={{ color: "#C8A97E" }}>{n}</span>
-                <span className="label text-[26px] leading-[1.15] tracking-[.03em]">{t}</span>
-                <span className="text-[19px] leading-[1.55]" style={{ color: "#D9D3C2" }}>{d}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Practice />
 
       {/* Program Library entry */}
       <section aria-label="Program library" className="mx-auto max-w-[1280px] px-5 md:px-10 pt-24 md:pt-[104px]">
@@ -113,7 +93,7 @@ export default async function Home() {
               </div>
               <div className="p-5 flex flex-col gap-1.5">
                 <span className="label text-[20px]">Everyone else</span>
-                <span className="text-[30px] leading-[1.1]">{usd((await prices()).aapex)}. The full program.</span>
+                <span className="text-[30px] leading-[1.1]">{usd(book.aapex)}. The full program.</span>
                 <span className="mono text-[12px]" style={{ color: "#3A3A38" }}>SAME PROGRAM, SAME RECORD</span>
               </div>
             </div>
@@ -125,23 +105,26 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Sheet 06: the Independents */}
-      <section className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px]">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-[72px] items-start">
-          <div className="flex flex-col gap-4">
-            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 05 · WHO THIS IS FOR</p>
-            <h2 className="m-0 font-medium text-[clamp(44px,5vw,60px)] leading-[1.04]">The Independents.</h2>
-            <p className="m-0 italic text-[30px] leading-[1.2]" style={{ color: "#6B1E2A" }}>For the independent souls.</p>
-            <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#3A3A38" }}>You think for yourself, you&apos;ve read widely, and you don&apos;t quite fit anywhere. The Vantage gives you the fundamentals, then trains you to find your own variables.</p>
-          </div>
-          <figure className="m-0 pt-6 flex flex-col gap-3.5" style={{ borderTop: "2px solid #6B1E2A" }}>
-            <blockquote className="m-0 italic text-[26px] md:text-[28px] leading-[1.4]">&ldquo;If I am not for myself, who will be for me? If I am only for myself, what am I? And if not now, when?&rdquo;</blockquote>
-            <figcaption className="mono text-[13px]" style={{ color: "#3A3A38" }}>HILLEL THE ELDER · PIRKEI AVOT 1:14</figcaption>
-          </figure>
+      <section className="wrap pb-20" aria-labelledby="offers">
+        <p className={mono}>SHEET 05 · WORK WITH OTHERS</p>
+        <h2 id="offers" className="title text-[clamp(38px,5vw,58px)] leading-tight my-6">Who do you want to learn with?</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            ["A small group", "Launchpad Cohorts", "Practice one skill each week for three weeks. Bring back what happened and compare notes with your group.", "Explore the eight lineups", "/launchpad"],
+            ["Nolan Langford", "One-on-one", `Spend an hour a day with Nolan for one week. Leave with a written assessment and a personal plan. ${usd(book.one_on_one)} for the week.`, "Review the week and apply", "/one-on-one"],
+            ["My team", "Organizations", "Run a facilitated cohort for your workplace. Your team practices together and each person keeps a private Almanac.", "Discuss a group cohort", "/organizations#contact"],
+          ].map(([audience, name, description, action, href]) => (
+            <article key={name} className="flex flex-col border-t-2 border-[#A8842C] pt-5">
+              <p className="label m-0 text-[#6B1E2A]">{audience}</p>
+              <h3 className="title text-[32px] leading-tight my-3">{name}</h3>
+              <p className="m-0 mb-6 text-xl leading-snug">{description}</p>
+              <Link className="mt-auto text-lg underline underline-offset-4" href={href}>{action} →</Link>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* Sheet 07: cohorts */}
+      {/* Sheet 06: cohorts */}
       <section id="cohort" className="band-tan" aria-labelledby="cohort-h" style={{ background: "#C8A97E" }}>
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 flex flex-col gap-8">
           <div className="flex flex-col gap-2.5 max-w-[760px]">
