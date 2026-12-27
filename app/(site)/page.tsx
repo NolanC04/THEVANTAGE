@@ -1,3 +1,4 @@
+import { StoneCover, stoneTitle } from "./shelf/StoneCover";
 import { prices } from "@/lib/price-book";
 import { usd } from "@/lib/prices";
 import { Gap } from "@/components/Gap";
@@ -207,13 +208,11 @@ export default async function Home() {
                 <p className="m-0 italic mx-auto max-w-[28ch] text-lg">{work.head}</p>
               </Link>
             ))}
-            <Link href="/shelf#updates" className="group no-underline">
-              <span className="mx-auto grid place-content-center w-[190px] aspect-[2/3] bg-[#631E2A] border-double border-4 border-[#C8A97E] shadow-xl motion-safe:transition-transform group-hover:-translate-y-1">
-                <span className={mono}>SERIES</span>
-                <span className="title text-7xl text-[#E3C494]">III</span>
-                <span className={mono}>VOLUME ONE</span>
+            <Link href="/shelf#spirit-of-stone" className="group no-underline">
+              <span className="block mx-auto w-[190px] motion-safe:transition-transform group-hover:-translate-y-1">
+                <StoneCover />
               </span>
-              <h3 className="title mt-6 mb-2 text-[28px] leading-tight group-hover:underline">Title to be announced</h3>
+              <h3 className="title mt-6 mb-2 text-[28px] leading-tight group-hover:underline">{stoneTitle}</h3>
               <p className="m-0 italic text-lg">Get publication updates.</p>
             </Link>
           </div>
