@@ -1,3 +1,4 @@
+import { Community } from "@/components/Community";
 import { Practice } from "./Practice";
 import { StoneCover, stoneTitle } from "./shelf/StoneCover";
 import { prices } from "@/lib/price-book";
@@ -123,6 +124,8 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      <Community />
 
       {/* Sheet 06: cohorts */}
       <section id="cohort" className="band-tan" aria-labelledby="cohort-h" style={{ background: "#C8A97E" }}>

@@ -1,3 +1,4 @@
+import { Community } from "./Community";
 import Link from "next/link";
 import { Lockup } from "@/components/brand/Brand";
 
@@ -8,6 +9,7 @@ export function Footer() {
         <Lockup height={52} className="mb-3 max-w-full h-auto" />
         <nav aria-label="Footer" className="flex flex-wrap gap-6 label text-[15px] font-medium">
           <Link href="/newsletter">Newsletter</Link>
+          <Community compact />
           <Link href="/military">Military and veterans</Link>
           <Link href="/organizations">Organizations</Link>
           <Link href="/privacy">Privacy</Link>
