@@ -23,9 +23,9 @@ export function Nav({ signedIn, admin = false }: { signedIn: boolean; admin?: bo
   return (
     <header className="relative z-20" style={{ borderBottom: "1px solid #001F11", background: "#F2EEE3", color: "#001F11" }}>
       <nav aria-label="Main" className="mx-auto max-w-[1280px] px-5 md:px-10 py-5 flex items-center justify-between gap-4">
-        <Link href="/" aria-label="The Vantage, home" className="flex items-center no-underline" style={{ color: "#001F11" }}>
+        <Link href="/" aria-label="The Vantage, home" className="flex min-w-0 items-center no-underline" style={{ color: "#001F11" }}>
           <Lockup layout="compact" height={34} className="hidden sm:block" />
-          <Lockup layout="compact" height={28} className="sm:hidden" />
+          <Lockup layout="compact" height={28} className="max-w-full h-auto sm:hidden" />
         </Link>
         <button type="button" className="btn-line xl:hidden" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen((o) => !o)}>
           {open ? "Close" : "Menu"}

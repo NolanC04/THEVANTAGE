@@ -19,7 +19,7 @@ export default async function Shelf() {
       <h1 className="h2 mt-6">The Shelf.</h1>
       <div className="vshelf mt-12 flex flex-col gap-16">
         {WORKS.map((w) => (
-          <article key={w.slug} className="rule-top pt-10 grid md:grid-cols-2 gap-10 items-center">
+          <article key={w.slug} id={w.slug} className="scroll-mt-28 rule-top pt-10 grid md:grid-cols-2 gap-10 items-center">
             <div className="text-center"><Book3D work={w} /></div>
             <div className="flex flex-col gap-4">
               <UnderDevelopment label={w.status} />
@@ -34,7 +34,7 @@ export default async function Shelf() {
           </article>
         ))}
       </div>
-      <div className="rule-top mt-16 pt-10 max-w-[520px]">
+      <div id="updates" className="scroll-mt-28 rule-top mt-16 pt-10 max-w-[520px]">
         <p className="body mt-0">Leave your email and we&apos;ll tell you when they&apos;re out.</p>
         <ActionForm endpoint="/api/subscribe" submit="Tell me when it's out" success="Check your inbox to confirm." fields={[{ name: "email", label: "Email", type: "email", autoComplete: "email" }]} />
       </div>

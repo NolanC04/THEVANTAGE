@@ -6,7 +6,7 @@ import lineupsJson from "@/content/aapex/lineups.json";
 import { currentCohort } from "@/lib/content";
 import { Lockup } from "@/components/brand/Brand";
 import { CohortCalendar } from "@/components/CohortCalendar";
-import { VantagePoints, type Scene } from "@/components/VantagePoints";
+import { WORKS } from "./shelf/works";
 import { calendarEntries, monthsAhead } from "@/lib/cohort-calendar";
 
 export const dynamic = "force-dynamic";
@@ -15,17 +15,7 @@ const P = "/images/paintings/";
 const C = "/images/covers/";
 const COVERS = ["IDENTITY", "VALUES", "CHARACTER", "EVOLUTION", "CRAFT"];
 const LINEUPS = (lineupsJson as { lineups: { n: number; name: string }[] }).lineups.slice(0, 3);
-/** Ordinary places, each one a vantage. Images and lines from Nolan's campaign boards. */
-const SCENES: Scene[] = [
-  { key: "grocery", place: "The grocery store", value: "Discipline", line: "Even the ordinary can be a vantage.", alt: "A man with a backpack pausing at the end of a grocery aisle" },
-  { key: "mountains", place: "The mountains", value: "Perspective", line: "A change in view creates a new vantage.", alt: "A hiker sitting on a rock above layered mountain ridges at sunset" },
-  { key: "ballgame", place: "The ball game", value: "Community", line: "Community, competition and perspective, all from a vantage.", alt: "A fan in a cap watching a night ball game from the stands" },
-  { key: "classroom", place: "The classroom", value: "Growth", line: "Every lesson is a chance to gain a new vantage.", alt: "A student writing in a notebook in a classroom" },
-  { key: "datenight", place: "Date night", value: "Connection", line: "Connection, rest and intentional time, all from a vantage.", alt: "A couple smiling at each other across a candlelit table" },
-  { key: "concert", place: "The concert", value: "Inspiration", line: "Energy, expression and shared moments: a different vantage.", alt: "A crowd at a concert, one hand raised toward the stage lights" },
-  { key: "study", place: "Silent study", value: "Focus", line: "Focus, discipline and growth: a deliberate vantage.", alt: "A young man writing by a green lamp in a quiet library" },
-  { key: "bedroom", place: "The bedroom", value: "Rest and reset", line: "Rest, reflection and renewal, preparing for a new vantage.", alt: "A man lying back in bed in warm lamplight, looking up" },
-];
+
 const mono = "mono text-[13px] tracking-[.12em] m-0";
 const fmt = (d: string | null | undefined) => (d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" }).toUpperCase() : null);
 
@@ -36,19 +26,19 @@ export default async function Home() {
   return (
     <div style={{ color: "#001F11" }}>
       {/* Sheet 01: hero */}
-      <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-14 md:pt-[88px] pb-24">
+      <section className="mx-auto max-w-[1280px] px-5 md:px-10 pt-8 md:pt-[88px] pb-24">
         <div className="grid md:grid-cols-[1.15fr_1fr] gap-12 md:gap-16 items-center">
-          <div className="flex flex-col gap-7">
-            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 01 · ANY CIRCUMSTANCE CAN BE A VANTAGE POINT</p>
-            <h1 className="m-0 font-medium text-[clamp(44px,5.6vw,76px)] leading-[1.02] tracking-[-.01em]">The Vantage point of practical purpose.</h1>
-            <p className="m-0 italic text-[clamp(28px,3vw,38px)] leading-[1.15]" style={{ color: "#6B1E2A" }}>The education you can&apos;t outsource.</p>
-            <p className="m-0 text-[22px] md:text-[24px] leading-[1.45] max-w-[36ch]" style={{ color: "#3A3A38" }}>
-              Rewrite the defaults you were handed. As AI and endless information take over technical knowledge, The Vantage teaches what no one can learn for you: timeless principles, practical skills and the judgment to use them. Programs built as the modern book: read it, practice it, record it, prove it.
+          <div className="flex flex-col gap-5 md:gap-7">
+            <p className={mono}>SHEET 01 · PRACTICAL EDUCATION</p>
+            <h1 className="m-0 font-medium text-[clamp(42px,5.6vw,76px)] leading-[1.02] tracking-[-.01em]">The education you <em className="text-[#6B1E2A]">can’t outsource.</em></h1>
+            <p className="m-0 text-[20px] md:text-[24px] leading-[1.4] max-w-[36ch]">
+              Practice hard decisions in real-world scenarios. Try one change in your own life and keep a private record of what worked in your Almanac.
             </p>
-            <div className="flex gap-4 flex-wrap pt-2">
-              <Link className="btn-gold" href="/launchpad">Open Launchpad Cohorts</Link>
-              <Link className="btn-line" href="#cohort">See when Launchpad Cohorts start</Link>
+            <div className="flex gap-3 flex-wrap">
+              <Link className="btn-gold" href="/programs/aapex">Start my first module free</Link>
+              <Link className="btn-line" href="/launchpad">Learn with a cohort</Link>
             </div>
+
           </div>
           <div className="plate">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -62,14 +52,14 @@ export default async function Home() {
       <section aria-labelledby="shift-h" style={{ background: "#001F11", color: "#F2EEE3" }}>
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 md:py-24 flex flex-col gap-10">
           <div className="flex flex-col gap-3 max-w-[860px]">
-            <p className={mono} style={{ color: "#C8A97E" }}>SHEET 02 · EDUCATION FOR THE MASSES</p>
-            <h2 id="shift-h" className="m-0 font-medium text-[clamp(38px,4.8vw,58px)] leading-[1.05]">When the facts are free, what&apos;s left is knowing how to apply them.</h2>
+            <p className={mono} style={{ color: "#C8A97E" }}>SHEET 02 · A PRACTICE EXERCISE</p>
+            <h2 id="shift-h" className="m-0 font-medium text-[clamp(38px,4.8vw,58px)] leading-[1.05]">Would you take the promotion?</h2>
           </div>
           <ol className="list-none m-0 p-0 grid gap-6 md:grid-cols-3">
             {([
-              ["I", "What can be automated, will be.", "Look-ups, procedures and technical answers are a prompt away. Schooling built on memorising them is losing its ground."],
-              ["II", "What can't be outsourced, cheated or replaced.", "Discipline, perspective, skill and the courage to build. Timeless principles, practiced in your own life, where no one can do the work for you."],
-              ["III", "Taught the way a coach teaches.", "Fundamentals first, then training to find your own variables. Not a course you finish: a practice you keep for life."],
+              ["I", "Make the call", "A promotion pays more but takes you away from home. Which commitment would you protect? Write down what you would choose and why."],
+              ["II", "Try it this week", "Put that choice on your calendar. If family time came first, block one evening and tell your team when you’ll be offline."],
+              ["III", "Keep the evidence", "Use your private Almanac to compare what you intended with what happened. Return to it when the next offer comes."],
             ] as const).map(([n, t, d]) => (
               <li key={n} className="flex flex-col gap-3 pt-5" style={{ borderTop: "1.5px solid #C8A97E" }}>
                 <span className="mono text-[13px]" style={{ color: "#C8A97E" }}>{n}</span>
@@ -81,37 +71,11 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Sheet 03: meaning and capacity */}
-      <section aria-labelledby="crisis-h" className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px] flex flex-col gap-10">
-        <div className="flex flex-col gap-4 max-w-[900px]">
-          <p className={mono} style={{ color: "#3A3A38" }}>SHEET 03 · WHY THIS EXISTS</p>
-          <h2 id="crisis-h" className="m-0 font-medium text-[clamp(40px,5vw,60px)] leading-[1.04]">Ending the crisis of meaning and capacity.</h2>
-          <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#3A3A38" }}>The simple things in life, understood a little further, interrupt the autopilot. Understanding is where enjoyment begins.</p>
-        </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          {([
-            ["Meaning, no capacity", "You know what matters, and you're worn down. You burn out, then drift into distraction.", "We build the capacity to carry it."],
-            ["Capacity, no meaning", "You can outwork anyone. You act endlessly, and none of it adds up to a reason.", "We give the work a reason."],
-            ["Neither, yet", "You're untrained and aimless. No one has shown you where your path could lead.", "We project the pathway."],
-          ] as const).map(([t, d, a]) => (
-            <div key={t} className="p-7 flex flex-col gap-3" style={{ border: "1.5px solid #001F11", background: "#FBF8F1" }}>
-              <span className="label text-[24px] tracking-[.05em]">{t}</span>
-              <span className="text-[19px] leading-[1.5]" style={{ color: "#3A3A38" }}>{d}</span>
-              <span className="italic text-[22px] leading-[1.3] mt-auto" style={{ color: "#6B1E2A" }}>{a}</span>
-            </div>
-          ))}
-        </div>
-        <p className="m-0 text-[clamp(24px,2.6vw,30px)] leading-[1.35] max-w-[34ch] font-medium">No one should wake up at fifty to a horrified epiphany of regret.</p>
-      </section>
-
-      {/* Sheet 04: any circumstance, a pinned slideshow driven by scroll */}
-      <VantagePoints scenes={SCENES} />
-
       {/* Program Library entry */}
       <section aria-label="Program library" className="mx-auto max-w-[1280px] px-5 md:px-10 pt-24 md:pt-[104px]">
         <Link href="/programs" className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-8 items-center no-underline p-7 md:p-9" style={{ background: "#001F11", color: "#F2EEE3", border: "1.5px solid #001F11", boxShadow: "8px 8px 0 #C8A97E" }}>
           <span className="flex flex-col gap-3.5 min-w-0">
-            <span className={mono} style={{ color: "#C8A97E" }}>THE PROGRAM LIBRARY</span>
+            <span className={mono} style={{ color: "#C8A97E" }}>SHEET 03 · THE PROGRAM LIBRARY</span>
             <span className="label font-bold text-[clamp(36px,5vw,56px)] leading-none tracking-[.05em]">Enter the Program Library</span>
             <span className="text-[21px] leading-[1.45]" style={{ color: "#D9D3C2" }}>Start with AAPEX, the keystone. Then keep going: Identity, Values, Character and the rest of the circuit.</span>
             <span className="flex gap-2 flex-wrap">
@@ -135,10 +99,10 @@ export default async function Home() {
             <div className="plate-caption"><span>THE DOORWAY</span><span>24 MODULES · 3 PHASES</span></div>
           </div>
           <div className="flex flex-col gap-5">
-            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 05 · THE KEYSTONE</p>
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 04 · THE KEYSTONE</p>
             <h2 id="aapex-h" className="m-0 font-medium text-[clamp(44px,5.5vw,64px)] leading-[1.02]">AAPEX. The keystone program.</h2>
             <p className="m-0 text-[22px] leading-[1.5]" style={{ color: "#3A3A38" }}>
-              Every Vantage program rests on it. The full program runs self-paced in the app: 24 modules across three phases (Reflect, Reveal, Resolve), GENE reading the reasoning behind your answers, and the Almanac keeping your record.
+              Across 24 self-paced modules, turn your values into goals, put your strengths to work and plan how to recover from a setback. Start with a free lesson on gratitude.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2" style={{ border: "1px solid #001F11" }}>
               <div className="p-5 flex flex-col gap-1.5" style={{ background: "#0B2E1F", color: "#F2EEE3" }}>
@@ -164,7 +128,7 @@ export default async function Home() {
       <section className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 md:py-[104px]">
         <div className="grid md:grid-cols-2 gap-12 md:gap-[72px] items-start">
           <div className="flex flex-col gap-4">
-            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 06 · WHO THIS IS FOR</p>
+            <p className={mono} style={{ color: "#3A3A38" }}>SHEET 05 · WHO THIS IS FOR</p>
             <h2 className="m-0 font-medium text-[clamp(44px,5vw,60px)] leading-[1.04]">The Independents.</h2>
             <p className="m-0 italic text-[30px] leading-[1.2]" style={{ color: "#6B1E2A" }}>For the independent souls.</p>
             <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#3A3A38" }}>You think for yourself, you&apos;ve read widely, and you don&apos;t quite fit anywhere. The Vantage gives you the fundamentals, then trains you to find your own variables.</p>
@@ -180,7 +144,7 @@ export default async function Home() {
       <section id="cohort" className="band-tan" aria-labelledby="cohort-h" style={{ background: "#C8A97E" }}>
         <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 flex flex-col gap-8">
           <div className="flex flex-col gap-2.5 max-w-[760px]">
-            <p className={mono}>SHEET 07 · LAUNCHPAD COHORTS · MILITARY AND CIVILIAN</p>
+            <p className={mono}>SHEET 06 · LAUNCHPAD COHORTS · MILITARY AND CIVILIAN</p>
             <h2 id="cohort-h" className="m-0 font-medium text-[clamp(40px,5vw,56px)] leading-[1.04]">Join a Launchpad Cohort.</h2>
             <p className="m-0 text-[21px] leading-[1.5]">Lifelong education works better among people. Here&apos;s the year at a glance, marked military or civilian. Military dates are for service members and veterans only, and they&apos;re free.</p>
           </div>
@@ -208,7 +172,7 @@ export default async function Home() {
             </div>
             <div className="p-7 flex flex-col gap-3.5" style={{ background: "#F2EEE3", border: "1.5px solid #001F11" }}>
               <span className="label text-[26px] tracking-[.06em]">No code yet? Pick a date</span>
-              <p className="m-0 text-[19px] leading-[1.5]">Choose a lineup, then enroll in full AAPEX. The seat comes with the program; it isn&apos;t sold on its own.</p>
+              <p className="m-0 text-[19px] leading-[1.5]">Explore a lineup and apply for a group that fits your goals. Check Launchpad for eligibility and pricing.</p>
               <ol className="list-none m-0 p-0" style={{ borderTop: "1px solid #001F11" }}>
                 {LINEUPS.map((l) => (
                   <li key={l.n} className="grid grid-cols-[44px_minmax(0,1fr)_auto] gap-2.5 items-center py-2.5" style={{ borderBottom: "1px solid #CFC7B3" }}>
@@ -229,31 +193,31 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Nocturnes */}
-      <section aria-labelledby="nocturnes-h" className="overflow-hidden" style={{ background: "#111111", color: "#EDEDED" }}>
-        <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-24 grid md:grid-cols-2 gap-16 items-center">
-          <div className="relative w-[min(420px,72vw)] justify-self-center">
-            <span aria-hidden="true" className="absolute inset-0 flex p-[18px] box-border" style={{ background: "#161616", border: "1px solid #3A3A3A", transform: "translateX(-46px) rotate(-7deg)", boxShadow: "0 24px 40px -20px #000" }}><span className="text-[15px] tracking-[.3em]" style={{ color: "#5A5A5A" }}>VOLUME TWO</span></span>
-            <span aria-hidden="true" className="absolute inset-0 flex justify-end p-[18px] box-border" style={{ background: "#1C1C1C", border: "1px solid #3A3A3A", transform: "translateX(46px) rotate(6deg)", boxShadow: "0 24px 40px -20px #000" }}><span className="text-[15px] tracking-[.3em]" style={{ color: "#5A5A5A" }}>VOLUME THREE</span></span>
-            <Link href="/nocturnes" aria-label="Nocturnes, Volume One" className="relative z-[2] w-full flex flex-col gap-[18px] p-6 box-border no-underline" style={{ aspectRatio: "2 / 3", background: "#0D0D0D", border: "1px solid #3A3A3A", color: "#EDEDED", boxShadow: "0 30px 50px -30px #000" }}>
-              <span className="flex-1 min-h-0 p-1.5 flex" style={{ border: "1px solid #6A6A6A" }}>
+      <section aria-labelledby="narrative" className="bg-[#0B2E1F] text-[#F2EEE3]">
+        <div className="wrap py-16 md:py-24 text-center">
+          <p className={mono} style={{ color: "#C8A97E" }}>SHEET 07 · THE VANTAGE IMPRINT</p>
+          <h2 id="narrative" className="title my-5 text-[clamp(42px,6vw,76px)] leading-none">The Narrative Vantage</h2>
+          <p className="mx-auto max-w-[46ch] text-[22px] leading-snug">Three series, each beginning with a choice. Follow the consequences on the page and ask what you would have done.</p>
+          <div className="grid md:grid-cols-3 gap-12 md:gap-6 my-12">
+            {WORKS.map((work) => (
+              <Link key={work.slug} href={`/shelf#${work.slug}`} className="group no-underline">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={P + "stone-steps-lit-doorway.jpg"} alt="Cover plate: stone steps rising to a lit doorway, in black and white" className="w-full h-full object-cover block" style={{ filter: "grayscale(1)" }} loading="lazy" />
+                <img src={`/images/shelf/${work.slug}-front.webp`} alt="" loading="lazy" className="mx-auto w-[190px] aspect-[2/3] shadow-xl motion-safe:transition-transform group-hover:-translate-y-1" />
+                <h3 className="title mt-6 mb-2 text-[28px] leading-tight group-hover:underline">{work.title}</h3>
+                <p className="m-0 italic mx-auto max-w-[28ch] text-lg">{work.head}</p>
+              </Link>
+            ))}
+            <Link href="/shelf#updates" className="group no-underline">
+              <span className="mx-auto grid place-content-center w-[190px] aspect-[2/3] bg-[#631E2A] border-double border-4 border-[#C8A97E] shadow-xl motion-safe:transition-transform group-hover:-translate-y-1">
+                <span className={mono}>SERIES</span>
+                <span className="title text-7xl text-[#E3C494]">III</span>
+                <span className={mono}>VOLUME ONE</span>
               </span>
-              <span className="flex flex-col items-center gap-1.5 text-center">
-                <span className="text-[clamp(32px,4vw,44px)] tracking-[.16em] leading-none">NOCTURNES</span>
-                <span className="text-[15px] tracking-[.3em]" style={{ color: "#BDBDBD" }}>VOLUME ONE</span>
-                <span className="text-[16px] tracking-[.12em]">NOLAN LANGFORD</span>
-              </span>
+              <h3 className="title mt-6 mb-2 text-[28px] leading-tight group-hover:underline">Title to be announced</h3>
+              <p className="m-0 italic text-lg">Get publication updates.</p>
             </Link>
           </div>
-          <div className="flex flex-col gap-5">
-            <p className={mono} style={{ color: "#A8A8A8" }}>FROM THE VANTAGE IMPRINT</p>
-            <h2 id="nocturnes-h" className="m-0 font-medium text-[clamp(52px,6vw,72px)] leading-none">The Nocturnes</h2>
-            <p className="m-0 text-[22px] leading-[1.55]" style={{ color: "#CFCFCF" }}>Thrillers and mystery embodying the Vantage philosophies through narratives.</p>
-            <p className="m-0 mono text-[13px]" style={{ color: "#A8A8A8" }}>VOLUME ONE · NINE STORIES · {usd((await prices()).nocturnes)} · <Gap className="" fallback="COMING SOON">[NOLAN: release date]</Gap></p>
-            <Link href="/nocturnes" className="self-start no-underline label text-[19px] px-[26px] min-h-[48px] inline-flex items-center" style={{ color: "#EDEDED", border: "1.5px solid #EDEDED" }}>See Volume One</Link>
-          </div>
+          <Link href="/shelf" className="label text-xl underline underline-offset-8">Explore the Shelf</Link>
         </div>
       </section>
 

@@ -36,7 +36,7 @@ export default async function LaunchpadPage() {
           <div>
             <p className="title text-[48px] font-light m-0">{usd((await prices()).cohort)}</p>
             <p className="mt-2 text-[15px]" style={{ color: "var(--color-muted)" }}>
-              Founding members {usd((await prices()).cohort_founding)} · Starts {fmt(cohort?.starts_on ?? null) ?? <span className="bracket">[date]</span>}
+              Founding members {usd((await prices()).cohort_founding)} · {cohort?.starts_on ? "Starts " + fmt(cohort.starts_on) : "Start date to be announced"}
             </p>
             {cohort && <p className="mt-1 text-[14px]" style={{ color: "var(--color-dim)" }}>{left} of {cohort.seats} seats open</p>}
             <a className="btn-gold mt-6" href="#apply">Apply for a seat</a>
@@ -67,7 +67,7 @@ export default async function LaunchpadPage() {
           <Link className="btn-line mt-6" href="/organizations#contact">Ask about a group cohort</Link>
         </div>
         <p className="mt-16 text-[16px]" style={{ color: "var(--color-muted)" }}>
-          Not sure yet? Join a free 30-minute info session, {fmt(cohort?.info_session_on ?? null) ?? <span className="bracket">[next date]</span>}. <a href="#apply">Save a spot</a>
+          {cohort?.info_session_on ? "Free 30-minute info session on " + fmt(cohort.info_session_on) + "." : "Explore the eight lineups below before you apply."}
         </p>
       </section>
 

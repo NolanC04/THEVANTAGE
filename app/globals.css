@@ -138,15 +138,24 @@ details summary::-webkit-details-marker { display: none; }
 .nocturnes-btn:hover { background: var(--color-field-2); }
 
 /* Program circuit: covers on a revolving ring (components/ProgramCircuit.tsx). */
-.circuit { --circuit-w: min(62vw, 300px); --circuit-step: min(38vw, 230px); }
-.circuit-stage { position: relative; height: calc(var(--circuit-w) * 0.75 + 96px); padding-top: 8px; perspective: 1400px; transform-style: preserve-3d; overflow: hidden; touch-action: pan-y; outline: none; }
+.circuit { --circuit-w: min(74vw, 300px); --circuit-step: min(38vw, 230px); }
+.circuit-stage { position: relative; height: calc(var(--circuit-w) * 0.75 + 86px); padding-top: 8px; perspective: 1400px; transform-style: preserve-3d; overflow: hidden; touch-action: pan-y; outline: none; }
+.circuit-stage:has(a.circuit-face .circuit-art + .block) { height: calc(var(--circuit-w) * 0.75 + 120px); }
+section[aria-labelledby="narrative"] a { color: inherit; }
 .circuit-stage:focus-visible { box-shadow: inset 0 0 0 1px var(--color-gold); }
 .circuit-card { position: absolute; top: 0; left: 50%; width: var(--circuit-w); transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .45s ease; will-change: transform; }
-.circuit-face { display: grid; width: 100%; padding: 0; border: 1px solid var(--color-rule); background: var(--color-surface); color: var(--color-text); cursor: pointer; text-align: left; font: inherit; }
+.circuit-face { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; padding: 0; border: 1px solid var(--color-rule); background: var(--color-surface); color: var(--color-text); cursor: pointer; text-align: left; font: inherit; }
 .circuit-card:nth-child(n) .circuit-face:hover { border-color: var(--color-gold); }
 .circuit-art { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-surface); }
 .circuit-art img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
-.circuit-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px 18px; }
+.circuit-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 9px 4px;
+  padding: 14px clamp(10px, 3vw, 16px);
+}
+.circuit-label > :nth-child(even) { text-align: right; }
 @media (prefers-reduced-motion: reduce) { .circuit-card { transition: none; } }
 
 /* Survey sheets (5 Dec 2026 refresh): paper inserts bound into the dark classical book.

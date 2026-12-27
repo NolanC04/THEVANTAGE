@@ -15,7 +15,7 @@ export default async function ProgramsIndex() {
       <section className="wrap">
         <p className="eyebrow">Sheet 01 · The Program Library</p>
         <h1 className="display mt-6 max-w-[14ch]" style={{ fontSize: "clamp(44px,6vw,80px)" }}>Choose your next program.</h1>
-        <p className="body mt-6 max-w-[36rem]">AAPEX is the keystone; every other program is one word, told across its modules in order, with your Almanac carried through. Scroll, swipe or use the arrows. Programs under development show their rundown and take preorders.</p>
+        <p className="body mt-6 max-w-[36rem]">Start with AAPEX for a free first module, or choose a skill to practice. Swipe through the programs to compare outcomes, lessons and prices. Your private Almanac carries across every program.</p>
       </section>
       <div className="mt-16">
         {cards.length ? (

@@ -120,12 +120,12 @@ export function ProgramCircuit({ cards }: { cards: CircuitCard[] }) {
       </div>
 
       <div className="sheet mt-14">
-      <article className="wrap py-16 md:py-24 grid md:grid-cols-[1fr_1fr] gap-12 md:gap-20" aria-live="polite">
+      <article className="wrap py-16 md:py-24 grid md:grid-cols-[1fr_1fr] gap-12 md:gap-20 [&>*]:min-w-0" aria-live="polite">
         <div>
           {card.state !== "out" && <div className="mb-5"><UnderDevelopment /></div>}
           <p className="sheet-label">{card.station ? `Station ${String(card.station).padStart(2, "0")} · ` : ""}{card.family ?? "Flagship"} · {card.state === "out" ? "Out now" : "Preorder"}</p>
           <div className="flex flex-wrap items-baseline justify-between gap-4 mt-4">
-            <h2 className="title text-[clamp(48px,6vw,84px)] font-light m-0 leading-none">{card.word}</h2>
+            <h2 className="title text-[clamp(30px,9vw,64px)] md:text-[clamp(32px,4vw,64px)] font-light m-0 leading-none">{card.word}</h2>
             {card.price && <span className="title text-[36px]">${card.price}</span>}
           </div>
           {card.slug === "aapex" && <p className="title text-[24px] mt-5 mb-0">Start here. Every other program is built on it.</p>}
@@ -186,13 +186,10 @@ function Face({ c }: { c: CircuitCard }) {
       </span>
       {c.state !== "out" && <UnderDevelopment />}
       <span className="circuit-label">
-        <span className="grid gap-1.5">
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".14em", color: "var(--color-kraft)" }}>{c.station ? `STATION ${String(c.station).padStart(2, "0")}` : "FLAGSHIP"}</span>
-          <span className="title text-[26px] leading-none">{c.word}{c.price && <span className="text-[18px] ml-3">${c.price}</span>}</span>
-        </span>
-        <span className="text-[11px] tracking-[.2em] uppercase" style={{ color: c.state === "out" ? "var(--color-gold)" : "var(--color-dim)" }}>
-          {c.state === "out" ? "Out now" : "Preorder"}
-        </span>
+        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".14em", color: "var(--color-kraft)" }}>{c.station ? `STATION ${String(c.station).padStart(2, "0")}` : "FLAGSHIP"}</span>
+        <span className="mono text-[11px]">{c.state === "out" ? "Out now" : "Preorder"}</span>
+        <span className="title text-[clamp(16px,5vw,25px)] leading-none">{c.word}</span>
+        <span className="title text-[18px] leading-none">{c.price ? "$" + c.price : null}</span>
       </span>
     </>
   );
